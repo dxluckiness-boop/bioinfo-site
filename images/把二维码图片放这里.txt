@@ -1,0 +1,9 @@
+把你的两张二维码图片放进这个 images 文件夹，并重命名为：
+
+  wechat.png   ← 你的个人微信二维码（客户加你咨询）
+  group.png    ← QQ群 或 微信群 二维码
+
+要求：正方形图片，建议 500x500 像素以上，png 或 jpg 都行。
+如果是 jpg，请把 index.html 里的 images/wechat.png 改成 images/wechat.jpg。
+
+没放之前网页会显示灰色占位图，不影响其它功能。
