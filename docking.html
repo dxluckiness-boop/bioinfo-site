@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小分子 – 蛋白 对接与分子动力学 · 样图与方法模板 | 数据分析的小能手工作室</title>
+<meta name="description" content="小分子（中药活性成分、天然产物）与蛋白靶点的分子对接及 100ns 分子动力学模拟交付样图：3D 结合模式、2D 相互作用图、结合能热图、RMSD/RMSF/Rg/氢键曲线、自由能形貌图，附方法学描述模板。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f6f8fb; --card:#ffffff; --text:#16202c;
+  --muted:#5b6b7c; --line:#e4eaf1; --brand:#1e7f6e; --brand-soft:#e6f4f1;
+  --accent:#f0a02a; --shadow:0 1px 3px rgba(16,32,48,.06),0 8px 24px rgba(16,32,48,.06);
+}
+[data-theme="dark"]{
+  --bg:#0e1520; --bg-soft:#131c29; --card:#16202e; --text:#e8eef5;
+  --muted:#9aabbd; --line:#243144; --brand:#3fbfa5; --brand-soft:#16302c;
+  --accent:#f0b45a; --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);
+  font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:62px;max-width:1080px;margin:0 auto;padding:0 20px}
+.logo{font-weight:700;font-size:18px;color:var(--text)}
+.logo span{color:var(--brand)}
+.nav .back{margin-left:auto;font-size:14.5px;color:var(--muted)}
+.nav .back:hover{color:var(--brand)}
+.theme-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;
+  width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1}
+
+.top{padding:54px 0 34px;background:radial-gradient(800px 320px at 15% -20%,var(--brand-soft),transparent 70%)}
+.tag{display:inline-block;font-size:13px;color:var(--brand);background:var(--brand-soft);
+  padding:5px 13px;border-radius:99px;margin-bottom:16px;font-weight:500}
+h1{font-size:clamp(26px,4.6vw,36px);letter-spacing:-.4px;margin-bottom:12px;line-height:1.3}
+.sub{color:var(--muted);font-size:16px;max-width:680px}
+.switch{margin-top:22px;font-size:14px;color:var(--muted)}
+.switch a{padding:7px 15px;border-radius:99px;background:var(--card);
+  border:1px solid var(--line);display:inline-block;transition:.18s}
+.switch a:hover{border-color:var(--brand)}
+
+main{padding:10px 0 50px}
+h2{font-size:22px;margin:48px 0 8px;letter-spacing:-.2px;display:flex;align-items:center;gap:9px;
+  scroll-margin-top:78px}
+h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--brand)}
+h3{font-size:16px;margin:30px 0 8px}
+.lede{color:var(--muted);font-size:15px;margin-bottom:14px}
+.db{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}
+.db span{font-size:12.5px;padding:4px 11px;border-radius:7px;background:var(--bg-soft);
+  border:1px solid var(--line);color:var(--muted)}
+
+figure{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px;box-shadow:var(--shadow);margin:20px 0}
+figure img{border-radius:8px;background:#fff;width:100%}
+figcaption{font-size:13.8px;color:var(--muted);margin-top:13px;line-height:1.75}
+figcaption b{color:var(--text)}
+
+.keys{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
+.key{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.key b{display:block;font-size:14.5px;margin-bottom:2px}
+.key span{font-size:13px;color:var(--muted)}
+
+.mth{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:20px 0}
+.mth h4{font-size:15px;margin-bottom:10px;color:var(--brand)}
+.mth p{font-size:14.6px;line-height:1.95;color:var(--muted)}
+.mth p+h4{margin-top:22px}
+.mth .cut{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+  font-size:13.3px;color:var(--muted)}
+
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+th,td{padding:10px 14px;border:1px solid var(--line);text-align:left}
+th{background:var(--bg-soft);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600;color:var(--brand)}
+
+.note{background:var(--brand-soft);border:1px solid var(--line);border-radius:10px;
+  padding:16px 18px;margin:34px 0 0;font-size:14.2px;color:var(--muted)}
+.note b{color:var(--text)}
+
+.cta{text-align:center;background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:14px;padding:34px 24px;margin:30px 0 0}
+.cta h3{font-size:20px;margin:0 0 8px}
+.cta p{color:var(--muted);font-size:14.8px;margin-bottom:20px}
+.btn{display:inline-block;padding:12px 26px;border-radius:10px;font-size:15px;
+  font-weight:500;background:var(--brand);color:#fff;border:1px solid transparent;margin:4px}
+.btn:hover{filter:brightness(1.08)}
+.btn2{background:var(--card);color:var(--text);border-color:var(--line)}
+.btn2:hover{border-color:var(--brand);color:var(--brand);filter:none}
+
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;
+  color:var(--muted);font-size:13.3px;background:var(--bg-soft);margin-top:50px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">🧬 <span>数据分析的小能手</span>工作室</a>
+    <a href="index.html#services" class="back">← 返回服务项目</a>
+    <button class="theme-btn" id="themeBtn" aria-label="切换主题">🌙</button>
+  </div>
+</header>
+
+<div class="top">
+  <div class="wrap">
+    <span class="tag">🧪 小分子 – 蛋白</span>
+    <h1>小分子 – 蛋白<br>对接与分子动力学</h1>
+    <p class="sub">中药活性成分、天然产物、小分子药物与靶点蛋白的对接，
+    以及 100 ns 分子动力学模拟验证。下面是实际交付标准：出什么图、图怎么读、方法学怎么写。
+    所有图均为演示模板，<b>不含任何委托方数据</b>。</p>
+    <div class="switch">另一类体系 →　<a href="docking-pp.html">🧬 蛋白 – 蛋白 · 对接与动力学</a></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <h2>一、分子对接结果可视化</h2>
+  <p class="lede">每个「成分–靶点」组合交付三联图：整体结合位置、活性口袋放大的 3D 结合模式、
+  以及标注全部相互作用类型的 2D 图。残基编号、作用类型、图例齐全，可直接放进论文。</p>
+  <div class="db"><span>PubChem</span><span>ChemOffice 20.0</span><span>RCSB PDB</span>
+    <span>PyMOL 2.6.0</span><span>MOE 2019</span><span>Discovery Studio 2019</span></div>
+
+  <figure>
+    <img src="images/demo-dock1.jpg" alt="分子对接结合模式与 2D 相互作用图示例 1" loading="lazy">
+    <figcaption><b>示例 1 ·</b> 左：配体在受体中的整体结合位置（PyMOL 卡通模型）；
+    中：活性口袋放大，黄色虚线为氢键，标注具体残基（ASP-348、LEU-273、GLY-344、MET-341、ALA-293、GLU-339、THR-338、ASP-404、ALA-390）；
+    右：Discovery Studio 2D 相互作用图，区分常规氢键、碳氢键、范德华力与 Pi-Alkyl 作用。</figcaption>
+  </figure>
+
+  <figure>
+    <img src="images/demo-dock2.jpg" alt="分子对接结合模式与 2D 相互作用图示例 2" loading="lazy">
+    <figcaption><b>示例 2 ·</b> 同一套出图规范应用于另一组配体–受体。
+    2D 图中额外呈现 Pi-Anion 作用（ASP-404），可用于讨论关键残基的作用机制差异。</figcaption>
+  </figure>
+
+  <h3>结合能判读标准</h3>
+  <table>
+    <tr><th>结合能</th><th>结合活性判定</th></tr>
+    <tr><td>&lt; −4.25 kcal/mol</td><td>两者间有一定的结合活性</td></tr>
+    <tr><td>&lt; −5.0 kcal/mol</td><td>有较好的结合活性</td></tr>
+    <tr><td>&lt; −7.0 kcal/mol</td><td>有强烈的结合活性</td></tr>
+  </table>
+  <p class="lede">结合能越低，意味着小分子活性成分与靶点可能具有越强的结合活性。
+  交付时附完整对接打分表，可按结合能排序筛选核心成分。</p>
+
+  <h3>多成分 × 多靶点：结合能热图</h3>
+  <p class="lede">网络药理学项目常常是「多个活性成分 × 多个核心靶点」的组合对接，
+  几十上百个结合能数值堆在表格里很难看出规律。这时可以额外出一张<b>结合能热图</b>，
+  一眼看出哪些成分–靶点组合结合最强，直接支撑「关键成分 / 核心靶点」的结论。</p>
+
+  <figure>
+    <img src="images/demo-heatmap.jpg" alt="多成分多靶点分子对接结合能热图" loading="lazy">
+    <figcaption><b>示例 ·</b> 4 个活性成分 × 4 个核心靶点的结合能热图。
+    颜色越蓝表示结合能越低、结合越强；每格标注具体数值（kcal/mol）。
+    图中 quercetin 与 aloe-emodin 对 STAT3 的结合能均达 −8.0 kcal/mol，
+    属于「强烈结合活性」区间，可作为后续分子动力学模拟的优先候选。
+    <br><b>说明：</b>成分数与靶点数不限，行列均可按结合能聚类排序；配色、标注、尺寸按期刊要求调整。</figcaption>
+  </figure>
+
+  <h2>二、100 ns 分子动力学模拟</h2>
+  <p class="lede">对接结果良好的复合物，可进一步做 100 ns 动力学模拟验证稳定性。
+  一张六联图覆盖审稿人最常追问的全部指标。</p>
+
+  <figure>
+    <img src="images/demo-md.jpg" alt="分子动力学模拟 RMSD RMSF Rg 氢键 自由能形貌图" loading="lazy">
+    <figcaption><b>图 1 ·</b> 复合物的分子动力学模拟结果。
+    <b>a</b> RMSD 曲线（体系稳定性，判断何时达到平衡）；
+    <b>b</b> RMSF 曲线（每个残基相对平均位置的波动，反映各区域柔韧性）；
+    <b>c</b> Rg 蛋白旋转半径（整体结构紧密性）；
+    <b>d</b> 氢键数量随时间变化（与对接结果相互印证）；
+    <b>e</b> 自由能形貌图 3D；<b>f</b> 自由能形貌图 2D（能量最低的分散簇即为结合最紧密的构象）。</figcaption>
+  </figure>
+
+  <div class="keys">
+    <div class="key"><b>RMSD</b><span>体系稳定性与平衡时间</span></div>
+    <div class="key"><b>RMSF</b><span>残基柔韧性与关键结合区域</span></div>
+    <div class="key"><b>Rg</b><span>结构紧密性变化</span></div>
+    <div class="key"><b>H-bond</b><span>氢键数量与稳定性</span></div>
+    <div class="key"><b>FEL 3D / 2D</b><span>自由能形貌与优势构象</span></div>
+    <div class="key"><b>结合能打分表</b><span>全部组合排序结果</span></div>
+  </div>
+
+  <h2>三、方法学描述模板</h2>
+  <p class="lede">交付物包含一份填好参数的方法学描述，软件名称、版本号、参数设置齐全，
+  可直接放进论文的 Methods 部分——很多同行不给这个。以下为模板节选。</p>
+
+  <div class="mth">
+    <h4>1 · 分子对接</h4>
+    <p>通过 PubChem 数据库获取小分子配体的 2D 结构，将 2D 结构输入 ChemOffice 20.0 软件制作其 3D 结构，
+    保存为 mol2 文件。然后运用 RCSB PDB 数据库筛选蛋白靶点且分辨率较高的晶体结构作为分子对接受体，
+    利用 PyMOL 2.6.0 软件对蛋白质进行去水、去磷酸根等操作，保存为 PDB 文件。
+    采用 Molecular Operating Environment 2019 软件对化合物进行能量最小化，对靶点蛋白进行预处理并寻找活性口袋。
+    最后，运行 MOE 2019 进行分子对接，运算次数设置为 50 次。根据结合能大小来评估两者的结合活性，
+    并将结果通过 PyMOL 2.6.0、Discovery Studio 2019 软件进行可视化处理。</p>
+
+    <h4>2 · 分子动力学模拟参数</h4>
+    <p>采用 GROMACS 2020.3 软件对复合物进行分子动力学模拟。优化模拟盒的尺寸，
+    使蛋白质原子与盒子边界之间的距离大于 1.0 nm；进行系统能量最小化，以减少原子接触或重叠。
+    采用 NVT 与 NPT 系综进行平衡模拟，模拟总时长为 100 ns。
+    分别采用 V-rescale 与 Parrinello-Rahman 方法控制温度和压力。
+    范德华力计算采用 Lennard-Jones 函数，非键截断距离为 1.4 nm；
+    所有原子的键长均受 LINCS 算法约束；
+    静电相互作用采用粒子网格 Ewald（PME）方法计算，傅里叶间距为 0.16 nm。</p>
+
+    <h4>3 · 结果描述（节选）</h4>
+    <p>基于良好的对接结果，在 100 ns 内进行分子动力学模拟，以进一步评估相互作用。
+    选择均方根偏差（RMSD）作为评价配体与蛋白受体结合体系稳定性的标准；
+    均方根波动（RMSF）用于计算每个原子相对于其平均位置的波动，反映蛋白质各区域的柔韧性；
+    旋转半径（Rg）用于证明模拟过程整体结构的紧密性；
+    并统计模拟期间复合物中氢键的总数，与对接结果相互印证。
+    最后绘制自由能形貌图，观察能量最低的分散簇。</p>
+
+    <p class="cut">📄 完整版包含结果描述模板（平均 RMSD / RMSF / Rg 数值填写位、
+    残基相互作用描述句式、结论段落），随项目一并交付。</p>
+  </div>
+
+  <div class="note">
+    ⚠️ <b>关于本页图片：</b>以上均为方法学演示用模板图，不来自任何委托方的真实项目数据。
+    委托方的数据与结果不会出现在本站或任何对外材料中，除非事先取得书面同意。
+    详见<a href="disclaimer.html">《免责声明》</a>第十一条。
+  </div>
+
+  <div class="cta">
+    <h3>想做同样的分析？</h3>
+    <p>把你的成分和靶点发我，我先看可行性，再给方案和报价。</p>
+    <a href="index.html#contact" class="btn">联系咨询 →</a>
+    <a href="docking-pp.html" class="btn btn2">🧬 看蛋白 – 蛋白对接</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="margin-bottom:8px">
+      <a href="index.html">返回首页</a>　·　<a href="docking-pp.html">蛋白–蛋白对接</a>　·　<a href="pharm-mono.html">单体网络药理学</a>　·　<a href="disclaimer.html">免责声明</a>
+    </div>
+    <div>© 2026 数据分析的小能手工作室 · 保留所有权利</div>
+  </div>
+</footer>
+
+<script>
+const root=document.documentElement, tb=document.getElementById('themeBtn');
+const saved=localStorage.getItem('theme');
+const init=saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+root.dataset.theme=init; tb.textContent=init==='dark'?'☀️':'🌙';
+tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';
+  root.dataset.theme=t; localStorage.setItem('theme',t); tb.textContent=t==='dark'?'☀️':'🌙';};
+</script>
+</body>
+</html>

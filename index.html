@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>生信分析服务 | 网络药理学 · 分子对接 · 分子动力学 · 转录组 · 代码答疑</title>
-<meta name="description" content="提供转录组/单细胞分析、基因组重测序、公共数据挖掘发文、网络药理学、生信代码教学与长期答疑售后服务。">
+<title>中药数据挖掘 · 网络药理学 · 生信分析服务 | 数据分析的小能手工作室</title>
+<meta name="description" content="提供中药数据挖掘（中医传承计算平台、关联规则、聚类、隐结构）、网络药理学（靶点筛选、PPI、GO/KEGG 富集）、分子对接与 100ns 分子动力学模拟（RMSD/RMSF/Rg/自由能形貌图）、转录组与公共数据挖掘发文、生信代码教学与长期答疑。可开发票、可签合同。">
 <style>
 :root{
   --bg:#ffffff; --bg-soft:#f6f8fb; --card:#ffffff; --text:#16202c;
@@ -66,6 +66,15 @@ h1 em{font-style:normal;color:var(--brand)}
 .stat b{display:block;font-size:26px;color:var(--brand)}
 .stat small{color:var(--muted);font-size:13.5px}
 
+/* ---------- 信任条 ---------- */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--bg-soft);padding:20px 0}
+.trust-in{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.trust-i{display:flex;gap:11px;align-items:flex-start}
+.trust-i .ti{font-size:19px;line-height:1.3}
+.trust-i b{display:block;font-size:14.5px;margin-bottom:1px}
+.trust-i span{font-size:12.5px;color:var(--muted);line-height:1.5}
+
 /* ---------- 通用区块 ---------- */
 section{padding:66px 0}
 .alt{background:var(--bg-soft)}
@@ -85,6 +94,13 @@ section{padding:66px 0}
 .card li{padding-left:18px;position:relative;margin-bottom:5px}
 .card li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-size:13px}
 .card .go{font-size:14px;color:var(--brand);font-weight:500}
+.card .go-demo{display:inline-block;padding:8px 15px;border-radius:8px;
+  background:var(--brand-soft);border:1px solid var(--brand);align-self:flex-start;transition:.18s}
+.card .go-demo:hover{background:var(--brand);color:#fff}
+.card .go-wrap{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.card .go-wrap .go-demo{text-align:center}
+.card .go-soon{font-size:12px;color:var(--muted);opacity:.85;text-align:center}
+.card .go-soon::before{content:"🔜 ";}
 
 /* ---------- 流程 ---------- */
 .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));counter-reset:s}
@@ -106,10 +122,20 @@ section{padding:66px 0}
 .contact{display:grid;gap:26px;grid-template-columns:1fr 1fr;align-items:start}
 @media(max-width:820px){.contact{grid-template-columns:1fr}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;box-shadow:var(--shadow)}
-.qr{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px}
-.qr figure{text-align:center;flex:1;min-width:130px}
-.qr img{width:100%;max-width:160px;margin:0 auto 8px;border-radius:10px;border:1px solid var(--line);background:var(--bg-soft)}
-.qr figcaption{font-size:13.5px;color:var(--muted)}
+.qr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.qr figure{text-align:center;border:1px solid var(--line);border-radius:12px;
+  padding:14px 12px 12px;background:var(--bg-soft);transition:.2s}
+.qr figure:hover{border-color:var(--dot);transform:translateY(-2px)}
+.qr img{width:100%;max-width:150px;margin:0 auto 10px;border-radius:8px;
+  border:1px solid var(--line);background:#fff}
+.qr figcaption{line-height:1.45}
+.qr .nm{display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:14.5px;font-weight:600;color:var(--text)}
+.qr .nm::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.qr .ds{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.qr .wx{--dot:#07c160} .qr .qq{--dot:#12b7f5}
+.qr .xy{--dot:#f5c518} .qr .xhs{--dot:#ff2442}
+@media(max-width:400px){.qr{grid-template-columns:1fr}}
 .info{margin-top:20px;font-size:14.5px;color:var(--muted);line-height:2}
 .info b{color:var(--text);font-weight:600}
 label{display:block;font-size:14px;margin:14px 0 6px;font-weight:500}
@@ -119,6 +145,17 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--brand-soft);bord
 textarea{min-height:104px;resize:vertical}
 form .btn{width:100%;margin-top:20px}
 .hint{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+input.err,textarea.err{border-color:#e0574f;background:rgba(224,87,79,.05)}
+.done{display:none;text-align:center;padding:6px 0}
+.done.show{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.done-t{font-size:17px;font-weight:600;color:var(--brand);margin:10px 0 8px}
+.done-p{font-size:14.5px;color:var(--muted);margin-bottom:18px}
+.done-p b{color:var(--text)}
+.done img{width:190px;margin:0 auto 18px;border-radius:10px;border:1px solid var(--line)}
+.done-a{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.done-a .btn{padding:9px 18px;font-size:14px}
+#reqText{min-height:130px;font-size:13px;text-align:left;color:var(--muted)}
 
 /* ---------- FAQ ---------- */
 details{background:var(--card);border:1px solid var(--line);border-radius:11px;
@@ -157,18 +194,33 @@ footer a:hover{color:var(--brand)}
 <!-- ===== 首屏 ===== -->
 <div class="hero">
   <div class="wrap">
-    <span class="tagline">● 一对一沟通 · 结果可复现 · 长期答疑</span>
+    <span class="tagline">● 闲鱼高信誉卖家 · 一对一沟通 · 结果可复现 · 长期答疑</span>
     <h1>专业<em>生物信息分析</em>服务<br>让你的数据真正跑出结果</h1>
-    <p class="sub">转录组、单细胞、基因组重测序、公共数据库挖掘、网络药理学，以及生信代码教学与长期答疑。从原始数据到发表级图表，全流程交付分析脚本与结果报告。</p>
+    <p class="sub">中药数据挖掘、网络药理学、分子对接与分子动力学、转录组与单细胞、公共数据库挖掘，以及生信代码教学与长期答疑。从原始数据到发表级图表，全流程交付分析脚本、结果报告与可直接引用的方法学描述。</p>
     <div class="btns">
       <a href="#contact" class="btn btn-primary">免费咨询需求 →</a>
       <a href="#services" class="btn btn-ghost">查看服务与报价</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>5+</b><small>核心分析方向</small></div>
+      <div class="stat"><b>7+</b><small>核心分析方向</small></div>
       <div class="stat"><b>100%</b><small>交付原始脚本</small></div>
       <div class="stat"><b>长期</b><small>结果答疑支持</small></div>
+      <div class="stat"><b>2000+</b><small>小红书关注</small></div>
     </div>
+  </div>
+</div>
+
+<!-- ===== 信任条 ===== -->
+<div class="trust">
+  <div class="wrap trust-in">
+    <div class="trust-i"><span class="ti">🏢</span><div>
+      <b>公司主体承接</b><span>已注册科技公司 · 非个人接单</span></div></div>
+    <div class="trust-i"><span class="ti">🧾</span><div>
+      <b>支持开具发票</b><span>技术服务费 · 可用于课题报销</span></div></div>
+    <div class="trust-i"><span class="ti">📄</span><div>
+      <b>可签技术服务合同</b><span>支持对公转账 · 走课题经费</span></div></div>
+    <div class="trust-i"><span class="ti">🔒</span><div>
+      <b>数据保密</b><span>可签保密协议 · 结束后销毁</span></div></div>
   </div>
 </div>
 
@@ -182,31 +234,59 @@ footer a:hover{color:var(--brand)}
     <div class="grid">
 
       <div class="card">
-        <div class="ico">🧫</div>
-        <h3>转录组 / 单细胞分析</h3>
-        <div class="price">¥800 起</div>
+        <div class="ico">🌿</div>
+        <h3>中药数据挖掘</h3>
+        <div class="price">¥600 起</div>
         <ul>
-          <li>Bulk RNA-seq：质控、比对、定量</li>
-          <li>差异基因 + GO/KEGG/GSEA 富集</li>
-          <li>单细胞：降维聚类、细胞注释</li>
-          <li>拟时序、细胞通讯、亚群分析</li>
-          <li>WGCNA 共表达网络</li>
+          <li>中医传承计算平台 V3.5（正版授权）</li>
+          <li>四气五味、归经、功效频次统计</li>
+          <li>关联规则分析（SPSS Modeler / Apriori）</li>
+          <li>聚类分析（SPSS / R）</li>
+          <li>隐结构模型数据挖掘</li>
+          <li>R 语言定制化中药数据挖掘</li>
         </ul>
         <a href="#contact" class="go">咨询这项服务 →</a>
       </div>
 
       <div class="card">
-        <div class="ico">🧬</div>
-        <h3>基因组 / 重测序分析</h3>
-        <div class="price">¥1200 起</div>
+        <div class="ico">🕸️</div>
+        <h3>网络药理学</h3>
+        <div class="price">¥900 起</div>
         <ul>
-          <li>WGS / WES 标准分析流程</li>
-          <li>SNP / InDel / CNV / SV 检测</li>
-          <li>变异注释与致病性筛选</li>
-          <li>群体遗传、进化树、选择信号</li>
-          <li>基因组组装与注释</li>
+          <li>复方 / 单药 / 单体靶点筛选（多数据库）</li>
+          <li>目标疾病靶点筛选与药物-疾病交集</li>
+          <li>Venn 图绘制</li>
+          <li>药物-成分-靶点网络图绘制与美化</li>
+          <li>PPI 网络构建、美化与拓扑分析</li>
+          <li>交集靶点 GO / KEGG 富集、气泡图</li>
+          <li>关键成分与核心靶点确定（附 degree 值）</li>
+          <li>分子对接验证（可选）</li>
         </ul>
-        <a href="#contact" class="go">咨询这项服务 →</a>
+        <div class="go-wrap">
+          <a href="pharm-mono.html" class="go go-demo">🕸️ 单体网络药理学 · 流程与样图 →</a>
+          <a href="pharm-formula.html" class="go go-demo">🌿 复方网络药理学 · 流程与样图 →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ico">⚛️</div>
+        <h3>分子对接 / 分子动力学</h3>
+        <div class="price">¥500 起</div>
+        <ul>
+          <li><b>小分子 – 蛋白</b>：配体 3D 构建、口袋识别、50 次对接</li>
+          <li>结合能分级评估 + 氢键 / 疏水 / 静电解析</li>
+          <li>多成分 × 多靶点结合能热图</li>
+          <li><b>蛋白 – 蛋白</b>：HDOCK 大分子对接</li>
+          <li>结合界面残基分析、Top 10 模型打分表</li>
+          <li>PyMOL、Discovery Studio 出图可视化</li>
+          <li>100 ns 分子动力学模拟（GROMACS）</li>
+          <li>RMSD / RMSF / Rg / 氢键数量曲线</li>
+          <li>自由能形貌图（2D / 3D）</li>
+        </ul>
+        <div class="go-wrap">
+          <a href="docking.html" class="go go-demo">🧪 小分子 – 蛋白 · 对接与动力学 →</a>
+          <a href="docking-pp.html" class="go go-demo">🧬 蛋白 – 蛋白 · 对接与动力学 →</a>
+        </div>
       </div>
 
       <div class="card">
@@ -224,15 +304,15 @@ footer a:hover{color:var(--brand)}
       </div>
 
       <div class="card">
-        <div class="ico">🌿</div>
-        <h3>网络药理学</h3>
-        <div class="price">¥900 起</div>
+        <div class="ico">🧫</div>
+        <h3>转录组 / 单细胞分析</h3>
+        <div class="price">¥800 起</div>
         <ul>
-          <li>中药成分-靶点数据库检索</li>
-          <li>疾病靶点交集与 PPI 网络</li>
-          <li>核心靶点筛选与通路富集</li>
-          <li>成分-靶点-通路网络图</li>
-          <li>分子对接验证（可选）</li>
+          <li>Bulk RNA-seq：质控、比对、定量</li>
+          <li>差异基因 + GO/KEGG/GSEA 富集</li>
+          <li>单细胞：降维聚类、细胞注释</li>
+          <li>拟时序、细胞通讯、亚群分析</li>
+          <li>WGCNA 共表达网络</li>
         </ul>
         <a href="#contact" class="go">咨询这项服务 →</a>
       </div>
@@ -256,6 +336,7 @@ footer a:hover{color:var(--brand)}
         <h3>定制化项目</h3>
         <div class="price">面议</div>
         <ul>
+          <li>中药 + 网络药理学 + 实验验证一条龙</li>
           <li>多组学联合分析</li>
           <li>机器学习 / 深度学习建模</li>
           <li>课题全程分析陪跑</li>
@@ -292,12 +373,13 @@ footer a:hover{color:var(--brand)}
       <p>交付不是结束，把结果讲明白才算完成</p>
     </div>
     <div class="support">
-      <div class="sup"><h4>📦 完整交付</h4><p>结果表格、高清图表（PDF/TIFF）、全套可复现分析脚本，全部给你。</p></div>
+      <div class="sup"><h4>📦 完整交付</h4><p>结果表格、高清图表（PDF/TIFF）、全套可复现分析脚本，以及<b>可直接写进论文的方法学描述</b>（含软件版本与参数），全部给你。</p></div>
       <div class="sup"><h4>🔁 免费修改</h4><p>交付后 <b>30 天内</b>，图表配色、样式、参数微调等免费修改。</p></div>
       <div class="sup"><h4>💬 结果讲解</h4><p>提供一次远程讲解，把分析思路和每张图的含义讲清楚。</p></div>
       <div class="sup"><h4>📝 返修支持</h4><p>论文投稿后审稿人提出的数据分析问题，优先协助补充分析。</p></div>
+      <div class="sup"><h4>🧾 发票与合同</h4><p>由已注册的科技公司主体承接，可开具发票、签订技术服务合同，支持对公转账走课题经费。主体全称与税号在下单确认时提供。</p></div>
       <div class="sup"><h4>👥 交流群</h4><p>加入客户交流群，日常生信问题随时提问，长期有效。</p></div>
-      <div class="sup"><h4>🔒 数据保密</h4><p>数据仅用于本次分析，项目结束后按要求删除，可签保密协议。</p></div>
+      <div class="sup"><h4>🔒 数据保密</h4><p>数据仅用于本次分析。未经你同意，不会上传到任何第三方在线平台；项目结束后按要求删除，可免费签保密协议。</p></div>
     </div>
   </div>
 </section>
@@ -312,30 +394,39 @@ footer a:hover{color:var(--brand)}
     <div class="contact">
 
       <div class="panel">
-        <h3 style="font-size:18px;margin-bottom:14px">扫码直接沟通</h3>
+        <h3 style="font-size:18px;margin-bottom:2px">扫码找我</h3>
+        <p style="color:var(--muted);font-size:14px">四个渠道任选，微信响应最快；怕踩坑就走闲鱼，平台担保</p>
         <div class="qr">
-          <figure>
-            <img src="images/wechat.png" alt="微信二维码" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><rect width=%22160%22 height=%22160%22 fill=%22%23eef2f6%22/><text x=%2280%22 y=%2285%22 font-size=%2213%22 fill=%22%23889%22 text-anchor=%22middle%22>放微信二维码</text></svg>'">
-            <figcaption>微信 · 咨询下单</figcaption>
+          <figure class="wx">
+            <img src="images/wechat.png" alt="微信二维码">
+            <figcaption><span class="nm">微信</span><span class="ds">咨询下单 · 响应最快</span></figcaption>
           </figure>
-          <figure>
-            <img src="images/group.png" alt="QQ二维码" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><rect width=%22160%22 height=%22160%22 fill=%22%23eef2f6%22/><text x=%2280%22 y=%2285%22 font-size=%2213%22 fill=%22%23889%22 text-anchor=%22middle%22>放交流群二维码</text></svg>'">
-            <figcaption>QQ · 免费答疑</figcaption>
+          <figure class="xy">
+            <img src="images/xianyu.png" alt="闲鱼二维码">
+            <figcaption><span class="nm">闲鱼</span><span class="ds">平台担保交易 · 高信誉</span></figcaption>
+          </figure>
+          <figure class="xhs">
+            <img src="images/xiaohongshu.png" alt="小红书二维码">
+            <figcaption><span class="nm">小红书</span><span class="ds">答疑视频 · 2000+ 关注</span></figcaption>
+          </figure>
+          <figure class="qq">
+            <img src="images/group.png" alt="QQ二维码">
+            <figcaption><span class="nm">QQ</span><span class="ds">免费答疑</span></figcaption>
           </figure>
         </div>
         <div class="info">
           <b>微信号：</b>Luckiness2026y<br>
           <b>Q　Q：</b>1321269600<br>
           <b>邮　箱：</b><a href="mailto:dingxiao622@foxmail.com">dingxiao622@foxmail.com</a><br>
-          <b>响应时间：</b>工作日 9:00–22:00，通常 2 小时内回复
+          <b>响应时间：</b>工作日 9:00–22:00，通常 2 小时内回复<br>
+          <b>开　票：</b>支持，下单时说明即可
         </div>
       </div>
 
       <div class="panel">
-        <h3 style="font-size:18px;margin-bottom:4px">在线留言</h3>
-        <p style="color:var(--muted);font-size:14px">填写需求，我会通过邮件或微信联系你</p>
-        <!-- ⚠️ 上线前把 action 换成你自己的 Formspree 地址 -->
-        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <h3 style="font-size:18px;margin-bottom:4px">整理你的需求</h3>
+        <p style="color:var(--muted);font-size:14px">填完点按钮，自动整理成一段话并复制，加微信直接粘贴发我即可</p>
+        <form id="reqForm" novalidate>
           <label for="n">称呼 *</label>
           <input id="n" name="姓名" required placeholder="怎么称呼你">
 
@@ -344,10 +435,11 @@ footer a:hover{color:var(--brand)}
 
           <label for="s">需要的服务</label>
           <select id="s" name="服务类型">
-            <option>转录组 / 单细胞分析</option>
-            <option>基因组 / 重测序分析</option>
-            <option>公共数据挖掘 / 发文</option>
+            <option>中药数据挖掘</option>
             <option>网络药理学</option>
+            <option>分子对接 / 分子动力学</option>
+            <option>公共数据挖掘 / 发文</option>
+            <option>转录组 / 单细胞分析</option>
             <option>代码教学 / 答疑指导</option>
             <option>定制化项目 / 还不确定</option>
           </select>
@@ -355,9 +447,21 @@ footer a:hover{color:var(--brand)}
           <label for="m">需求描述 *</label>
           <textarea id="m" name="需求描述" required placeholder="例如：12 个样本的小鼠肝脏 RNA-seq 原始数据，想做差异表达和 KEGG 富集，希望两周内出结果"></textarea>
 
-          <button type="submit" class="btn btn-primary">提交需求</button>
-          <p class="hint">信息仅用于联系与报价，不会外传</p>
+          <button type="submit" class="btn btn-primary">📋 整理并复制需求</button>
+          <p class="hint">信息只在你本机整理，不会上传到任何服务器</p>
         </form>
+
+        <div id="reqDone" class="done">
+          <div class="done-t">✅ 需求已复制到剪贴板</div>
+          <p class="done-p">扫下面的码加我微信，直接<b>长按粘贴</b>发过来就行。我看到后会给你方案和报价。</p>
+          <img src="images/wechat.png" alt="微信二维码">
+          <div class="done-a">
+            <a href="#" id="mailLink" class="btn btn-ghost">或发到我邮箱</a>
+            <button type="button" id="reqBack" class="btn btn-ghost">返回修改</button>
+          </div>
+          <textarea id="reqText" readonly aria-label="已整理的需求"></textarea>
+          <p class="hint">复制失败？上面框里的文字可以手动全选复制</p>
+        </div>
       </div>
 
     </div>
@@ -376,7 +480,8 @@ footer a:hover{color:var(--brand)}
     <p>原始数据（fastq / 表达矩阵 / 芯片数据等）、样本分组信息，以及你希望得到的结果。如果只有公共数据库编号（如 GSE 号），告诉我编号即可。</p></details>
 
     <details><summary>大概多久能做完？</summary>
-    <p>常规转录组差异分析 3–5 个工作日；单细胞、多组学、复杂建模项目 1–3 周。急件可加急，具体在报价时约定。</p></details>
+    <p>常规网络药理学、中药数据挖掘 3–5 个工作日；转录组差异分析 3–5 个工作日；
+    单细胞、多组学、分子对接 + 动力学等复杂项目 1–3 周。急件可加急，具体在报价时约定。</p></details>
 
     <details><summary>会给我分析代码吗？</summary>
     <p>会。所有项目都交付完整可复现的 R / Python / Shell 脚本，并附运行说明，方便你自己复现和修改。</p></details>
@@ -387,8 +492,14 @@ footer a:hover{color:var(--brand)}
     <details><summary>结果我看不懂怎么办？</summary>
     <p>交付后提供一次远程讲解，逐图说明含义和结论。后续在客户群里也可以随时提问。</p></details>
 
+    <details><summary>能开发票吗？可以走课题经费报销吗？</summary>
+    <p>可以。业务由<b>已注册的科技公司主体</b>承接（非个人接单），开票内容为「技术服务费 / 信息技术服务费」，
+    可用于课题经费报销。需要开票请在下单时说明，并提供单位名称与税号；专用发票请提前沟通。
+    同时支持签订技术服务合同与对公转账。<b>开票主体的全称、税号、开户行等信息，会在下单确认时一并提供给你核验。</b></p></details>
+
     <details><summary>怎么付款？</summary>
-    <p>微信 / 支付宝转账。一般先付 50% 定金启动，交付后结清尾款。小额项目可一次性付清。</p></details>
+    <p>微信 / 支付宝转账，一般先付 50% 定金启动，交付后结清尾款，小额项目可一次性付清。
+    如果是第一次合作、担心风险，也可以直接走<b>闲鱼下单</b>——由平台担保，你确认收货后我才拿到钱。</p></details>
   </div>
 </section>
 
@@ -400,11 +511,17 @@ footer a:hover{color:var(--brand)}
       <a href="#support">答疑售后</a>
       <a href="#faq">常见问题</a>
       <a href="#contact">联系咨询</a>
+      <a href="disclaimer.html"><b>免责声明</b></a>
     </div>
-    <div>© 2026 生信工作室 · 保留所有权利</div>
+    <div>© 2026 数据分析的小能手工作室 · 保留所有权利</div>
+    <div style="margin-top:6px;font-size:12.5px;opacity:.8">江苏 · 苏州　|　生物信息学技术服务 · 数据处理服务 · 软件开发</div>
     <p class="notice">
-      本站提供生物信息学数据分析技术服务与技术咨询。分析结果基于所提供数据与所选方法得出，
-      仅供科研参考，不作为临床诊断依据。服务内容、周期与价格以双方书面确认为准。
+      本站由已在江苏苏州注册的科技服务公司运营，提供生物信息学数据分析、技术开发与技术咨询服务。
+      分析结果基于所提供数据与所选方法得出，仅供科研参考，不作为临床诊断依据。
+      部分第三方数据库（如 KEGG、GeneCards、DrugBank 等）对商业用途设有独立授权要求，
+      相关结果仅供委托方在其自身获授权范围内用于科研目的。
+      服务内容、周期与价格以双方书面确认为准。
+      委托本方开展分析即视为已阅读并同意<a href="disclaimer.html">《免责声明》</a>全部内容。
     </p>
   </div>
 </footer>
@@ -417,6 +534,59 @@ const init=saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'lig
 root.dataset.theme=init; tb.textContent=init==='dark'?'☀️':'🌙';
 tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';
   root.dataset.theme=t; localStorage.setItem('theme',t); tb.textContent=t==='dark'?'☀️':'🌙';};
+
+// 需求整理 + 一键复制
+const form=document.getElementById('reqForm'), done=document.getElementById('reqDone');
+const out=document.getElementById('reqText'), mail=document.getElementById('mailLink');
+const EMAIL='dingxiao622@foxmail.com';
+
+function copy(t){
+  if(navigator.clipboard&&window.isSecureContext) return navigator.clipboard.writeText(t).catch(fallback.bind(null,t));
+  return Promise.resolve(fallback(t));
+}
+function fallback(t){
+  const ta=document.createElement('textarea');
+  ta.value=t; ta.style.cssText='position:fixed;top:-999px';
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy')}catch(e){}
+  document.body.removeChild(ta);
+}
+
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f={n:form.n,c:form.c,s:form.s,m:form.m};
+  let bad=null;
+  ['n','c','m'].forEach(k=>{
+    const el=f[k], empty=!el.value.trim();
+    el.classList.toggle('err',empty);
+    if(empty&&!bad) bad=el;
+  });
+  if(bad){bad.focus();return}
+
+  const txt=
+`【生信分析需求】
+称呼：${f.n.value.trim()}
+联系方式：${f.c.value.trim()}
+需要的服务：${f.s.value}
+需求描述：${f.m.value.trim()}
+
+（来自 shengxinlab.com）`;
+
+  out.value=txt;
+  mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('生信分析需求 - '+f.n.value.trim())+'&body='+encodeURIComponent(txt);
+  copy(txt).then(()=>{
+    form.style.display='none';
+    done.classList.add('show');
+    done.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+});
+
+document.getElementById('reqBack').onclick=()=>{
+  done.classList.remove('show'); form.style.display='';
+  form.scrollIntoView({behavior:'smooth',block:'center'});
+};
+form.querySelectorAll('input,textarea').forEach(el=>
+  el.addEventListener('input',()=>el.classList.remove('err')));
 
 // 手机端菜单
 const nl=document.getElementById('navlinks');

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单体网络药理学 · 分析流程与交付样图 | 数据分析的小能手工作室</title>
+<meta name="description" content="单体（单一活性成分）网络药理学完整分析流程与交付样图：多数据库靶点预测、疾病靶点整合、韦恩交集、成分-疾病-靶点网络、PPI 拓扑分析、GO/KEGG 富集与通路可视化，附方法学描述模板。">
+<style>
+:root{
+  --bg:#ffffff; --bg-soft:#f6f8fb; --card:#ffffff; --text:#16202c;
+  --muted:#5b6b7c; --line:#e4eaf1; --brand:#1e7f6e; --brand-soft:#e6f4f1;
+  --accent:#f0a02a; --shadow:0 1px 3px rgba(16,32,48,.06),0 8px 24px rgba(16,32,48,.06);
+}
+[data-theme="dark"]{
+  --bg:#0e1520; --bg-soft:#131c29; --card:#16202e; --text:#e8eef5;
+  --muted:#9aabbd; --line:#243144; --brand:#3fbfa5; --brand-soft:#16302c;
+  --accent:#f0b45a; --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);
+  font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:62px;max-width:1080px;margin:0 auto;padding:0 20px}
+.logo{font-weight:700;font-size:18px;color:var(--text)}
+.logo span{color:var(--brand)}
+.nav .back{margin-left:auto;font-size:14.5px;color:var(--muted)}
+.nav .back:hover{color:var(--brand)}
+.theme-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;
+  width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1}
+
+.top{padding:54px 0 30px;background:radial-gradient(800px 320px at 15% -20%,var(--brand-soft),transparent 70%)}
+.tag{display:inline-block;font-size:13px;color:var(--brand);background:var(--brand-soft);
+  padding:5px 13px;border-radius:99px;margin-bottom:16px;font-weight:500}
+h1{font-size:clamp(26px,4.6vw,36px);letter-spacing:-.4px;margin-bottom:12px;line-height:1.3}
+.sub{color:var(--muted);font-size:16px;max-width:680px}
+
+/* 流程条 */
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.flow a{font-size:13px;padding:6px 13px;border-radius:99px;background:var(--card);
+  border:1px solid var(--line);color:var(--muted);transition:.18s}
+.flow a:hover{border-color:var(--brand);color:var(--brand)}
+
+main{padding:14px 0 50px}
+.step{padding-top:44px;scroll-margin-top:70px}
+.step-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.step-n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-size:15px;font-weight:700}
+.step-h h2{font-size:21px;letter-spacing:-.2px}
+.lede{color:var(--muted);font-size:15px;margin-bottom:6px}
+.db{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 6px}
+.db span{font-size:12.5px;padding:4px 11px;border-radius:7px;background:var(--bg-soft);
+  border:1px solid var(--line);color:var(--muted)}
+
+figure{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px;box-shadow:var(--shadow);margin:18px 0}
+figure img{border-radius:8px;background:#fff;width:100%}
+figcaption{font-size:13.6px;color:var(--muted);margin-top:12px;line-height:1.75}
+figcaption b{color:var(--text)}
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.two figure{margin:18px 0 0}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+
+.out{background:var(--bg-soft);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:9px;padding:12px 16px;margin:16px 0;font-size:14.2px;color:var(--muted)}
+.out b{color:var(--text)}
+
+.mth{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:20px 0}
+.mth h4{font-size:15px;margin-bottom:10px;color:var(--brand)}
+.mth h4+h4{margin-top:22px}
+.mth p{font-size:14.5px;line-height:1.95;color:var(--muted)}
+.mth p+h4{margin-top:22px}
+.mth .cut{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.3px}
+
+.deliver{display:grid;gap:11px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:18px 0}
+.dv{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.dv b{display:block;font-size:14.4px;margin-bottom:2px}
+.dv span{font-size:12.8px;color:var(--muted)}
+
+.note{background:var(--brand-soft);border:1px solid var(--line);border-radius:10px;
+  padding:16px 18px;margin:34px 0 0;font-size:14.2px;color:var(--muted)}
+.note b{color:var(--text)}
+
+.cta{text-align:center;background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:14px;padding:34px 24px;margin:30px 0 0}
+.cta h3{font-size:20px;margin-bottom:8px}
+.cta p{color:var(--muted);font-size:14.8px;margin-bottom:20px}
+.btn{display:inline-block;padding:12px 28px;border-radius:10px;font-size:15px;
+  font-weight:500;background:var(--brand);color:#fff;border:1px solid transparent}
+.btn:hover{filter:brightness(1.08)}
+.btn2{background:var(--card);color:var(--text);border-color:var(--line);margin-left:8px}
+.btn2:hover{border-color:var(--brand);color:var(--brand);filter:none}
+
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;
+  color:var(--muted);font-size:13.3px;background:var(--bg-soft);margin-top:50px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">🧬 <span>数据分析的小能手</span>工作室</a>
+    <a href="index.html#services" class="back">← 返回服务项目</a>
+    <button class="theme-btn" id="themeBtn" aria-label="切换主题">🌙</button>
+  </div>
+</header>
+
+<div class="top">
+  <div class="wrap">
+    <span class="tag">🕸️ 单体网络药理学 · 流程与样图</span>
+    <h1>单体网络药理学<br>完整分析流程与交付样图</h1>
+    <p class="sub">针对<b>单一活性成分</b>（单体）的网络药理学分析。下面是完整六步流程、
+    每一步实际出什么图、以及可直接写进论文的方法学描述。
+    图为演示用示例，<b>不含任何委托方数据</b>。</p>
+    <div class="switch" style="margin-top:20px;font-size:14px;color:var(--muted)">多味中药 →　<a href="pharm-formula.html"
+      style="padding:7px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);display:inline-block">🌿 复方网络药理学 · 流程与样图</a></div>
+    <div class="flow">
+      <a href="#s1">① 成分靶点预测</a>
+      <a href="#s2">② 疾病靶点整合</a>
+      <a href="#s3">③ 交集靶点 · 韦恩图</a>
+      <a href="#s4">④ 成分-疾病-靶点网络</a>
+      <a href="#s5">⑤ PPI 网络与拓扑分析</a>
+      <a href="#s6">⑥ GO / KEGG 富集</a>
+      <a href="#s7">⑦ 通路可视化</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 1 -->
+  <section class="step" id="s1">
+    <div class="step-h"><span class="step-n">1</span><h2>活性成分靶点预测</h2></div>
+    <p class="lede">在 PubChem 检索目标单体，获取其 Canonical SMILES 编号，
+    随后在四个互补的靶点预测数据库中并行预测，合并去重后得到该成分的最终作用靶点集合。
+    多库并用是为了降低单一算法的偏倚——这也是审稿人最常追问的一点。</p>
+    <div class="db">
+      <span>PubChem</span><span>SwissTargetPrediction</span><span>SuperPred</span>
+      <span>ChEMBL</span><span>SEA</span><span>UniProt 基因名标准化</span>
+    </div>
+    <div class="out">📁 <b>结果文件 1 ·</b> 预测活性化合物靶点　—　示例项目对 1 个化合物预测，去重后得到 <b>124 个靶点</b></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" id="s2">
+    <div class="step-h"><span class="step-n">2</span><h2>疾病靶点筛选与整合</h2></div>
+    <p class="lede">以疾病英文名为关键词，在三个疾病基因数据库中检索并整合，去重后得到疾病相关靶点全集。
+    GeneCards 结果量大，可按 Relevance score 设阈值筛选（阈值需在方法学中说明）。</p>
+    <div class="db"><span>GeneCards</span><span>OMIM</span><span>TTD</span><span>去重合并</span></div>
+    <div class="out">📁 <b>结果文件 2 ·</b> 获取疾病基因靶点　—　示例：GeneCards 5464 个 + OMIM 559 个，整合去重后 <b>5944 个</b></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" id="s3">
+    <div class="step-h"><span class="step-n">3</span><h2>交集靶点与韦恩图</h2></div>
+    <p class="lede">将成分靶点与疾病靶点取交集，得到该单体治疗该疾病的<b>潜在作用靶点</b>，
+    这批基因是后续所有分析的输入。</p>
+    <figure>
+      <img src="images/np-venn.jpg" alt="成分靶点与疾病靶点韦恩图" loading="lazy">
+      <figcaption><b>韦恩图 ·</b> 成分靶点（124）与疾病靶点（5944）取交集，得到 <b>64 个</b>潜在作用靶点。
+      配色、字号、标注样式可按目标期刊要求调整。</figcaption>
+    </figure>
+    <div class="out">📁 <b>结果文件 3 ·</b> 药物主要成分基因与疾病基因取交　—　<b>64 个交集靶点</b></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" id="s4">
+    <div class="step-h"><span class="step-n">4</span><h2>成分-疾病-靶点网络</h2></div>
+    <p class="lede">用 Cytoscape 构建「成分–疾病–靶点」网络，直观呈现单体通过哪些靶点作用于该疾病。
+    节点形状与颜色按类别区分，布局与配色可定制。</p>
+    <figure>
+      <img src="images/np-network.jpg" alt="成分-疾病-靶点网络图" loading="lazy">
+      <figcaption><b>成分-疾病-靶点网络 ·</b> 橙色菱形代表药物成分，蓝色菱形代表疾病，
+      圆形节点代表共有靶点。交付时同步提供可编辑的 Cytoscape 会话文件（.cys），方便你自己微调。</figcaption>
+    </figure>
+    <div class="out">📁 <b>结果文件 4 ·</b> 成分疾病基因网络（含 .cys 源文件，可直接生成三线表）</div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" id="s5">
+    <div class="step-h"><span class="step-n">5</span><h2>PPI 网络构建与核心靶点筛选</h2></div>
+    <p class="lede">将交集靶点导入 STRING 构建蛋白互作网络，物种设为 Homo sapiens，
+    最低相互作用置信度 &gt; 0.4，隐藏游离节点。导出后在 Cytoscape 中计算
+    <b>Degree（度值）</b>、<b>Betweenness（介数）</b>、<b>Closeness（紧密度）</b>三项拓扑参数，
+    取度值前十的节点作为核心靶点。</p>
+    <figure>
+      <img src="images/np-ppi.jpg" alt="PPI 蛋白互作网络图" loading="lazy">
+      <figcaption><b>PPI 网络 ·</b> 示例网络含 <b>58 个节点、365 条边，平均度值 13.000</b>。
+      节点颜色越深、圆圈越大表示度值越高，即该靶点与其他靶点关联越紧密。
+      交付时附完整拓扑参数表，核心靶点可直接排序引用。</figcaption>
+    </figure>
+    <div class="out">📁 <b>结果文件 5 ·</b> PPI 网络图 + 拓扑参数表（Degree / Betweenness / Closeness）</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" id="s6">
+    <div class="step-h"><span class="step-n">6</span><h2>GO 与 KEGG 富集分析</h2></div>
+    <p class="lede">对交集靶点进行 GO 三本体（BP 生物过程 / CC 细胞组分 / MF 分子功能）注释
+    与 KEGG 通路富集，筛选 <b>P &lt; 0.05</b> 的条目。
+    同一份结果提供<b>多种出图风格</b>，你按期刊审美和版面挑一套用就行。</p>
+
+    <p class="lede" style="margin-top:22px"><b>GO 富集 · 三种出图风格</b></p>
+    <figure>
+      <img src="images/np-go1.jpg" alt="GO 三本体富集条形图（Enrichment Score）" loading="lazy">
+      <figcaption><b>风格 A ·</b> 三本体横向条形图，按 Enrichment Score 排序，BP / CC / MF 分色。</figcaption>
+    </figure>
+    <div class="two">
+      <figure>
+        <img src="images/np-go2.jpg" alt="GO 三本体纵向柱状图" loading="lazy">
+        <figcaption><b>风格 B ·</b> 纵向柱状图，三本体分区展示。</figcaption>
+      </figure>
+      <figure>
+        <img src="images/np-go3.jpg" alt="GO Top10 分面条形图" loading="lazy">
+        <figcaption><b>风格 C ·</b> Top10 分面条形图，按 Gene Count 排序。</figcaption>
+      </figure>
+    </div>
+
+    <p class="lede" style="margin-top:26px"><b>KEGG 通路 · 气泡图与条形图</b></p>
+    <div class="two">
+      <figure>
+        <img src="images/np-kegg-bubble1.jpg" alt="KEGG 通路气泡图（EnrichmentScore）" loading="lazy">
+        <figcaption><b>气泡图 A ·</b> 横轴为 −log₁₀(pvalue)，气泡大小表示 Count，颜色表示 pvalue。</figcaption>
+      </figure>
+      <figure>
+        <img src="images/np-kegg-bubble2.jpg" alt="KEGG Pathway Top20 气泡图" loading="lazy">
+        <figcaption><b>气泡图 B ·</b> Top20 通路，横轴 Gene Count，颜色映射 p.adjust。</figcaption>
+      </figure>
+    </div>
+    <div class="two">
+      <figure>
+        <img src="images/np-kegg-bar.jpg" alt="KEGG Pathway Top20 条形图" loading="lazy">
+        <figcaption><b>条形图 ·</b> Top20 通路，颜色映射 p.adjust。</figcaption>
+      </figure>
+      <figure>
+        <img src="images/np-kegg-anno2.jpg" alt="KEGG 通路分类注释图" loading="lazy">
+        <figcaption><b>分类注释图 ·</b> 按 KEGG 一级分类归组（人类疾病 / 机体系统 / 细胞过程 / 环境信息处理）。</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <img src="images/np-kegg-anno1.jpg" alt="KEGG pathway annotation 分类条形图" loading="lazy">
+      <figcaption><b>KEGG 层级注释 ·</b> 从代谢、遗传信息处理、环境信息处理、细胞过程、机体系统到人类疾病，
+      逐层统计基因数，适合在讨论部分说明通路的整体分布。</figcaption>
+    </figure>
+    <div class="out">📁 <b>结果文件 6 ·</b> GO / KEGG 富集分析　—　示例富集到 BP 1367 条、CC 78 项、MF 120 项、Pathway 139 条</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="step" id="s7">
+    <div class="step-h"><span class="step-n">7</span><h2>关键通路可视化</h2></div>
+    <p class="lede">挑选 p 值最显著的若干条通路做通路图渲染，
+    <b>红色标注</b>即为该单体作用于此通路的潜在靶点，可直观支撑机制讨论。</p>
+    <div class="two">
+      <figure>
+        <img src="images/np-path1.jpg" alt="KEGG 通路图 1" loading="lazy">
+        <figcaption><b>通路图 A ·</b> Progesterone-mediated oocyte maturation，红色为潜在靶点。</figcaption>
+      </figure>
+      <figure>
+        <img src="images/np-path2.jpg" alt="KEGG 通路图 2" loading="lazy">
+        <figcaption><b>通路图 B ·</b> Acute myeloid leukemia，红色为潜在靶点。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 交付清单 -->
+  <section class="step">
+    <div class="step-h"><span class="step-n">📦</span><h2>你会拿到什么</h2></div>
+    <div class="deliver">
+      <div class="dv"><b>6 份结果文件</b><span>从靶点预测到富集，按步骤编号归档</span></div>
+      <div class="dv"><b>全部高清图</b><span>PDF / TIFF 矢量，可直接投稿</span></div>
+      <div class="dv"><b>可编辑源文件</b><span>Cytoscape .cys、R 脚本，自己能改</span></div>
+      <div class="dv"><b>方法学描述</b><span>含数据库版本与参数，直接写进 Methods</span></div>
+      <div class="dv"><b>拓扑参数表</b><span>Degree / Betweenness / Closeness</span></div>
+      <div class="dv"><b>一次远程讲解</b><span>逐图说明含义与结论</span></div>
+    </div>
+  </section>
+
+  <!-- 方法学 -->
+  <section class="step">
+    <div class="step-h"><span class="step-n">📝</span><h2>方法学描述模板（节选）</h2></div>
+    <p class="lede">交付物包含一份填好参数的方法学描述。以下为节选，
+    <b>实际交付版本会替换为你项目的真实数值</b>，并附全部数据库的访问日期与版本号。</p>
+
+    <div class="mth">
+      <h4>1 · 活性成分靶点预测</h4>
+      <p>在 PubChem 数据库（https://pubchem.ncbi.nlm.nih.gov/）中检索目标化合物，获取其
+      Canonical SMILES 编号。将 SMILES 分别输入 SwissTargetPrediction
+      （http://www.swisstargetprediction.ch/）、SuperPred
+      （https://prediction.charite.de/subpages/target_prediction.php）、ChEMBL
+      （https://www.ebi.ac.uk/chembl/）与 SEA（https://sea.bkslab.org/）数据库预测其潜在作用靶点，
+      物种限定为 Homo sapiens。所得靶点经 UniProt 数据库标准化为官方基因名（Gene Symbol），
+      合并后去除重复项，得到该化合物的最终作用靶点集合。</p>
+
+      <h4>2 · 疾病靶点检索</h4>
+      <p>以疾病英文名为关键词，在 GeneCards（https://www.genecards.org/）、
+      OMIM（https://omim.org/）与 TTD（https://db.idrblab.net/ttd/）数据库中检索疾病相关基因，
+      合并三库结果并去除重复项，得到疾病相关靶点全集。</p>
+
+      <h4>3 · 交集靶点与网络构建</h4>
+      <p>将化合物靶点与疾病靶点上传至 InteractiVenn（https://www.interactivenn.net/）取交集并绘制韦恩图，
+      所得交集靶点即为该化合物治疗该疾病的潜在作用靶点。基于成分、疾病及其共有靶点，
+      使用 Cytoscape 软件构建并可视化「成分–疾病–靶点」网络。</p>
+
+      <h4>4 · PPI 网络与拓扑分析</h4>
+      <p>将潜在作用靶点导入 STRING 数据库（https://www.string-db.org/）构建蛋白质–蛋白质相互作用网络，
+      物种设定为 "Homo sapiens"，最低相互作用置信度设置为 &gt; 0.4，并隐藏游离节点。
+      将 PPI 数据导入 Cytoscape 软件，计算连接度（Degree）、节点介数（Betweenness）
+      与紧密度（Closeness）等拓扑结构特征值，选取度值排名前十的节点作为核心靶点。
+      网络中节点的颜色与大小依据度值调整，颜色越深、节点越大，代表该靶点与其他靶点的关联度越高。</p>
+
+      <h4>5 · GO 与 KEGG 富集分析</h4>
+      <p>对潜在作用靶点进行基因本体（Gene Ontology, GO）功能注释与京都基因与基因组百科全书
+      （Kyoto Encyclopedia of Genes and Genomes, KEGG）通路富集分析，
+      涵盖生物过程（biological process, BP）、细胞组分（cellular component, CC）
+      与分子功能（molecular function, MF）三个本体，以 P &lt; 0.05 作为显著性筛选标准，
+      并对结果进行可视化。选取 P 值最显著的通路进行通路图渲染，其中红色标注的节点
+      代表该化合物治疗该疾病的潜在作用靶点。</p>
+
+      <p class="cut">📄 <b>完整版</b>另含：结果描述段落模板（数值填写位、结论句式）、
+      参考文献格式建议、以及各数据库的访问日期与版本记录表，随项目一并交付。</p>
+    </div>
+  </section>
+
+  <div class="note">
+    ⚠️ <b>关于本页内容：</b>以上流程说明与全部图表均为本工作室原创的方法学演示模板，
+    不来自任何委托方的真实项目数据。委托方的数据与结果不会出现在本站或任何对外材料中，
+    除非事先取得书面同意，详见<a href="disclaimer.html">《免责声明》</a>第十一条。<br>
+    另请注意：部分数据库（如 GeneCards、KEGG）对商业用途设有独立授权要求，
+    相关结果仅供委托方在其自身获授权范围内用于科研目的。
+  </div>
+
+  <div class="cta">
+    <h3>想做同样的分析？</h3>
+    <p>告诉我成分名称和目标疾病，我先看数据库里能不能查到，再给方案和报价。</p>
+    <a href="index.html#contact" class="btn">联系咨询 →</a>
+    <a href="pharm-formula.html" class="btn btn2">🌿 看复方网络药理学</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="margin-bottom:8px">
+      <a href="index.html">返回首页</a>　·　<a href="pharm-formula.html">复方网络药理学</a>　·　<a href="docking.html">小分子–蛋白对接</a>　·　<a href="docking-pp.html">蛋白–蛋白对接</a>　·　<a href="disclaimer.html">免责声明</a>
+    </div>
+    <div>© 2026 数据分析的小能手工作室 · 保留所有权利</div>
+  </div>
+</footer>
+
+<script>
+const root=document.documentElement, tb=document.getElementById('themeBtn');
+const saved=localStorage.getItem('theme');
+const init=saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+root.dataset.theme=init; tb.textContent=init==='dark'?'☀️':'🌙';
+tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';
+  root.dataset.theme=t; localStorage.setItem('theme',t); tb.textContent=t==='dark'?'☀️':'🌙';};
+</script>
+</body>
+</html>
