@@ -386,7 +386,7 @@ $('save').onclick=async()=>{
  busy=true;$('save').disabled=true;
  try{
   const blob=await render(format);if(!blob)invalid('生成失败');
-  order??=crypto.randomUUID();await api('export',{ref:order});order=null;
+  order??={ref:crypto.randomUUID(),chart:tools[mode][1]};await api('export',order);order=null;
   if(downloadURL)URL.revokeObjectURL(downloadURL);
   const a=link(blob,name);downloadURL=a.href;a.textContent='再次保存 '+name+'（不扣次数）';a.className='link';
   $('retry').replaceChildren(a);$('retry').hidden=false;a.click();

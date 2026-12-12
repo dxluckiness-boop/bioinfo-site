@@ -1,3 +1,4 @@
+import {Buffer} from 'node:buffer';
 import {DurableObject} from 'cloudflare:workers';
 import {randomBytes,randomInt,createHash} from 'node:crypto';
 import {mail} from './smtp.js';
@@ -14,6 +15,20 @@ export default {
   const url=new URL(req.url);
   if(!url.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
   const path=url.pathname.slice(5);
+  if(path==='studio-admin'){
+   if(url.origin!=='https://shengxinlab.com'||req.method!=='POST'||req.headers.has('origin')||
+      !req.headers.has('content-length')||+req.headers.get('content-length')>2048)return problem('请求无效',403);
+   const sig=req.headers.get('x-studio-signature')||'';
+   if(!/^[a-f0-9]{128}$/.test(sig))return problem('需要管理授权',403);
+   try{
+    const raw=await req.text();
+    const pub=await crypto.subtle.importKey('raw',Buffer.from('c295c6433f030a155e4b3ded039841ef3198e0d68582ae84a83587fb3e0280fb','hex'),'Ed25519',false,['verify']);
+    if(!await crypto.subtle.verify('Ed25519',pub,Buffer.from(sig,'hex'),new TextEncoder().encode(raw)))return problem('管理签名无效',403);
+    const {at}=JSON.parse(raw);
+    if(!Number.isSafeInteger(at)||Math.abs(Date.now()-at)>60000)return problem('请同步电脑时间',403);
+    return await env.ACCOUNTS.get(env.ACCOUNTS.idFromName('studio-v1')).fetch('https://account/studio-admin',{method:'POST',body:raw})
+   }catch{return problem('管理服务异常，请刷新核对',503)}
+  }
   if(!paths.has(path))return problem('接口不存在',404);
   if(!['shengxinlab.com','www.shengxinlab.com'].includes(url.hostname)||url.protocol!=='https:')return problem('请访问 https://shengxinlab.com/plot',403);
   if(path==='me'?req.method!=='GET':(req.method!=='POST'||req.headers.get('origin')!==url.origin||req.headers.get('content-type')!=='application/json'))return problem('请求无效',403);
@@ -35,6 +50,8 @@ export class Accounts extends DurableObject{
   this.sql.exec(`
    CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT UNIQUE,wechat TEXT);
    CREATE TABLE IF NOT EXISTS ledger(uid TEXT REFERENCES users(id) ON DELETE CASCADE,ref TEXT,delta INTEGER,ts INTEGER,PRIMARY KEY(uid,ref));
+   CREATE TABLE IF NOT EXISTS activity(uid TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,login INTEGER);
+   CREATE TABLE IF NOT EXISTS details(uid TEXT,ref TEXT,chart TEXT,reason TEXT,PRIMARY KEY(uid,ref),FOREIGN KEY(uid,ref) REFERENCES ledger(uid,ref) ON DELETE CASCADE);
    CREATE TABLE IF NOT EXISTS sessions(key TEXT PRIMARY KEY,uid TEXT REFERENCES users(id) ON DELETE CASCADE,expires INTEGER);
    CREATE TABLE IF NOT EXISTS proof(key TEXT PRIMARY KEY,hash TEXT,attempts INTEGER,expires INTEGER);
    CREATE TABLE IF NOT EXISTS limits(key TEXT PRIMARY KEY,n INTEGER,expires INTEGER);
@@ -55,12 +72,49 @@ export class Accounts extends DurableObject{
   const events=this.run('SELECT ref,delta,ts FROM ledger WHERE uid=? ORDER BY rowid DESC LIMIT 30',user.id);
   return json({name:user.email,email:user.email,wechat:user.wechat,mailEnabled:true,
    balance:this.one('SELECT coalesce(sum(delta),0) AS n FROM ledger WHERE uid=?',user.id).n,
-   events:events.map(e=>({...e,kind:e.delta>0?'新用户体验':'导出图片'}))},200,headers)
+   events:events.map(e=>({...e,kind:e.ref.startsWith('admin:')?'管理员调整':e.delta>0?'新用户体验':'导出图片'}))},200,headers)
  }
  session(user){
+  this.run('INSERT OR REPLACE INTO activity VALUES(?,?)',user.id,Date.now());
   const token=random();
   this.run('INSERT INTO sessions VALUES(?,?,?)',digest(token),user.id,Date.now()+86400000);
   return this.snapshot(user,{'set-cookie':cookie(token,86400)})
+ }
+ admin(d){
+  const debit="l.delta<0 AND l.ref NOT LIKE 'admin:%'";
+  if(d.op==='overview'){
+   const now=Date.now(),day=86400000,today=Math.floor((now+28800000)/day)*day-28800000;
+   const stats=this.one(`SELECT count(*) total,count(CASE WHEN w.ts>=? THEN 1 END) today,
+    count(CASE WHEN a.login>=? OR EXISTS(SELECT 1 FROM ledger l WHERE l.uid=u.id AND ${debit} AND l.ts>=?) THEN 1 END) active
+    FROM users u LEFT JOIN ledger w ON w.uid=u.id AND w.ref='welcome' LEFT JOIN activity a ON a.uid=u.id`,today,now-7*day,now-7*day);
+   const charts=this.run(`SELECT coalesce(chart,'未记录') label,count(*) n FROM ledger l LEFT JOIN details USING(uid,ref)
+    WHERE ${debit} GROUP BY label ORDER BY n DESC,label`);
+   return json({stats,charts,now})
+  }
+  if(d.op==='customers'&&Number.isSafeInteger(d.cursor)){
+   return json({rows:this.run(`WITH page AS (SELECT rowid AS cursor,* FROM users WHERE rowid>? ORDER BY rowid LIMIT 500)
+    SELECT u.*,a.login,max(CASE WHEN l.ref='welcome' THEN ts END) registered,coalesce(sum(delta),0) balance,
+    count(CASE WHEN ${debit} THEN 1 END) exports,max(CASE WHEN ${debit} THEN ts END) lastExport
+    FROM page u LEFT JOIN ledger l ON u.id=l.uid LEFT JOIN activity a ON u.id=a.uid GROUP BY u.id ORDER BY cursor`,d.cursor)})
+  }
+  if(typeof d.uid!=='string'||!this.one('SELECT 1 FROM users WHERE id=?',d.uid))return problem('客户不存在，请刷新');
+  if(d.op==='history'){
+   return json({events:this.run(`SELECT l.rowid cursor,ts,delta,reason,
+    CASE WHEN l.ref='welcome' THEN '注册赠送' WHEN l.ref LIKE 'admin:%' THEN '管理员调整' ELSE '导出 · '||coalesce(chart,'未记录') END kind
+    FROM ledger l LEFT JOIN details USING(uid,ref) WHERE l.uid=? AND l.rowid<? ORDER BY l.rowid DESC LIMIT 50`,d.uid,d.before??Number.MAX_SAFE_INTEGER)})
+  }
+  if(d.op!=='adjust'||typeof d.ref!=='string'||!/^[a-f0-9-]{36}$/.test(d.ref)||!Number.isInteger(d.delta)||!d.delta||Math.abs(d.delta)>10000||
+    typeof d.reason!=='string'||!d.reason.trim()||d.reason.length>100)return problem('请输入调整原因和 ±1 至 10000 的整数');
+  const ref='admin:'+d.ref;
+  return this.ctx.storage.transactionSync(()=>{
+   if(this.one('SELECT 1 FROM ledger WHERE uid=? AND ref=?',d.uid,ref))return json({duplicate:true});
+   const balance=this.one('SELECT coalesce(sum(delta),0) n FROM ledger WHERE uid=?',d.uid).n;
+   if(balance!==d.expected)return problem('额度已变动，请刷新后重试',409);
+   if(balance+d.delta<0)return problem('剩余额度不能为负');
+   this.run('INSERT INTO ledger VALUES(?,?,?,?)',d.uid,ref,d.delta,Date.now());
+   this.run('INSERT INTO details(uid,ref,reason) VALUES(?,?,?)',d.uid,ref,d.reason.trim());
+   return json({balance:balance+d.delta})
+  })
  }
  async alarm(){
   const now=Date.now();
@@ -73,6 +127,7 @@ export class Accounts extends DurableObject{
   if(path!=='me'){
    try{d=await req.json()}catch{return problem('请检查输入')}
    if(!d||typeof d!=='object'||Array.isArray(d))return problem('请检查输入');
+   if(path==='studio-admin')return this.admin(d);
    if(await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(Date.now()+300000);
   }
   const now=Date.now(),user=this.one('SELECT users.* FROM sessions JOIN users ON users.id=sessions.uid WHERE key=? AND expires>?',key,now);
@@ -127,7 +182,8 @@ export class Accounts extends DurableObject{
   if(path!=='export'||typeof d.ref!=='string'||!/^[a-f0-9-]{36}$/.test(d.ref))return problem('无效请求');
   if(!this.one('SELECT 1 FROM ledger WHERE uid=? AND ref=?',user.id,d.ref)){
    if(this.one('SELECT sum(delta) AS n FROM ledger WHERE uid=?',user.id).n<1)return problem('免费导出次数已用完');
-   this.run('INSERT INTO ledger VALUES(?,?,-1,?)',user.id,d.ref,now)
+   this.run('INSERT INTO ledger VALUES(?,?,-1,?)',user.id,d.ref,now);
+   if(['GO 分面气泡图', 'KEGG 气泡图', '富集柱状图', '差异火山图', '多集合韦恩图', '表达热图', 'GO 三合一柱图', 'GO 分面柱图', '富集棒棒糖图', 'KEGG 分类柱图', '基因概念网络', '富集网络图', '通路基因热图', '基因通路弦图', '基因通路桑基图'].includes(d.chart))this.run('INSERT INTO details(uid,ref,chart) VALUES(?,?,?)',user.id,d.ref,d.chart)
   }
   return this.snapshot(user)
  }
