@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R 语言中药数据挖掘与处方用药规律分析 | 数据分析的小能手工作室</title>
+<meta name="description" content="从脱敏处方整理到频次统计、四气五味、归经、证型分层、药对共现、Apriori 关联规则及高频药聚类。提供五张模拟样图、可筛选的药对表与可复算的 R 代码。">
+<link rel="canonical" href="https://shengxinlab.com/herbs.html">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/vendor/photoswipe.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script defer src="assets/vendor/photoswipe.umd.min.js"></script>
+<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/guide.css">
+<script defer src="assets/herbs.js"></script>
+</head>
+<body id="home" class="guide">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast">
+  <div class="wrap nav"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+    <nav class="nav-links" id="navlinks" aria-label="主导航">
+      <a href="index.html#home">首页</a>
+      <div class="nav-group">
+        <button id="servicesMenu" aria-expanded="false" aria-controls="directions">分析服务 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <div id="directions" hidden>
+          <a href="index.html#services">核心分析</a>
+          <a href="omics.html">转录组联合分析</a>
+          <a href="herbs.html">中药数据挖掘</a>
+          <a href="reaxff.html">ReaxFF 模拟</a>
+          <a href="index.html#research">组学与挖掘</a>
+          <a href="index.html#tools">脚本工具</a>
+          <a href="index.html#learning">咨询教学</a>
+        </div>
+      </div>
+      <a href="index.html#gallery">交付样图</a>
+      <a href="index.html#process">合作流程</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="iconbtn" id="themeBtn" aria-label="切换深浅色"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"></path></svg></button>
+      <a href="index.html#contact" class="btn primary"><svg class="icon i-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 8 0 1 1 5 2.6L3 21l1-4Z M8 11.6h.1m3.9 0h.1m3.9 0h.1"></path></svg>联系咨询</a>
+      <button class="iconbtn" id="menuBtn" aria-label="导航菜单" aria-controls="navlinks" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"></path></svg><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button>
+    </div>
+  </div>
+</header>
+<div class="guide-top topic-top herbs" role="region" aria-labelledby="guideTitle">
+  <div class="wrap">
+    <div>
+      <a class="crumb" href="index.html#services"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>分析服务</a>
+      <h1 id="guideTitle">R 语言中药数据挖掘</h1>
+      <p>从一张处方表开始，查看哪些药物常用、哪些药对经常一起出现，以及不同证型的用药分布。可下载 400 条模拟处方，跟着 5 张样图筛选规则、用 R 复算。</p>
+      <div class="actions">
+        <a href="index.html?service=herbs#inquiry" class="btn primary">咨询中药挖掘 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+        <a href="#frequency" class="btn secondary"><svg class="icon i-gallery" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17l6-6 6 6m-2-2 3-3 5 5M16.5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg> 浏览样图</a>
+      </div>
+    </div>
+    <img src="assets/herbs.svg" width="460" height="270" alt="">
+  </div>
+</div>
+<div class="wrap reader">
+  <aside>
+    <nav aria-label="本页目录">
+      <h2>本页目录</h2>
+      <a href="#frequency"><small>01</small>药名规范与用药频次</a>
+      <a href="#properties"><small>02</small>性味归经与证型分层</a>
+      <a href="#network"><small>03</small>药对共现网络</a>
+      <a href="#rules"><small>04</small>关联规则与交互筛选</a>
+      <a href="#cluster"><small>05</small>高频药聚类</a>
+      <a href="#delivery"><small>06</small>数据准备与交付</a>
+      <a class="related" href="index.html?gallery=herbs#gallery">挑选参考样图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+    </nav>
+  </aside>
+  <main id="main">
+    <section class="step" id="frequency">
+      <div class="step-h"><span class="step-n">1</span><h2>药名规范与用药频次</h2></div>
+      <p>先建立原药名与规范名的对照表，保留原始写法，标注别名、剂型与炮制差异。遇到含义不清的名称，列入待核对清单。再按处方编号和规范名去重，统计每味药出现的方数与占比。</p>
+      <div class="topic-links"><a href="images/herbs-demo.zip" download><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8m-8 4h6"></path></svg> 下载模拟数据与说明（ZIP）</a><a href="#explore">试筛药对规则 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+      <figure id="fig-herbs-frequency">
+        <a class="zoom" href="images/herbs-frequency.png" aria-label="放大查看高频中药使用频次">
+          <img src="images/herbs-frequency.png" width="1500" height="900" alt="高频中药使用频次" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>高频中药使用频次</b>　400 条模拟处方中，H01 出现在 200 条，使用频率为 50%。同一张处方内重复出现的同一味药只计一次。</figcaption>
+      </figure>
+      <div class="out"><b>频次表怎么读？</b> 同一味药在多少张处方中出现，回答的是使用频次问题。比较不同组时，还要同时看每组的总方数和使用比例。</div>
+    </section>
+    <section class="step" id="properties">
+      <div class="step-h"><span class="step-n">2</span><h2>性味归经与证型分层</h2></div>
+      <p>将规范药名与四气、五味、归经和功效分类逐项匹配，列明资料来源、未匹配项与多标签的计数方法。可以分别比较全部药材与高频药材的属性分布。</p>
+      <figure id="fig-herbs-properties">
+        <a class="zoom" href="images/herbs-properties.png" aria-label="放大查看四气、五味与归经分布">
+          <img src="images/herbs-properties.png" width="1500" height="900" alt="四气、五味与归经分布" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>四气、五味与归经分布</b>　按含有某项属性的处方占比统计，同一方内相同标签去重。一张处方可覆盖多个标签，各项占比之和可能超过 100%。</figcaption>
+      </figure>
+      <p><b>有证型信息时，</b>可按证型列出各组常用药，绘制分组条形图和证型与高频药的热图。不同组的处方数量可能相差很大，建议同时列出各组的分母。</p>
+    </section>
+    <section class="step" id="network">
+      <div class="step-h"><span class="step-n">3</span><h2>药对共现网络</h2></div>
+      <p>把每张处方整理成一行，每味药用一列记录是否出现。统计两味药在同一张处方中出现的次数，形成共现矩阵，再根据阈值绘制网络图。可以另用 φ 系数热图查看两味药在处方中的关联强度。</p>
+      <figure id="fig-herbs-network">
+        <a class="zoom" href="images/herbs-network.png" aria-label="放大查看药对共现网络">
+          <img src="images/herbs-network.png" width="1500" height="900" alt="药对共现网络" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>药对共现网络</b>　图中保留共同出现至少 33 次的 34 对药材。H01 和 H02 共同出现在 115 条模拟处方中，连线并不表示因果关系。</figcaption>
+      </figure>
+    </section>
+    <section class="step" id="rules">
+      <div class="step-h"><span class="step-n">4</span><h2>关联规则与交互筛选</h2></div>
+      <p>用 Apriori 挖掘药对和药组，比较不同筛选条件下保留的规则。以 A → B 为例，<b>支持度</b>是同时含 A 和 B 的处方占比，<b>置信度</b>是含 A 的处方中也含 B 的比例，<b>提升度</b>是这一比例与全部处方中 B 的出现比例之比。</p>
+      <figure id="fig-herbs-rules">
+        <a class="zoom" href="images/herbs-rules.png" aria-label="放大查看关联规则气泡图">
+          <img src="images/herbs-rules.png" width="1500" height="900" alt="关联规则气泡图" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>关联规则气泡图</b>　图中保留支持度 ≥ 10%、置信度 ≥ 60%、提升度 > 1 的 17 条模拟规则。改变下方阈值可对照查看入选规则如何变化。</figcaption>
+      </figure>
+      <div class="rule-box" id="explore" hidden>
+        <div class="rule-head"><h3>筛选药对规则</h3><button type="button" id="ruleReset">恢复图中条件 <svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 8v4l3 2"></path></svg></button></div>
+        <p class="data-caption">基于 400 条模拟处方。拖动滑块，比较 210 条有方向的规则。上方样图保持不变。</p>
+        <div class="sliders">
+          <label for="support">支持度 ≥ <span id="supportVal">10%</span><input type="range" id="support" min="0" max="30" value="10" step="1"></label>
+          <label for="confidence">置信度 ≥ <span id="confidenceVal">60%</span><input type="range" id="confidence" min="0" max="100" value="60" step="1"></label>
+          <label for="lift">提升度 &gt; <span id="liftVal">1.0</span><input type="range" id="lift" min="0" max="5" value="1" step="0.1"></label>
+        </div>
+        <div class="rule-head"><b id="ruleCount" role="status"></b><label>排序 <select id="rank"><option value="lift">提升度优先</option><option value="support">支持度优先</option><option value="confidence">置信度优先</option></select></label></div>
+        <table aria-label="筛选后的模拟关联规则" id="ruleTable">
+          <thead><tr><th scope="col">药对方向</th><th scope="col">支持度</th><th scope="col">置信度</th><th scope="col">提升度</th></tr></thead>
+          <tbody id="ruleRows"></tbody>
+        </table>
+        <p id="noRules" hidden>当前没有匹配的规则。调低阈值或恢复图中条件即可继续查看。</p>
+        <div class="rule-page" id="rulePager"><button type="button" id="rulePrev" aria-label="上一页规则"><svg class="icon i-prev" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button><span id="rulePage"></span><button type="button" id="ruleNext" aria-label="下一页规则"><svg class="icon i-next" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button></div>
+      </div>
+      <p><b>为什么交换方向，结果会不同？</b> H01 和 H02 共现 115 次。H01 → H02 的置信度为 115 / 200，即 57.5%。反过来，H02 → H01 的置信度为 115 / 152，约为 75.7%。按默认条件，只有后一个方向入选。</p>
+      <details class="rcode">
+        <summary>用 R 复算这 210 条药对规则</summary>
+        <p>解压<a href="images/herbs-demo.zip" download>模拟数据包</a>，把 R 工作目录设为 records.csv 所在文件夹。下面的代码只使用基础 R，枚举单味药之间的有向规则。结果可与 rules.csv 对照。</p>
+        <pre tabindex="0" aria-label="R 示例代码"><code id="rSource">x &lt;- as.matrix(read.csv("records.csv", row.names = 1,
+                        fileEncoding = "UTF-8-BOM"))
+n &lt;- nrow(x)
+freq &lt;- colSums(x)
+both &lt;- crossprod(x)
+ij &lt;- which(row(both) != col(both), arr.ind = TRUE)
+a &lt;- ij[, 1]
+b &lt;- ij[, 2]
+conf &lt;- both[ij] / freq[a]
+rules &lt;- data.frame(
+  antecedent = colnames(x)[a],
+  consequent = colnames(x)[b],
+  both_count = both[ij],
+  support = both[ij] / n,
+  confidence = conf,
+  lift = conf / (freq[b] / n)
+)
+keep &lt;- subset(rules, support &gt;= 0.10 &amp;
+                confidence &gt;= 0.60 &amp; lift &gt; 1)
+keep[order(-keep$lift, -keep$confidence), ]</code></pre>
+        <button type="button" class="link" id="copyR"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM4 15q-1 0-1-2V5q0-2 2-2h8q2 0 2 1"></path></svg> 复制 R 代码</button><span role="status" id="copiedR"></span>
+      </details>
+    </section>
+    <section class="step" id="cluster">
+      <div class="step-h"><span class="step-n">5</span><h2>高频药聚类</h2></div>
+      <p>哪些药材经常出现在相似的处方中？可以把每味药在不同处方中的出现情况作为特征，用树状图和相似度热图观察分组。按项目需要，可对照 Ward.D2、完全连接法、K-means 与 PAM 的分组结果，并参考轮廓系数。</p>
+      <figure id="fig-herbs-cluster">
+        <a class="zoom" href="images/herbs-cluster.png" aria-label="放大查看高频中药层次聚类">
+          <img src="images/herbs-cluster.png" width="1500" height="900" alt="高频中药层次聚类" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>高频中药层次聚类</b>　按药材出现记录计算 Jaccard 相似度，以 1 减去相似度得到距离，再用平均连接法聚类。聚类使用全部记录，不受共现网络的显示阈值影响。</figcaption>
+      </figure>
+    </section>
+    <section class="step" id="delivery">
+      <div class="step-h"><span class="step-n">6</span><h2>数据准备与交付</h2></div>
+      <div class="deliver">
+        <div class="dv"><b>咨询前准备</b>说明处方数量、文件格式和研究问题。只需提供脱敏的表头示例，保留匿名处方编号、原药名及可选的证型列。</div>
+        <div class="dv"><b>统计表与图件</b>可选药名映射表、属性匹配清单、频次表、共现矩阵、规则表与聚类分组，配套柱状图、雷达图、弦图或热图。</div>
+        <div class="dv"><b>复现与说明</b>可按约定提供 R 脚本、运行环境记录、参数说明与结果报告。提前确认是否需要脚本，以及可使用的范围。</div>
+        <div class="dv"><b>费用与周期</b>中药数据挖掘 ¥600 起。报价与周期按数据清洗工作量、分组数量、分析模块和交付要求确认。</div>
+      </div>
+      <div class="note">本页 5 张样图、规则表及下载文件使用同一份模拟数据。H01 至 H15 仅为虚拟代号，属性随机分配。统计关联不能作为疗效判断或用药建议。</div>
+      <div class="topic-links"><a href="index.html?gallery=herbs#gallery">选择中药参考图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="pharm-formula.html">查看复方网络药理学流程 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+    </section>
+    <div class="cta">
+      <h3>想从处方里研究哪些用药规律？</h3>
+      <p>告诉我们收集了多少张处方、有没有证型分组，以及最想比较的问题。</p>
+      <a class="btn primary" href="index.html?service=herbs#inquiry">咨询中药挖掘 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+      <a class="btn secondary" href="index.html#gallery">全部交付样图</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+      <nav aria-label="页脚导航"><a href="index.html#services">分析服务</a><a href="index.html#gallery">交付样图</a><a href="index.html#support">答疑与售后</a><a href="index.html#contact">联系咨询</a><a href="disclaimer.html">免责声明</a></nav>
+      <a class="iconbtn" aria-label="回到顶部" href="#home"><svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7m-7-7v15"></path></svg></a>
+    </div>
+    <p>本站由已在江苏苏州注册的科技服务公司运营。分析结果仅供科研参考，不作为临床诊断依据。部分第三方数据库对商业用途有独立授权要求，相关结果仅供委托方在自身获授权范围内用于科研。服务内容、周期与价格以双方书面确认为准。委托本方开展分析即视为已阅读并同意<a href="disclaimer.html">《免责声明》</a>全部内容。</p>
+    <div class="copyright"><span>© 2026 数据分析的小能手工作室</span><span><svg class="icon i-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"></path></svg>江苏 · 苏州</span></div>
+  </div>
+</footer>
+</body>
+</html>
+
+

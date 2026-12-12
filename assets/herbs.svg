@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460 270" width="460" height="270" fill="none">
+  <defs>
+    <linearGradient id="front" x1="0" x2="1" y1="0" y2=".8">
+      <stop stop-color="#89edc7"/><stop offset=".47" stop-color="#25be97"/><stop offset="1" stop-color="#027c77"/>
+    </linearGradient>
+    <linearGradient id="under" x1=".25" x2=".94" y1="1" y2=".2">
+      <stop stop-color="#3bc39f"/><stop offset=".6" stop-color="#027770"/><stop offset="1" stop-color="#06465a"/>
+    </linearGradient>
+    <radialGradient id="gold" cx=".34" cy=".25" r=".8">
+      <stop stop-color="#fffac7"/><stop offset=".38" stop-color="#ffd16c"/><stop offset=".75" stop-color="#f89133"/><stop offset="1" stop-color="#bf5b21"/>
+    </radialGradient>
+    <radialGradient id="teal" cx=".3" cy=".23" r=".8">
+      <stop stop-color="#ceffec"/><stop offset=".43" stop-color="#59e2b4"/><stop offset="1" stop-color="#008578"/>
+    </radialGradient>
+    <linearGradient id="stalk" x1="0" y1=".5" x2="1" y2=".5">
+      <stop stop-color="#006264"/><stop offset="1" stop-color="#78d9a4"/>
+    </linearGradient>
+    <g id="leaf">
+      <path d="M0 0C24-57 81-42 134-40C86-30 46-9 0 0" fill="url(#front)"/>
+      <path d="M0 0C51 18 102 2 134-40C86-30 46-9 0 0" fill="url(#under)"/>
+      <path d="M0 0C46-9 86-30 132-40M26-6Q35-22 54-33M48-13Q57-29 75-36M75-22Q82-33 97-37M31-7Q49 1 60 1M57-15Q73-9 82-10M79-23Q91-21 101-23" stroke="#d3ffe3" stroke-opacity=".57" stroke-width="1.45"/>
+    </g>
+  </defs>
+  <g stroke="#39b699">
+    <ellipse cx="240" cy="134" rx="174" ry="104" transform="rotate(-13 240 134)" stroke-dasharray="2 7" stroke-width="1.6" opacity=".7"/>
+    <path d="M80 164L117 70 210 30 308 39 396 105 372 194 277 236 159 223ZM117 70L159 223 308 39 372 194 80 164 210 30 277 236 396 105 117 70" opacity=".38" stroke-width="1.5"/>
+    <circle cx="252" cy="131" r="107" fill="#24c69a" stroke="none" opacity=".065"/>
+  </g>
+  <g fill="url(#teal)">
+    <circle cx="80" cy="164" r="10"/><circle cx="117" cy="70" r="7"/><circle cx="210" cy="30" r="6"/>
+    <circle cx="396" cy="105" r="12"/><circle cx="372" cy="194" r="7"/><circle cx="277" cy="236" r="9"/>
+    <circle cx="62" cy="117" r="4"/><circle cx="413" cy="173" r="4"/><circle cx="329" cy="226" r="4"/>
+  </g>
+  <g stroke="#349684" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M128 242 Q191 205 225 147 T301 67 M225 147 Q236 111 206 80 M249 108 Q293 123 332 112 M181 197 Q181 135 143 112 M181 197 Q233 185 291 192"/>
+  </g>
+  <path d="M120 238Q182 213 226 143T304 64Q256 114 233 148T185 207Q148 236 127 245Z" fill="url(#stalk)"/>
+  <use xlink:href="#leaf" transform="translate(225 134) rotate(-102) scale(.85 .98)"/>
+  <use xlink:href="#leaf" transform="translate(247 111) rotate(-23) scale(.95 .91)"/>
+  <use xlink:href="#leaf" transform="translate(182 186) rotate(-123) scale(.9 .95)"/>
+  <use xlink:href="#leaf" transform="translate(221 155) rotate(3) scale(1.17 1.2)"/>
+  <use xlink:href="#leaf" transform="translate(190 195) rotate(24) scale(1.09 1.06)"/>
+  <g fill="url(#gold)">
+    <circle cx="117" cy="70" r="11"/><circle cx="159" cy="223" r="8"/>
+    <circle cx="352" cy="56" r="5"/><circle cx="225" cy="150" r="9"/>
+    <circle cx="242" cy="80" r="7"/><circle cx="308" cy="39" r="9"/>
+    <circle cx="105" cy="206" r="5"/><circle cx="340" cy="162" r="6"/>
+  </g>
+</svg>

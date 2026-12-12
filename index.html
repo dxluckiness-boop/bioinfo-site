@@ -3,241 +3,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>中药数据挖掘 · 网络药理学 · 生信分析服务 | 数据分析的小能手工作室</title>
-<meta name="description" content="提供中药数据挖掘（中医传承计算平台、关联规则、聚类、隐结构）、网络药理学（靶点筛选、PPI、GO/KEGG 富集）、分子对接与 100ns 分子动力学模拟（RMSD/RMSF/Rg/自由能形貌图）、转录组与公共数据挖掘发文、生信代码教学与长期答疑。可开发票、可签合同。">
-<style>
-:root{
-  --bg:#ffffff; --bg-soft:#f6f8fb; --card:#ffffff; --text:#16202c;
-  --muted:#5b6b7c; --line:#e4eaf1; --brand:#1e7f6e; --brand-soft:#e6f4f1;
-  --accent:#f0a02a; --shadow:0 1px 3px rgba(16,32,48,.06),0 8px 24px rgba(16,32,48,.06);
-}
-[data-theme="dark"]{
-  --bg:#0e1520; --bg-soft:#131c29; --card:#16202e; --text:#e8eef5;
-  --muted:#9aabbd; --line:#243144; --brand:#3fbfa5; --brand-soft:#16302c;
-  --accent:#f0b45a; --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);color:var(--text);
-  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+<title>网络药理学 · 分子对接 · 分子动力学服务 | 数据分析的小能手工作室</title>
+<meta name="description" content="主推网络药理学、分子对接与分子动力学模拟，提供 LAMMPS / ReaxFF 反应力场模拟、GEO 转录组分析、WGCNA 共表达网络、机器学习、R 语言中药数据挖掘、LC-MS 代谢组联合分析、R+BAT 自动化脚本、小工具定制及方法学咨询。先沟通研究需求，再确认方案、交付清单与报价。">
+<link rel="canonical" href="https://shengxinlab.com/">
+<link rel="preload" href="images/helix.webp" as="image">
 
-/* ---------- 顶栏 ---------- */
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:24px;height:62px}
-.logo{font-weight:700;font-size:18px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
-.logo span{color:var(--brand)}
-.nav-links{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:var(--muted)}
-.nav-links a:hover{color:var(--brand)}
-.theme-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;
-  width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1}
-.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);
-  border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px}
-@media(max-width:820px){
-  .nav-links{display:none;position:absolute;top:62px;left:0;right:0;background:var(--bg);
-    flex-direction:column;padding:12px 20px 18px;gap:14px;border-bottom:1px solid var(--line)}
-  .nav-links.open{display:flex}
-  .menu-btn{display:block;margin-left:auto}
-  .theme-btn{margin-left:8px}
-}
-
-/* ---------- 首屏 ---------- */
-.hero{padding:76px 0 60px;background:
-  radial-gradient(900px 380px at 15% -10%,var(--brand-soft),transparent 70%)}
-.tagline{display:inline-block;font-size:13px;color:var(--brand);background:var(--brand-soft);
-  padding:5px 13px;border-radius:99px;margin-bottom:18px;font-weight:500}
-h1{font-size:clamp(30px,5.2vw,46px);line-height:1.25;letter-spacing:-.5px;margin-bottom:18px}
-h1 em{font-style:normal;color:var(--brand)}
-.sub{font-size:17px;color:var(--muted);max-width:620px;margin-bottom:30px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{padding:12px 26px;border-radius:10px;font-size:15px;font-weight:500;
-  border:1px solid transparent;cursor:pointer;transition:.2s;display:inline-block}
-.btn-primary{background:var(--brand);color:#fff}
-.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn-ghost{border-color:var(--line);color:var(--text);background:var(--card)}
-.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
-.stats{display:flex;gap:44px;margin-top:46px;flex-wrap:wrap}
-.stat b{display:block;font-size:26px;color:var(--brand)}
-.stat small{color:var(--muted);font-size:13.5px}
-
-/* ---------- 信任条 ---------- */
-.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:var(--bg-soft);padding:20px 0}
-.trust-in{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.trust-i{display:flex;gap:11px;align-items:flex-start}
-.trust-i .ti{font-size:19px;line-height:1.3}
-.trust-i b{display:block;font-size:14.5px;margin-bottom:1px}
-.trust-i span{font-size:12.5px;color:var(--muted);line-height:1.5}
-
-/* ---------- 通用区块 ---------- */
-section{padding:66px 0}
-.alt{background:var(--bg-soft)}
-.head{text-align:center;margin-bottom:44px}
-.head h2{font-size:clamp(23px,3.6vw,31px);margin-bottom:10px;letter-spacing:-.3px}
-.head p{color:var(--muted);font-size:15.5px}
-
-/* ---------- 服务卡片 ---------- */
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;
-  box-shadow:var(--shadow);transition:.22s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-3px);border-color:var(--brand)}
-.card .ico{font-size:26px;margin-bottom:12px}
-.card h3{font-size:18px;margin-bottom:6px}
-.card .price{color:var(--accent);font-weight:700;font-size:15px;margin-bottom:12px}
-.card ul{list-style:none;color:var(--muted);font-size:14.5px;margin-bottom:18px;flex:1}
-.card li{padding-left:18px;position:relative;margin-bottom:5px}
-.card li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-size:13px}
-.card .go{font-size:14px;color:var(--brand);font-weight:500}
-.card .go-demo{display:inline-block;padding:8px 15px;border-radius:8px;
-  background:var(--brand-soft);border:1px solid var(--brand);align-self:flex-start;transition:.18s}
-.card .go-demo:hover{background:var(--brand);color:#fff}
-.card .go-wrap{display:flex;flex-direction:column;align-items:stretch;gap:8px}
-.card .go-wrap .go-demo{text-align:center}
-.card .go-soon{font-size:12px;color:var(--muted);opacity:.85;text-align:center}
-.card .go-soon::before{content:"🔜 ";}
-
-/* ---------- 流程 ---------- */
-.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px;position:relative}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-13px;left:20px;
-  width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;
-  display:grid;place-items:center;font-size:14px;font-weight:700}
-.step h4{margin:10px 0 6px;font-size:16px}
-.step p{color:var(--muted);font-size:14px}
-
-/* ---------- 售后 ---------- */
-.support{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.sup{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brand);
-  border-radius:10px;padding:20px 22px}
-.sup h4{font-size:16px;margin-bottom:6px}
-.sup p{color:var(--muted);font-size:14.5px}
-
-/* ---------- 联系 ---------- */
-.contact{display:grid;gap:26px;grid-template-columns:1fr 1fr;align-items:start}
-@media(max-width:820px){.contact{grid-template-columns:1fr}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;box-shadow:var(--shadow)}
-.qr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.qr figure{text-align:center;border:1px solid var(--line);border-radius:12px;
-  padding:14px 12px 12px;background:var(--bg-soft);transition:.2s}
-.qr figure:hover{border-color:var(--dot);transform:translateY(-2px)}
-.qr img{width:100%;max-width:150px;margin:0 auto 10px;border-radius:8px;
-  border:1px solid var(--line);background:#fff}
-.qr figcaption{line-height:1.45}
-.qr .nm{display:flex;align-items:center;justify-content:center;gap:6px;
-  font-size:14.5px;font-weight:600;color:var(--text)}
-.qr .nm::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot)}
-.qr .ds{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-.qr .wx{--dot:#07c160} .qr .qq{--dot:#12b7f5}
-.qr .xy{--dot:#f5c518} .qr .xhs{--dot:#ff2442}
-@media(max-width:400px){.qr{grid-template-columns:1fr}}
-.info{margin-top:20px;font-size:14.5px;color:var(--muted);line-height:2}
-.info b{color:var(--text);font-weight:600}
-label{display:block;font-size:14px;margin:14px 0 6px;font-weight:500}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;
-  background:var(--bg);color:var(--text);font:inherit;font-size:14.5px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
-textarea{min-height:104px;resize:vertical}
-form .btn{width:100%;margin-top:20px}
-.hint{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
-input.err,textarea.err{border-color:#e0574f;background:rgba(224,87,79,.05)}
-.done{display:none;text-align:center;padding:6px 0}
-.done.show{display:block;animation:fade .3s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.done-t{font-size:17px;font-weight:600;color:var(--brand);margin:10px 0 8px}
-.done-p{font-size:14.5px;color:var(--muted);margin-bottom:18px}
-.done-p b{color:var(--text)}
-.done img{width:190px;margin:0 auto 18px;border-radius:10px;border:1px solid var(--line)}
-.done-a{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
-.done-a .btn{padding:9px 18px;font-size:14px}
-#reqText{min-height:130px;font-size:13px;text-align:left;color:var(--muted)}
-
-/* ---------- FAQ ---------- */
-details{background:var(--card);border:1px solid var(--line);border-radius:11px;
-  padding:16px 20px;margin-bottom:11px}
-summary{cursor:pointer;font-weight:500;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--brand);font-size:19px;line-height:1}
-details[open] summary::after{content:"−"}
-details p{color:var(--muted);font-size:14.5px;margin-top:12px}
-
-/* ---------- 页脚 ---------- */
-footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;
-  color:var(--muted);font-size:13.5px;background:var(--bg-soft)}
-footer .fl{display:flex;gap:18px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
-footer a:hover{color:var(--brand)}
-.notice{max-width:760px;margin:16px auto 0;font-size:12.5px;line-height:1.9;opacity:.85}
-</style>
+<meta property="og:title" content="网络药理学与分子对接服务 | 数据分析的小能手工作室">
+<meta property="og:image" content="https://shengxinlab.com/images/helix.webp">
+<meta property="og:description" content="浏览网络药理学、对接、ReaxFF、转录组、WGCNA、机器学习与中药挖掘样图，了解项目流程和参考费用。">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/vendor/photoswipe.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script defer src="assets/vendor/photoswipe.umd.min.js"></script>
+<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/home.css">
+<script defer src="assets/home.js"></script>
 </head>
-<body>
-
-<header>
-  <div class="wrap nav">
-    <div class="logo">🧬 <span>数据分析的小能手</span>工作室</div>
-    <nav class="nav-links" id="navlinks">
-      <a href="#services">服务项目</a>
+<body id="home">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast">
+  <div class="wrap nav"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+    <nav class="nav-links" id="navlinks" aria-label="主导航">
+      <a href="#home">首页</a>
+      <div class="nav-group">
+        <button id="servicesMenu" aria-expanded="false" aria-controls="directions">分析服务 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <div id="directions" hidden>
+          <a href="#services">核心分析</a>
+          <a href="omics.html">转录组联合分析</a>
+          <a href="herbs.html">中药数据挖掘</a>
+          <a href="reaxff.html">ReaxFF 模拟</a>
+          <a href="#research">组学与挖掘</a>
+          <a href="#tools">脚本工具</a>
+          <a href="#learning">咨询教学</a>
+        </div>
+      </div>
+      <a href="#gallery">交付样图</a>
       <a href="#process">合作流程</a>
-      <a href="#support">答疑售后</a>
       <a href="#faq">常见问题</a>
-      <a href="#contact">联系咨询</a>
     </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
-    <button class="theme-btn" id="themeBtn" aria-label="切换主题">🌙</button>
+    <div class="nav-actions">
+      <button class="iconbtn" id="themeBtn" aria-label="切换深浅色"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"></path></svg></button>
+      <a href="#contact" class="btn primary"><svg class="icon i-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 8 0 1 1 5 2.6L3 21l1-4Z M8 11.6h.1m3.9 0h.1m3.9 0h.1"></path></svg>联系咨询</a>
+      <button class="iconbtn" id="menuBtn" aria-label="导航菜单" aria-controls="navlinks" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"></path></svg><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button>
+    </div>
   </div>
 </header>
-
-<!-- ===== 首屏 ===== -->
-<div class="hero">
-  <div class="wrap">
-    <span class="tagline">● 闲鱼高信誉卖家 · 一对一沟通 · 结果可复现 · 长期答疑</span>
-    <h1>专业<em>生物信息分析</em>服务<br>让你的数据真正跑出结果</h1>
-    <p class="sub">中药数据挖掘、网络药理学、分子对接与分子动力学、转录组与单细胞、公共数据库挖掘，以及生信代码教学与长期答疑。从原始数据到发表级图表，全流程交付分析脚本、结果报告与可直接引用的方法学描述。</p>
-    <div class="btns">
-      <a href="#contact" class="btn btn-primary">免费咨询需求 →</a>
-      <a href="#services" class="btn btn-ghost">查看服务与报价</a>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>7+</b><small>核心分析方向</small></div>
-      <div class="stat"><b>100%</b><small>交付原始脚本</small></div>
-      <div class="stat"><b>长期</b><small>结果答疑支持</small></div>
-      <div class="stat"><b>2000+</b><small>小红书关注</small></div>
+<main id="main">
+  <div class="hero">
+    <img class="hero-art" src="images/helix.webp" width="1536" height="1024" alt="" fetchpriority="high">
+    <div class="wrap hero-in">
+      <div class="studio">数据分析的小能手工作室</div>
+      <h1>网络药理学与<br><span>分子对接服务</span></h1>
+      <p>面向中医药与医学科研，从靶点筛选到<span>分子动力学模拟，</span><br>按需交付高清图表、可复现脚本与方法说明。</p>
+      <div class="actions">
+        <a class="btn primary" href="#inquiry" data-service="网络药理学 / 分子对接">咨询分析方案 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+        <a class="btn secondary" href="#gallery"><svg class="icon i-gallery" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17l6-6 6 6m-2-2 3-3 5 5M16.5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>查看交付样图</a>
+      </div>
+      <div class="benefits">
+        <span><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5l-8-3ZM8.5 11.5l2.5 2.6 4.8-5"></path></svg>数据保密</span>
+        <span><svg class="icon i-receipt" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2ZM8 8h8m-8 5h5"></path></svg>支持开票</span>
+        <span><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 8v4l3 2"></path></svg>30 天免费微调</span>
+      </div>
     </div>
   </div>
-</div>
-
-<!-- ===== 信任条 ===== -->
-<div class="trust">
-  <div class="wrap trust-in">
-    <div class="trust-i"><span class="ti">🏢</span><div>
-      <b>公司主体承接</b><span>已注册科技公司 · 非个人接单</span></div></div>
-    <div class="trust-i"><span class="ti">🧾</span><div>
-      <b>支持开具发票</b><span>技术服务费 · 可用于课题报销</span></div></div>
-    <div class="trust-i"><span class="ti">📄</span><div>
-      <b>可签技术服务合同</b><span>支持对公转账 · 走课题经费</span></div></div>
-    <div class="trust-i"><span class="ti">🔒</span><div>
-      <b>数据保密</b><span>可签保密协议 · 结束后销毁</span></div></div>
-  </div>
-</div>
-
-<!-- ===== 服务项目 ===== -->
-<section id="services">
-  <div class="wrap">
-    <div class="head">
-      <h2>服务项目</h2>
-      <p>以下为常见套餐起价，实际报价按样本量、分析深度与交付要求确定</p>
+  <div class="wrap block services">
+    <div class="section-row">
+      <h2>分析服务</h2>
+      <nav aria-label="按服务类别浏览" id="serviceTabs" class="tabs">
+        <a href="#services" aria-current="true">核心分析</a><a href="#research">组学与挖掘</a><a href="#tools">脚本工具</a><a href="#learning">咨询教学</a>
+      </nav>
     </div>
-    <div class="grid">
-
-      <div class="card">
-        <div class="ico">🌿</div>
+    <section id="services" aria-label="核心分析" class="service-set core">
+      <article class="offer" id="network-pharmacology">
+        <div class="model" aria-hidden="true"></div>
+        <h3>网络药理学</h3>
+        <small lang="en">Network Pharmacology</small>
+        <p>从单体、中药或复方出发，<br>筛选靶点，探索作用机制。</p>
+        <div class="offer-bottom">
+          <span class="price"><b>¥900</b> 起</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="network-pharmacology-info" aria-label="查看网络药理学详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="network-pharmacology-info" aria-label="网络药理学详情" class="sheet">
+          <div class="sheet-head"><h3>网络药理学</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>从单体、中药或复方出发，筛选候选靶点，探索作用机制。</p>
+            <ul>
+          <li>标准组合：靶点筛选 / 预测 + PPI 网络 + 功能富集</li>
+          <li>疾病靶点匹配、药物–疾病交集与 Venn 图</li>
+          <li>药物–成分–靶点网络、PPI 网络与拓扑分析</li>
+          <li>GO、Reactome 等功能富集与气泡图；KEGG 按授权与项目条件选用</li>
+          <li>核心成分与靶点筛选（附 degree 等指标），可衔接分子对接</li>
+          <li>按清单交付结果表、图表、分析脚本、报告与方法说明</li>
+        </ul>
+            <div class="info-note"><p>可评估的数据源包括 TCMSP、HERB、SwissTargetPrediction、CTD、GeneCards、OMIM、TTD、STRING 等，按项目需要、可用性及授权条件选用，并非默认全部调用或随服务转授使用权。</p><p>提供中药 / 复方 / 单体名称及研究疾病即可先沟通方案；专题机制（如铁死亡）、加急及联合分析另行评估范围与报价。</p></div>
+            <h4>流程与样图</h4><div class="example-links"><a href="pharm-mono.html">单体分析 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="pharm-formula.html">复方分析 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+          </div>
+          <div class="sheet-foot"><b>¥900 起</b><a class="btn primary" href="#inquiry" data-service="网络药理学">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="molecular-docking">
+        <div class="model" aria-hidden="true"></div>
+        <h3>分子对接</h3>
+        <small lang="en">Molecular Docking</small>
+        <p>针对小分子或双蛋白体系，<br>分析结合模式与相互作用。</p>
+        <div class="offer-bottom">
+          <span class="price"><b>¥500</b> 起</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="molecular-docking-info" aria-label="查看分子对接详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="molecular-docking-info" aria-label="分子对接详情" class="sheet">
+          <div class="sheet-head"><h3>分子对接</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>分析小分子与蛋白、蛋白与蛋白的结合模式和相互作用。</p>
+            <ul>
+          <li>AutoDock Vina 对接、口袋与配体准备、重复运行方案</li>
+          <li>对接评分、相互作用解析、PyMOL 结合模式图与多靶点热图</li>
+          <li>蛋白–蛋白对接：HDOCK、界面残基与 Top 10 模型打分表</li>
+          <li>多肽项目：筛选 → 网络药理学线索 → 候选对象复核对接</li>
+        </ul>
+            <div class="info-note"><p>起价对应小规模对接。批量、多肽及动力学模拟单独报价。对接结果提供研究线索，不能替代实验验证。</p></div>
+            <h4>流程与样图</h4><div class="example-links"><a href="docking.html">小分子–蛋白 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="docking-pp.html">蛋白–蛋白 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+          </div>
+          <div class="sheet-foot"><b>¥500 起</b><a class="btn primary" href="#inquiry" data-service="分子对接 / 分子动力学">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="molecular-dynamics">
+        <div class="model" aria-hidden="true"></div>
+        <h3>分子动力学</h3>
+        <small lang="en">Molecular Dynamics</small>
+        <p>可选 100&nbsp;ns 动力学模拟，<br>评估复合物的结构稳定性。</p>
+        <div class="offer-bottom">
+          <span class="price">按体系询价</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="molecular-dynamics-info" aria-label="查看分子动力学详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="molecular-dynamics-info" aria-label="分子动力学详情" class="sheet">
+          <div class="sheet-head"><h3>分子动力学</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>评估复合物的结构变化与稳定性，可选 100 ns 模拟。</p>
+            <ul>
+          <li>根据复合物、研究问题和模拟时长确认方案</li>
+          <li>可选 GROMACS 分子动力学模拟（如 100 ns）</li>
+          <li>可分析 RMSD、RMSF、Rg、SASA 及氢键变化</li>
+          <li>可选 2D / 3D 自由能形貌图</li>
+        </ul>
+            <div class="info-note"><p>根据体系规模、数量、模拟时长及图表需求单独报价。模拟结果仅供科研参考。</p></div>
+            <h4>材料与反应体系</h4><div class="example-links"><a href="reaxff.html">LAMMPS / ReaxFF 模拟 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+            <h4>蛋白复合物模拟</h4><div class="example-links"><a href="docking.html#dynamics">小分子体系 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="docking-pp.html#dynamics">双蛋白体系 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+          </div>
+          <div class="sheet-foot"><b>按体系询价</b><a class="btn primary" href="#inquiry" data-service="分子对接 / 分子动力学" data-md="true">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <div class="new-topics">
+        <article class="topic-card expression-banner">
+          <img src="assets/expression.svg" width="460" height="270" alt="">
+          <div class="topic-copy">
+            <small>GEO  /  WGCNA  /  机器学习</small>
+            <h3>转录组联合分析</h3>
+            <p>结合表达差异、共表达网络与机器学习，筛选候选靶点。</p>
+          </div>
+          <div class="topic-actions">
+            <a class="link" href="omics.html">流程与样图 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+            <a href="#inquiry" data-service="转录组联合分析">咨询报价 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+          </div>
+        </article>
+        <article class="topic-card herb-banner">
+          <img src="assets/herbs.svg" width="460" height="270" alt="">
+          <div class="topic-copy">
+            <small>R 语言  /  处方分析</small>
+            <h3>中药数据挖掘</h3>
+            <p>从药名规范到性味归经，探索常用药对与处方配伍规律。</p>
+          </div>
+          <div class="topic-actions">
+            <a class="link" href="herbs.html">流程与样图 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+            <a href="#inquiry" data-service="中药数据挖掘">咨询报价 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+          </div>
+        </article>
+        <article class="topic-card reactive-banner">
+          <img src="assets/lattice.svg" width="460" height="270" alt="">
+          <div class="topic-copy">
+            <small>LAMMPS  /  材料模拟</small>
+            <h3>ReaxFF 反应力场模拟</h3>
+            <p>面向催化、热解与电池界面，分析反应路径与物种演化。</p>
+          </div>
+          <div class="topic-actions">
+            <a class="link" href="reaxff.html">流程与样图 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+            <a href="#inquiry" data-service="ReaxFF 反应力场模拟">咨询报价 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="research" aria-label="组学与挖掘" class="service-set">
+      <article class="offer" id="offer-3">
+        <svg class="icon i-database" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5.5c0 4.6-18 4.6-18 0s18-4.6 18 0ZM3 5.5v13c0 4.6 18 4.6 18 0v-13M3 12c0 4.6 18 4.6 18 0"></path></svg>
+        <h3>GEO / 公共数据分析</h3>
+        
+        <p>从公开队列中整理数据，开展差异分析、富集及标志物筛选。</p>
+        <div class="offer-bottom">
+          <span class="price"><b>¥1500</b> 起</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="offer-3-info" aria-label="查看GEO / 公共数据分析详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="offer-3-info" aria-label="GEO / 公共数据分析详情" class="sheet">
+          <div class="sheet-head"><h3>GEO / 公共数据分析</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>从公开队列中整理数据，开展差异分析、富集及标志物筛选。</p>
+            <ul>
+          <li>提供疾病 / 关键词 / GSE 编号，评估合适的公开数据</li>
+          <li>GEO 数据整理、limma 差异表达与 clusterProfiler 富集</li>
+          <li>TCGA / GTEx 数据整合、生存分析、ROC 与风险模型</li>
+          <li>可选 WGCNA、LASSO / RF / SVM 标志物筛选</li>
+          <li>可选免疫浸润（如 CIBERSORT）、突变景观与列线图</li>
+          <li>交付结果表、图表、脚本及数据来源说明</li>
+        </ul>
+            <div class="info-note"><p>进阶模块按样本量、分组、数据类型及工具授权条件评估，不承诺阳性结果或论文录用。</p></div>
+            
+            <div class="example-links"><a href="omics.html#rna">转录组样图与分析流程 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+          </div>
+          <div class="sheet-foot"><b>¥1500 起</b><a class="btn primary" href="#inquiry" data-service="GEO / 公共数据分析">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="offer-4">
+        <svg class="icon i-cells" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11c0 5-3 8-8 8s-8-3-8-8 3-8 8-8 8 3 8 8ZM12 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM19 14a4 4 0 1 1-4 5M8 15h.2"></path></svg>
+        <h3>转录组 / 单细胞分析</h3>
+        
+        <p>从表达矩阵或原始测序数据出发，比较分组差异和细胞亚群。</p>
+        <div class="offer-bottom">
+          <span class="price"><b>¥800</b> 起</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="offer-4-info" aria-label="查看转录组 / 单细胞分析详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="offer-4-info" aria-label="转录组 / 单细胞分析详情" class="sheet">
+          <div class="sheet-head"><h3>转录组 / 单细胞分析</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>从表达矩阵或原始测序数据出发，比较分组差异和细胞亚群。</p>
+            <ul>
+          <li>Bulk RNA-seq：质控、比对、定量</li>
+          <li>差异基因、GO / GSEA 富集；KEGG 按授权条件选用</li>
+          <li>单细胞：降维聚类、细胞注释</li>
+          <li>拟时序、细胞通讯、亚群分析</li>
+          <li>WGCNA 共表达网络</li>
+        </ul>
+            
+            
+            <div class="example-links"><a href="omics.html#rna">转录组样图与分析流程 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+          </div>
+          <div class="sheet-foot"><b>¥800 起</b><a class="btn primary" href="#inquiry" data-service="转录组 / 单细胞分析">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="wgcna">
+        <svg class="icon i-grid" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg>
+        <h3>WGCNA 共表达网络分析</h3>
+        <p>从表达矩阵和样本性状出发，识别与研究问题相关的共表达模块。</p>
+        <div class="offer-bottom">
+          <span class="price">按样本与模块询价</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="wgcna-info" aria-label="查看WGCNA 共表达网络分析详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="wgcna-info" aria-label="WGCNA 共表达网络分析详情" class="sheet">
+          <div class="sheet-head"><h3>WGCNA 共表达网络分析</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>从表达矩阵和样本性状出发，识别与研究问题相关的共表达模块。</p>
+            <ul><li>样本聚类、离群情况与软阈值评估</li><li>共表达模块划分、模块聚类树与模块归属表</li><li>模块特征向量与性状相关性热图</li><li>GS–MM 散点图及候选基因交集，可衔接药理学靶点</li></ul>
+            <div class="info-note"><p>先评估独立样本数量、分组及性状完整性，再确定是否适合建网。模块相关性用于提出研究假设。</p></div>
+            <div class="example-links"><a href="omics.html#wgcna">查看流程与样图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+          </div>
+          <div class="sheet-foot"><b>按样本与模块询价</b><a class="btn primary" href="#inquiry" data-service="WGCNA 共表达网络分析">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="ml">
+        <svg class="icon i-chart" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V9"></path></svg>
+        <h3>机器学习与标志物筛选</h3>
+        <p>比较候选特征在不同算法中的表现，评估筛选稳定性和分类模型。</p>
+        <div class="offer-bottom">
+          <span class="price">按建模需求询价</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="ml-info" aria-label="查看机器学习与标志物筛选详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="ml-info" aria-label="机器学习与标志物筛选详情" class="sheet">
+          <div class="sheet-head"><h3>机器学习与标志物筛选</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>比较候选特征在不同算法中的表现，评估筛选稳定性和分类模型。</p>
+            <ul><li>LASSO、SVM-RFE 与随机森林特征筛选</li><li>入选频次、算法交集、变量重要性与候选表</li><li>可结合交叉验证、ROC / AUC 和校准曲线评估模型</li><li>可选 SHAP 解释、独立队列评估与分析记录</li></ul>
+            <div class="info-note"><p>先核对分组、样本量和可用的验证数据。筛选结果仅供研究参考，不承诺特定 AUC、阳性结果或临床用途。</p></div>
+            <div class="example-links"><a href="omics.html#ml">查看流程与样图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+          </div>
+          <div class="sheet-foot"><b>按建模需求询价</b><a class="btn primary" href="#inquiry" data-service="机器学习与标志物筛选">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="offer-5">
+        <svg class="icon i-pulse" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"></path></svg>
+        <h3>LC-MS / 代谢组学</h3>
+        
+        <p>梳理已有检测数据、核对成分注释，衔接网络药理学分析。</p>
+        <div class="offer-bottom">
+          <span class="price">按数据与分析范围报价</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="offer-5-info" aria-label="查看LC-MS / 代谢组学详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="offer-5-info" aria-label="LC-MS / 代谢组学详情" class="sheet">
+          <div class="sheet-head"><h3>LC-MS / 代谢组学</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>梳理已有检测数据、核对成分注释，衔接网络药理学分析。</p>
+            <ul>
+          <li>LC-MS 数据整理、成分名称与注释信息核对</li>
+          <li>根据明确的筛选条件提取核心成分</li>
+          <li>代谢组 / 成分筛选与网络药理学联合分析</li>
+          <li>交付整理表、筛选依据、分析图表与说明</li>
+        </ul>
+            <div class="info-note"><p>先确认原始文件或已处理表格的格式、样本分组与注释质量，再确定可承接范围。</p></div>
+            
+          </div>
+          <div class="sheet-foot"><b>按数据与分析范围报价</b><a class="btn primary" href="#inquiry" data-service="LC-MS / 代谢组学">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="offer-6">
+        <svg class="icon i-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C-1 5 12 7 20 3c2 12-2 19-15 16Zm-2 3L15 11"></path></svg>
         <h3>中药数据挖掘</h3>
-        <div class="price">¥600 起</div>
-        <ul>
+        
+        <p>用 R 语言分析用药频次、性味归经、药对共现及处方配伍规律。</p>
+        <div class="offer-bottom">
+          <span class="price"><b>¥600</b> 起</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="offer-6-info" aria-label="查看中药数据挖掘详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="offer-6-info" aria-label="中药数据挖掘详情" class="sheet">
+          <div class="sheet-head"><h3>中药数据挖掘</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>从脱敏处方表出发，可按研究目标选择以下模块。R 语言专题附有模拟样图和关联规则筛选演示。</p>
+            <ul>
+          <li>药名规范、方内去重、用药频次与证型分层</li>
+          <li>药对共现网络与相关性热图</li>
           <li>中医传承计算平台 V3.5（正版授权）</li>
           <li>四气五味、归经、功效频次统计</li>
           <li>关联规则分析（SPSS Modeler / Apriori）</li>
@@ -245,353 +334,757 @@ footer a:hover{color:var(--brand)}
           <li>隐结构模型数据挖掘</li>
           <li>R 语言定制化中药数据挖掘</li>
         </ul>
-        <a href="#contact" class="go">咨询这项服务 →</a>
-      </div>
-
-      <div class="card">
-        <div class="ico">🕸️</div>
-        <h3>网络药理学</h3>
-        <div class="price">¥900 起</div>
-        <ul>
-          <li>复方 / 单药 / 单体靶点筛选（多数据库）</li>
-          <li>目标疾病靶点筛选与药物-疾病交集</li>
-          <li>Venn 图绘制</li>
-          <li>药物-成分-靶点网络图绘制与美化</li>
-          <li>PPI 网络构建、美化与拓扑分析</li>
-          <li>交集靶点 GO / KEGG 富集、气泡图</li>
-          <li>关键成分与核心靶点确定（附 degree 值）</li>
-          <li>分子对接验证（可选）</li>
-        </ul>
-        <div class="go-wrap">
-          <a href="pharm-mono.html" class="go go-demo">🕸️ 单体网络药理学 · 流程与样图 →</a>
-          <a href="pharm-formula.html" class="go go-demo">🌿 复方网络药理学 · 流程与样图 →</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="ico">⚛️</div>
-        <h3>分子对接 / 分子动力学</h3>
-        <div class="price">¥500 起</div>
-        <ul>
-          <li><b>小分子 – 蛋白</b>：配体 3D 构建、口袋识别、50 次对接</li>
-          <li>结合能分级评估 + 氢键 / 疏水 / 静电解析</li>
-          <li>多成分 × 多靶点结合能热图</li>
-          <li><b>蛋白 – 蛋白</b>：HDOCK 大分子对接</li>
-          <li>结合界面残基分析、Top 10 模型打分表</li>
-          <li>PyMOL、Discovery Studio 出图可视化</li>
-          <li>100 ns 分子动力学模拟（GROMACS）</li>
-          <li>RMSD / RMSF / Rg / 氢键数量曲线</li>
-          <li>自由能形貌图（2D / 3D）</li>
-        </ul>
-        <div class="go-wrap">
-          <a href="docking.html" class="go go-demo">🧪 小分子 – 蛋白 · 对接与动力学 →</a>
-          <a href="docking-pp.html" class="go go-demo">🧬 蛋白 – 蛋白 · 对接与动力学 →</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="ico">📊</div>
-        <h3>公共数据挖掘 / 发文</h3>
-        <div class="price">¥1500 起</div>
-        <ul>
-          <li>TCGA / GEO / GTEx 数据整合</li>
-          <li>预后模型与生存分析</li>
-          <li>免疫浸润、突变景观分析</li>
-          <li>列线图、ROC、风险评分</li>
-          <li>发表级图表美化排版</li>
-        </ul>
-        <a href="#contact" class="go">咨询这项服务 →</a>
-      </div>
-
-      <div class="card">
-        <div class="ico">🧫</div>
-        <h3>转录组 / 单细胞分析</h3>
-        <div class="price">¥800 起</div>
-        <ul>
-          <li>Bulk RNA-seq：质控、比对、定量</li>
-          <li>差异基因 + GO/KEGG/GSEA 富集</li>
-          <li>单细胞：降维聚类、细胞注释</li>
-          <li>拟时序、细胞通讯、亚群分析</li>
-          <li>WGCNA 共表达网络</li>
-        </ul>
-        <a href="#contact" class="go">咨询这项服务 →</a>
-      </div>
-
-      <div class="card">
-        <div class="ico">💻</div>
-        <h3>代码教学 / 答疑指导</h3>
-        <div class="price">¥200 起 / 次</div>
-        <ul>
-          <li>R / Python 生信代码代写与调试</li>
-          <li>Linux 服务器环境搭建与配置</li>
-          <li>一对一远程指导（腾讯会议）</li>
-          <li>分析思路梳理与方案设计</li>
-          <li>论文返修数据分析补充</li>
-        </ul>
-        <a href="#contact" class="go">咨询这项服务 →</a>
-      </div>
-
-      <div class="card">
-        <div class="ico">🎯</div>
+            <div class="example-links"><a href="herbs.html">查看 R 语言流程与样图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="herbs.html#explore">试筛关联规则 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></div>
+          </div>
+          <div class="sheet-foot"><b>¥600 起</b><a class="btn primary" href="#inquiry" data-service="中药数据挖掘">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="offer-7">
+        <svg class="icon i-sliders" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4v4m10 2v4M6 16v4M12 4v4m2 2v4m-4 2v4"></path></svg>
         <h3>定制化项目</h3>
-        <div class="price">面议</div>
-        <ul>
-          <li>中药 + 网络药理学 + 实验验证一条龙</li>
+        
+        <p>结合已有数据与研究目标，评估多组学、建模或流程搭建需求。</p>
+        <div class="offer-bottom">
+          <span class="price">面议</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="offer-7-info" aria-label="查看定制化项目详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="offer-7-info" aria-label="定制化项目详情" class="sheet">
+          <div class="sheet-head"><h3>定制化项目</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>结合已有数据与研究目标，评估多组学、建模或流程搭建需求。</p>
+            <ul>
+          <li>中药 + 网络药理学 + 后续实验验证方案衔接</li>
           <li>多组学联合分析</li>
           <li>机器学习 / 深度学习建模</li>
           <li>课题全程分析陪跑</li>
           <li>实验室内部流程搭建</li>
         </ul>
-        <a href="#contact" class="go">聊聊你的需求 →</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== 合作流程 ===== -->
-<section class="alt" id="process">
-  <div class="wrap">
-    <div class="head">
-      <h2>合作流程</h2>
-      <p>四步走完，全程可沟通、可调整</p>
-    </div>
-    <div class="steps">
-      <div class="step"><h4>沟通需求</h4><p>微信或表单说明数据类型、样本量与目标，我给出可行方案。</p></div>
-      <div class="step"><h4>确认报价</h4><p>明确分析内容、交付清单与周期，双方确认后付定金启动。</p></div>
-      <div class="step"><h4>分析与反馈</h4><p>阶段性同步中间结果，方向不对随时调整，避免白跑。</p></div>
-      <div class="step"><h4>交付与答疑</h4><p>交付结果、图表与全套脚本，结清尾款，后续长期答疑。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 答疑售后 ===== -->
-<section id="support">
-  <div class="wrap">
-    <div class="head">
-      <h2>答疑与售后</h2>
-      <p>交付不是结束，把结果讲明白才算完成</p>
-    </div>
-    <div class="support">
-      <div class="sup"><h4>📦 完整交付</h4><p>结果表格、高清图表（PDF/TIFF）、全套可复现分析脚本，以及<b>可直接写进论文的方法学描述</b>（含软件版本与参数），全部给你。</p></div>
-      <div class="sup"><h4>🔁 免费修改</h4><p>交付后 <b>30 天内</b>，图表配色、样式、参数微调等免费修改。</p></div>
-      <div class="sup"><h4>💬 结果讲解</h4><p>提供一次远程讲解，把分析思路和每张图的含义讲清楚。</p></div>
-      <div class="sup"><h4>📝 返修支持</h4><p>论文投稿后审稿人提出的数据分析问题，优先协助补充分析。</p></div>
-      <div class="sup"><h4>🧾 发票与合同</h4><p>由已注册的科技公司主体承接，可开具发票、签订技术服务合同，支持对公转账走课题经费。主体全称与税号在下单确认时提供。</p></div>
-      <div class="sup"><h4>👥 交流群</h4><p>加入客户交流群，日常生信问题随时提问，长期有效。</p></div>
-      <div class="sup"><h4>🔒 数据保密</h4><p>数据仅用于本次分析。未经你同意，不会上传到任何第三方在线平台；项目结束后按要求删除，可免费签保密协议。</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 联系咨询 ===== -->
-<section class="alt" id="contact">
-  <div class="wrap">
-    <div class="head">
-      <h2>联系与咨询</h2>
-      <p>先聊需求，不急着下单 —— 方案合适再谈价格</p>
-    </div>
-    <div class="contact">
-
-      <div class="panel">
-        <h3 style="font-size:18px;margin-bottom:2px">扫码找我</h3>
-        <p style="color:var(--muted);font-size:14px">四个渠道任选，微信响应最快；怕踩坑就走闲鱼，平台担保</p>
-        <div class="qr">
-          <figure class="wx">
-            <img src="images/wechat.png" alt="微信二维码">
-            <figcaption><span class="nm">微信</span><span class="ds">咨询下单 · 响应最快</span></figcaption>
-          </figure>
-          <figure class="xy">
-            <img src="images/xianyu.png" alt="闲鱼二维码">
-            <figcaption><span class="nm">闲鱼</span><span class="ds">平台担保交易 · 高信誉</span></figcaption>
-          </figure>
-          <figure class="xhs">
-            <img src="images/xiaohongshu.png" alt="小红书二维码">
-            <figcaption><span class="nm">小红书</span><span class="ds">答疑视频 · 2000+ 关注</span></figcaption>
-          </figure>
-          <figure class="qq">
-            <img src="images/group.png" alt="QQ二维码">
-            <figcaption><span class="nm">QQ</span><span class="ds">免费答疑</span></figcaption>
-          </figure>
-        </div>
-        <div class="info">
-          <b>微信号：</b>Luckiness2026y<br>
-          <b>Q　Q：</b>1321269600<br>
-          <b>邮　箱：</b><a href="mailto:dingxiao622@foxmail.com">dingxiao622@foxmail.com</a><br>
-          <b>响应时间：</b>工作日 9:00–22:00，通常 2 小时内回复<br>
-          <b>开　票：</b>支持，下单时说明即可
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3 style="font-size:18px;margin-bottom:4px">整理你的需求</h3>
-        <p style="color:var(--muted);font-size:14px">填完点按钮，自动整理成一段话并复制，加微信直接粘贴发我即可</p>
-        <form id="reqForm" novalidate>
-          <label for="n">称呼 *</label>
-          <input id="n" name="姓名" required placeholder="怎么称呼你">
-
-          <label for="c">联系方式 *（微信 / 邮箱 / 手机）</label>
-          <input id="c" name="联系方式" required placeholder="方便我联系你的方式">
-
-          <label for="s">需要的服务</label>
-          <select id="s" name="服务类型">
-            <option>中药数据挖掘</option>
-            <option>网络药理学</option>
-            <option>分子对接 / 分子动力学</option>
-            <option>公共数据挖掘 / 发文</option>
-            <option>转录组 / 单细胞分析</option>
-            <option>代码教学 / 答疑指导</option>
-            <option>定制化项目 / 还不确定</option>
-          </select>
-
-          <label for="m">需求描述 *</label>
-          <textarea id="m" name="需求描述" required placeholder="例如：12 个样本的小鼠肝脏 RNA-seq 原始数据，想做差异表达和 KEGG 富集，希望两周内出结果"></textarea>
-
-          <button type="submit" class="btn btn-primary">📋 整理并复制需求</button>
-          <p class="hint">信息只在你本机整理，不会上传到任何服务器</p>
-        </form>
-
-        <div id="reqDone" class="done">
-          <div class="done-t">✅ 需求已复制到剪贴板</div>
-          <p class="done-p">扫下面的码加我微信，直接<b>长按粘贴</b>发过来就行。我看到后会给你方案和报价。</p>
-          <img src="images/wechat.png" alt="微信二维码">
-          <div class="done-a">
-            <a href="#" id="mailLink" class="btn btn-ghost">或发到我邮箱</a>
-            <button type="button" id="reqBack" class="btn btn-ghost">返回修改</button>
+            
+            
           </div>
-          <textarea id="reqText" readonly aria-label="已整理的需求"></textarea>
-          <p class="hint">复制失败？上面框里的文字可以手动全选复制</p>
+          <div class="sheet-foot"><b>面议</b><a class="btn primary" href="#inquiry" data-service="定制化项目 / 还不确定">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+    </section>
+    <section id="tools" aria-label="脚本工具" class="service-set">
+      <article class="offer" id="offer-8">
+        <svg class="icon i-code" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"></path></svg>
+        <h3>R + BAT 自动化分析套件</h3>
+        
+        <p>按需组合中药、单体与复方分析模块，在自己的电脑上运行。</p>
+        <div class="offer-bottom">
+          <span class="price">按模块、授权范围与适配需求询价</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="offer-8-info" aria-label="查看R + BAT 自动化分析套件详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
         </div>
-      </div>
-
-    </div>
+        <dialog id="offer-8-info" aria-label="R + BAT 自动化分析套件详情" class="sheet">
+          <div class="sheet-head"><h3>R + BAT 自动化分析套件</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>按需组合中药、单体与复方分析模块，在自己的电脑上运行。</p>
+            <ul>
+          <li>中药 / 单体 / 复方分析工作流</li>
+          <li>疾病靶点匹配、STRING / Cytoscape 网络构建流程</li>
+          <li>GO 等多图型富集；KEGG 相关模块按授权条件选用</li>
+          <li>参数模板、示例数据格式与运行说明</li>
+          <li>可咨询单模块或整套使用，确认版本、依赖及更新支持范围</li>
+        </ul>
+            <div class="info-note"><p>脚本工具与委托分析分别报价。交付前确认 Windows / R 环境及输入格式；第三方软件、数据库与数据的许可不包含在脚本授权中。</p></div>
+            
+          </div>
+          <div class="sheet-foot"><b>按模块、授权范围与适配需求询价</b><a class="btn primary" href="#inquiry" data-service="R + BAT 自动化分析套件">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="offer-9">
+        <svg class="icon i-table" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16q1 0 1 1v16q0 1-1 1H4q-1 0-1-1V4q0-1 1-1ZM3 9h18M9 9v12M3 15h18"></path></svg>
+        <h3>高频数据整理小工具</h3>
+        
+        <p>处理表格拆合、名称清洗、同源基因映射等重复任务。</p>
+        <div class="offer-bottom">
+          <span class="price">按工具模块或定制需求询价</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="offer-9-info" aria-label="查看高频数据整理小工具详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="offer-9-info" aria-label="高频数据整理小工具详情" class="sheet">
+          <div class="sheet-head"><h3>高频数据整理小工具</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>处理表格拆合、名称清洗、同源基因映射等重复任务。</p>
+            <ul>
+          <li>化合物名称清洗：转义符修复、SMILES 检索整理与格式标准化</li>
+          <li>人类基因符号 → 小鼠同源基因映射</li>
+          <li>Excel 表格拆分、合并与批量整理</li>
+          <li>中药名称转拼音</li>
+          <li>LC-MS 数据核心成分过滤</li>
+        </ul>
+            <div class="info-note"><p>提供少量脱敏样例即可评估。按确认的规则交付脚本或处理结果；名称歧义、同源映射及缺失项需核对，不是自动保证准确的一键结论。</p></div>
+            
+          </div>
+          <div class="sheet-foot"><b>按工具模块或定制需求询价</b><a class="btn primary" href="#inquiry" data-service="数据整理小工具">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+    </section>
+    <section id="learning" aria-label="咨询教学" class="service-set">
+      <article class="offer" id="offer-10">
+        <svg class="icon i-screen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16q2 0 2 2v10q0 1-2 1H4q-2 0-2-1V6q0-2 2-2Zm3 4 3 3-3 3m6-1h4m-5 4v4m-4 0h8"></path></svg>
+        <h3>代码教学 / 答疑指导</h3>
+        
+        <p>一对一远程辅导，解决 R、Python 和 Linux 环境或出图问题。</p>
+        <div class="offer-bottom">
+          <span class="price"><b>¥200</b> 起 / 次</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="offer-10-info" aria-label="查看代码教学 / 答疑指导详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="offer-10-info" aria-label="代码教学 / 答疑指导详情" class="sheet">
+          <div class="sheet-head"><h3>代码教学 / 答疑指导</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>一对一远程辅导，解决 R、Python 和 Linux 环境或出图问题。</p>
+            <ul>
+          <li>R / Python 生信代码编写与调试</li>
+          <li>Linux 服务器环境搭建与配置</li>
+          <li>一对一远程指导（腾讯会议）</li>
+          <li>从数据整理到出图的流程带教</li>
+          <li>结果解读与论文返修分析问题答疑</li>
+        </ul>
+            
+            
+          </div>
+          <div class="sheet-foot"><b>¥200 起 / 次</b><a class="btn primary" href="#inquiry" data-service="代码教学 / 答疑指导">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="offer-11">
+        <svg class="icon i-people" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7A4 4 0 1 1 5 7a4 4 0 0 1 8 0Zm4-4a4 4 0 0 1 0 8m1 4q4 0 4 6"></path></svg>
+        <h3>方法学评估 / 研究咨询</h3>
+        
+        <p>一起核对课题问题、对照设计、分析路线与验证思路。</p>
+        <div class="offer-bottom">
+          <span class="price">按问题与评估范围报价</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="offer-11-info" aria-label="查看方法学评估 / 研究咨询详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="offer-11-info" aria-label="方法学评估 / 研究咨询详情" class="sheet">
+          <div class="sheet-head"><h3>方法学评估 / 研究咨询</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>一起核对课题问题、对照设计、分析路线与验证思路。</p>
+            <ul>
+          <li>研究问题、数据条件与分析路线梳理</li>
+          <li>网络药理学 / 多肽筛选 / 对接流程合理性评估</li>
+          <li>筛选阈值、对照设计与验证思路讨论</li>
+          <li>从可复现性与证据局限出发梳理方法问题</li>
+          <li>明确可改进项及下一步分析建议</li>
+        </ul>
+            <div class="info-note"><p>提供技术讨论与改进建议，不替代实验验证，不承诺审稿结果。</p></div>
+            
+          </div>
+          <div class="sheet-foot"><b>按问题与评估范围报价</b><a class="btn primary" href="#inquiry" data-service="方法学评估 / 研究咨询">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+      <article class="offer" id="offer-12">
+        <svg class="icon i-book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"></path></svg>
+        <h3>文献精读 / 教程与课程</h3>
+        
+        <p>拆解指定论文的方法与图表，练习流程复现。系列课程筹备中。</p>
+        <div class="offer-bottom">
+          <span class="price">个别辅导按内容询价</span>
+          <button class="inspect" aria-haspopup="dialog" aria-controls="offer-12-info" aria-label="查看文献精读 / 教程与课程详情">查看详情 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+        </div>
+        <dialog id="offer-12-info" aria-label="文献精读 / 教程与课程详情" class="sheet">
+          <div class="sheet-head"><h3>文献精读 / 教程与课程</h3><button class="iconbtn close" aria-label="关闭"><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div>
+          <div class="sheet-body">
+            <p>拆解指定论文的方法与图表，练习流程复现。系列课程筹备中。</p>
+            <ul>
+          <li>中药网络药理学等论文的方法解读与思路拆解</li>
+          <li>围绕指定方法开展 R 流程复现与答疑</li>
+          <li>规划内容：方法科普、示例流程、常见问题与案例讲解</li>
+          <li>规划课程：自动化套件入门到出图、专题训练营</li>
+        </ul>
+            <div class="info-note"><p>精读以方法分析为主，不提供未经授权的论文全文转载。系列课程、专栏与训练营仍在筹备，暂无开课日期或在线报名。</p></div>
+            
+          </div>
+          <div class="sheet-foot"><b>个别辅导按内容询价</b><a class="btn primary" href="#inquiry" data-service="文献精读 / 教程学习需求">咨询此项 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+        </dialog>
+      </article>
+    </section>
+    <p class="pricing-note">起价适用于常规小规模需求，实际费用以双方确认的分析范围和交付清单为准。</p>
   </div>
-</section>
+  <section class="block tint" id="gallery">
+    <div class="wrap">
+      <div class="section-row">
+        <div><h2>交付样图</h2><p>点击放大查看，选图后可将图名带入咨询。所有图表均为演示样例，不含委托方数据。</p></div>
+        <label class="search"><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"></path></svg><input id="figureSearch" type="search" aria-label="搜索样图" placeholder="搜索 PPI、ROC、药对等"></label>
+      </div>
+      <div class="filters" aria-label="按专题筛选">
+        <button data-filter="-1" aria-pressed="true">全部</button><button data-filter="0" aria-pressed="false">单体网络药理学</button><button data-filter="1" aria-pressed="false">复方网络药理学</button><button data-filter="2" aria-pressed="false">小分子–蛋白</button><button data-filter="3" aria-pressed="false">蛋白–蛋白</button><button data-filter="4" aria-pressed="false">ReaxFF</button><button data-filter="5" aria-pressed="false">转录组</button><button data-filter="6" aria-pressed="false">WGCNA</button><button data-filter="7" aria-pressed="false">机器学习</button><button data-filter="8" aria-pressed="false">中药挖掘</button>
+      </div>
+      <div class="photos">
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-network.jpg" aria-label="放大查看复方药物-成分-靶点网络图">
+            <img src="images/cf-network.jpg" width="1300" height="892" alt="复方药物-成分-靶点网络图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-network">复方药物-成分-靶点网络图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="2">
+          <a class="zoom" href="images/hero-docking-coixol-egfr.png" aria-label="放大查看Coixol × EGFR 对接三联图">
+            <img src="images/hero-docking-coixol-egfr.png" width="2808" height="883" alt="Coixol × EGFR 对接三联图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>小分子–蛋白</small><a href="docking.html#fig-hero-docking-coixol-egfr">Coixol × EGFR 对接三联图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="5" data-search="转录组 差异基因 Volcano DEG 模拟数据">
+          <a class="zoom" href="images/rna-volcano.png" aria-label="放大查看差异表达火山图">
+            <img src="images/rna-volcano.png" width="1500" height="900" alt="差异表达火山图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>转录组 · 模拟数据</small><a href="omics.html#fig-rna-volcano">差异表达火山图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="6" data-search="WGCNA 共表达 模块 性状 trait 模拟数据">
+          <a class="zoom" href="images/wgcna-traits.png" aria-label="放大查看模块与性状相关性热图">
+            <img src="images/wgcna-traits.png" width="1500" height="900" alt="模块与性状相关性热图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>WGCNA · 模拟数据</small><a href="omics.html#fig-wgcna-traits">模块与性状相关性热图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="7" data-search="机器学习 ROC AUC 模型比较 模拟数据">
+          <a class="zoom" href="images/ml-roc.png" aria-label="放大查看分类模型 ROC 曲线">
+            <img src="images/ml-roc.png" width="1500" height="900" alt="分类模型 ROC 曲线" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>机器学习 · 模拟数据</small><a href="omics.html#fig-ml-roc">分类模型 ROC 曲线 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="4" data-search="ReaxFF LAMMPS 反应力场 分子动力学 MD 全流程 催化 燃烧 热解 电池 腐蚀 氧化 吸附">
+          <a class="zoom" href="images/reaxff-overview.png" aria-label="放大查看LAMMPS 与 ReaxFF 模拟流程总览">
+            <img src="images/reaxff-overview.png" width="1808" height="990" alt="LAMMPS 与 ReaxFF 模拟流程总览" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>ReaxFF</small><a href="reaxff.html#fig-reaxff-overview">LAMMPS 与 ReaxFF 模拟流程总览 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="2">
+          <a class="zoom" href="images/demo-md.jpg" aria-label="放大查看分子动力学模拟 RMSD RMSF Rg 氢键 自由能形貌图">
+            <img src="images/demo-md.jpg" width="1400" height="716" alt="分子动力学模拟 RMSD RMSF Rg 氢键 自由能形貌图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>小分子–蛋白</small><a href="docking.html#fig-demo-md">分子动力学模拟 RMSD RMSF Rg 氢键 自由能形貌图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-ppi.jpg" aria-label="放大查看PPI 蛋白互作网络图">
+            <img src="images/np-ppi.jpg" width="1300" height="643" alt="PPI 蛋白互作网络图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-ppi">PPI 蛋白互作网络图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-go-bubble.jpg" aria-label="放大查看GO 分面气泡图 Top20">
+            <img src="images/cf-go-bubble.jpg" width="1150" height="1319" alt="GO 分面气泡图 Top20" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-go-bubble">GO 分面气泡图 Top20 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="3">
+          <a class="zoom" href="images/pp-dock.jpg" aria-label="放大查看蛋白-蛋白对接结合模式与界面残基">
+            <img src="images/pp-dock.jpg" width="1400" height="610" alt="蛋白-蛋白对接结合模式与界面残基" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>蛋白–蛋白</small><a href="docking-pp.html#fig-pp-dock">蛋白-蛋白对接结合模式与界面残基 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="5" data-search="转录组 质控 样本分布 分组 模拟数据">
+          <a class="zoom" href="images/rna-pca.png" aria-label="放大查看样本主成分分析（PCA）">
+            <img src="images/rna-pca.png" width="1500" height="900" alt="样本主成分分析（PCA）" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>转录组 · 模拟数据</small><a href="omics.html#fig-rna-pca">样本主成分分析（PCA） <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="5" data-search="转录组 差异基因 聚类 Heatmap 模拟数据">
+          <a class="zoom" href="images/rna-heatmap.png" aria-label="放大查看差异表达热图">
+            <img src="images/rna-heatmap.png" width="1500" height="900" alt="差异表达热图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>转录组 · 模拟数据</small><a href="omics.html#fig-rna-heatmap">差异表达热图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="6" data-search="WGCNA 模块划分 共表达网络 聚类树 dendrogram 模拟数据">
+          <a class="zoom" href="images/wgcna-tree.png" aria-label="放大查看共表达模块聚类树">
+            <img src="images/wgcna-tree.png" width="1500" height="900" alt="共表达模块聚类树" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>WGCNA · 模拟数据</small><a href="omics.html#fig-wgcna-tree">共表达模块聚类树 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="6" data-search="WGCNA 共表达 GS MM 模块性状关系 模拟数据">
+          <a class="zoom" href="images/wgcna-scatter.png" aria-label="放大查看模块成员度与性状关联散点图">
+            <img src="images/wgcna-scatter.png" width="1500" height="900" alt="模块成员度与性状关联散点图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>WGCNA · 模拟数据</small><a href="omics.html#fig-wgcna-scatter">模块成员度与性状关联散点图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="7" data-search="机器学习 变量筛选 特征 RF Random Forest 模拟数据">
+          <a class="zoom" href="images/ml-importance.png" aria-label="放大查看随机森林特征重要性排序">
+            <img src="images/ml-importance.png" width="1500" height="900" alt="随机森林特征重要性排序" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>机器学习 · 模拟数据</small><a href="omics.html#fig-ml-importance">随机森林特征重要性排序 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="7" data-search="机器学习 calibration 模型评估 模拟数据">
+          <a class="zoom" href="images/ml-calibration.png" aria-label="放大查看模型校准曲线">
+            <img src="images/ml-calibration.png" width="1500" height="900" alt="模型校准曲线" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>机器学习 · 模拟数据</small><a href="omics.html#fig-ml-calibration">模型校准曲线 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="4" data-search="ReaxFF LAMMPS 反应力场 分子动力学 MD 选型 元素 参数">
+          <a class="zoom" href="images/reaxff-forcefields.png" aria-label="放大查看ReaxFF 候选力场文件">
+            <img src="images/reaxff-forcefields.png" width="656" height="500" alt="ReaxFF 候选力场文件" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>ReaxFF</small><a href="reaxff.html#fig-reaxff-forcefields">ReaxFF 候选力场文件 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="4" data-search="ReaxFF LAMMPS 反应力场 分子动力学 MD 纳米颗粒 石墨烯 碳管 溶液 多孔材料 data">
+          <a class="zoom" href="images/reaxff-models.png" aria-label="放大查看界面与多组分体系建模">
+            <img src="images/reaxff-models.png" width="1134" height="501" alt="界面与多组分体系建模" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>ReaxFF</small><a href="reaxff.html#fig-reaxff-models">界面与多组分体系建模 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="4" data-search="ReaxFF LAMMPS 反应力场 分子动力学 MD 温度 压力 NVT NPT 升温 in dump 轨迹">
+          <a class="zoom" href="images/reaxff-input.png" aria-label="放大查看LAMMPS 输入文件与模拟设置">
+            <img src="images/reaxff-input.png" width="1090" height="390" alt="LAMMPS 输入文件与模拟设置" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>ReaxFF</small><a href="reaxff.html#fig-reaxff-input">LAMMPS 输入文件与模拟设置 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="4" data-search="ReaxFF LAMMPS 反应力场 分子动力学 MD 机理 中间体 RDF MSD 能量曲线">
+          <a class="zoom" href="images/reaxff-analysis.png" aria-label="放大查看反应路径与物种演化分析">
+            <img src="images/reaxff-analysis.png" width="700" height="393" alt="反应路径与物种演化分析" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>ReaxFF</small><a href="reaxff.html#fig-reaxff-analysis">反应路径与物种演化分析 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-venn.jpg" aria-label="放大查看成分靶点与疾病靶点韦恩图">
+            <img src="images/np-venn.jpg" width="1267" height="906" alt="成分靶点与疾病靶点韦恩图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-venn">成分靶点与疾病靶点韦恩图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-network.jpg" aria-label="放大查看成分-疾病-靶点网络图">
+            <img src="images/np-network.jpg" width="1300" height="822" alt="成分-疾病-靶点网络图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-network">成分-疾病-靶点网络图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-go1.jpg" aria-label="放大查看GO 三本体富集条形图（Enrichment Score）">
+            <img src="images/np-go1.jpg" width="1267" height="937" alt="GO 三本体富集条形图（Enrichment Score）" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-go1">GO 三本体富集条形图（Enrichment Score） <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-go2.jpg" aria-label="放大查看GO 三本体纵向柱状图">
+            <img src="images/np-go2.jpg" width="1268" height="1109" alt="GO 三本体纵向柱状图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-go2">GO 三本体纵向柱状图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-go3.jpg" aria-label="放大查看GO Top10 分面条形图">
+            <img src="images/np-go3.jpg" width="1300" height="1054" alt="GO Top10 分面条形图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-go3">GO Top10 分面条形图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-kegg-bubble1.jpg" aria-label="放大查看KEGG 通路气泡图（EnrichmentScore）">
+            <img src="images/np-kegg-bubble1.jpg" width="1300" height="994" alt="KEGG 通路气泡图（EnrichmentScore）" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-kegg-bubble1">KEGG 通路气泡图（EnrichmentScore） <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-kegg-bubble2.jpg" aria-label="放大查看KEGG Pathway Top20 气泡图">
+            <img src="images/np-kegg-bubble2.jpg" width="1300" height="1020" alt="KEGG Pathway Top20 气泡图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-kegg-bubble2">KEGG Pathway Top20 气泡图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-kegg-bar.jpg" aria-label="放大查看KEGG Pathway Top20 条形图">
+            <img src="images/np-kegg-bar.jpg" width="1300" height="1020" alt="KEGG Pathway Top20 条形图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-kegg-bar">KEGG Pathway Top20 条形图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-kegg-anno2.jpg" aria-label="放大查看KEGG 通路分类注释图">
+            <img src="images/np-kegg-anno2.jpg" width="1300" height="621" alt="KEGG 通路分类注释图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-kegg-anno2">KEGG 通路分类注释图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-kegg-anno1.jpg" aria-label="放大查看KEGG pathway annotation 分类条形图">
+            <img src="images/np-kegg-anno1.jpg" width="1268" height="992" alt="KEGG pathway annotation 分类条形图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-kegg-anno1">KEGG pathway annotation 分类条形图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-path1.jpg" aria-label="放大查看KEGG 通路图 1">
+            <img src="images/np-path1.jpg" width="1063" height="616" alt="KEGG 通路图 1" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-path1">KEGG 通路图 1 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="0">
+          <a class="zoom" href="images/np-path2.jpg" aria-label="放大查看KEGG 通路图 2">
+            <img src="images/np-path2.jpg" width="1300" height="836" alt="KEGG 通路图 2" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>单体网络药理学</small><a href="pharm-mono.html#fig-np-path2">KEGG 通路图 2 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-venn.jpg" aria-label="放大查看复方与多疾病靶点三集合韦恩图">
+            <img src="images/cf-venn.jpg" width="1150" height="1006" alt="复方与多疾病靶点三集合韦恩图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-venn">复方与多疾病靶点三集合韦恩图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-ppi.jpg" aria-label="放大查看复方 PPI 蛋白互作网络图">
+            <img src="images/cf-ppi.jpg" width="1200" height="854" alt="复方 PPI 蛋白互作网络图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-ppi">复方 PPI 蛋白互作网络图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-go-3in1.jpg" aria-label="放大查看GO 三合一柱形图 Top10">
+            <img src="images/cf-go-3in1.jpg" width="1300" height="1063" alt="GO 三合一柱形图 Top10" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-go-3in1">GO 三合一柱形图 Top10 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-go-bar.jpg" aria-label="放大查看GO 分面柱状图 Top20">
+            <img src="images/cf-go-bar.jpg" width="1150" height="1319" alt="GO 分面柱状图 Top20" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-go-bar">GO 分面柱状图 Top20 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-go-cnet.jpg" aria-label="放大查看GO Cnetplot 基因-通路关联网络">
+            <img src="images/cf-go-cnet.jpg" width="1200" height="1020" alt="GO Cnetplot 基因-通路关联网络" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-go-cnet">GO Cnetplot 基因-通路关联网络 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-go-ema.jpg" aria-label="放大查看GO Emapplot 富集条目相似性网络">
+            <img src="images/cf-go-ema.jpg" width="1200" height="1080" alt="GO Emapplot 富集条目相似性网络" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-go-ema">GO Emapplot 富集条目相似性网络 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-go-heat.jpg" aria-label="放大查看GO Heatplot 基因-条目热图">
+            <img src="images/cf-go-heat.jpg" width="1300" height="747" alt="GO Heatplot 基因-条目热图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-go-heat">GO Heatplot 基因-条目热图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-kegg-bar.jpg" aria-label="放大查看KEGG 通路柱状图 Top20">
+            <img src="images/cf-kegg-bar.jpg" width="1150" height="892" alt="KEGG 通路柱状图 Top20" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-kegg-bar">KEGG 通路柱状图 Top20 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-kegg-bubble.jpg" aria-label="放大查看KEGG 通路气泡图 Top20">
+            <img src="images/cf-kegg-bubble.jpg" width="1150" height="892" alt="KEGG 通路气泡图 Top20" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-kegg-bubble">KEGG 通路气泡图 Top20 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-kegg-6cls.jpg" aria-label="放大查看KEGG 六大分类柱形图 Top20">
+            <img src="images/cf-kegg-6cls.jpg" width="1150" height="545" alt="KEGG 六大分类柱形图 Top20" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-kegg-6cls">KEGG 六大分类柱形图 Top20 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-kegg-anno.jpg" aria-label="放大查看KEGG Annotation 分层注释图">
+            <img src="images/cf-kegg-anno.jpg" width="1150" height="1200" alt="KEGG Annotation 分层注释图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-kegg-anno">KEGG Annotation 分层注释图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-kegg-cnet.jpg" aria-label="放大查看KEGG Cnetplot 基因-通路关联网络">
+            <img src="images/cf-kegg-cnet.jpg" width="1200" height="1020" alt="KEGG Cnetplot 基因-通路关联网络" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-kegg-cnet">KEGG Cnetplot 基因-通路关联网络 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-kegg-ema.jpg" aria-label="放大查看KEGG Emapplot 通路相似性网络">
+            <img src="images/cf-kegg-ema.jpg" width="1200" height="1080" alt="KEGG Emapplot 通路相似性网络" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-kegg-ema">KEGG Emapplot 通路相似性网络 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="1">
+          <a class="zoom" href="images/cf-kegg-heat.jpg" aria-label="放大查看KEGG Heatplot 基因-通路热图">
+            <img src="images/cf-kegg-heat.jpg" width="1300" height="747" alt="KEGG Heatplot 基因-通路热图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>复方网络药理学</small><a href="pharm-formula.html#fig-cf-kegg-heat">KEGG Heatplot 基因-通路热图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="2">
+          <a class="zoom" href="images/demo-dock1.jpg" aria-label="放大查看分子对接结合模式与 2D 相互作用图示例 1">
+            <img src="images/demo-dock1.jpg" width="1400" height="422" alt="分子对接结合模式与 2D 相互作用图示例 1" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>小分子–蛋白</small><a href="docking.html#fig-demo-dock1">分子对接结合模式与 2D 相互作用图示例 1 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="2">
+          <a class="zoom" href="images/demo-dock2.jpg" aria-label="放大查看分子对接结合模式与 2D 相互作用图示例 2">
+            <img src="images/demo-dock2.jpg" width="1400" height="422" alt="分子对接结合模式与 2D 相互作用图示例 2" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>小分子–蛋白</small><a href="docking.html#fig-demo-dock2">分子对接结合模式与 2D 相互作用图示例 2 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="2">
+          <a class="zoom" href="images/demo-heatmap.jpg" aria-label="放大查看多成分多靶点分子对接结合能热图">
+            <img src="images/demo-heatmap.jpg" width="1400" height="821" alt="多成分多靶点分子对接结合能热图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>小分子–蛋白</small><a href="docking.html#fig-demo-heatmap">多成分多靶点分子对接结合能热图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="3">
+          <a class="zoom" href="images/pp-inter.jpg" aria-label="放大查看蛋白-蛋白界面 2D 相互作用图">
+            <img src="images/pp-inter.jpg" width="1400" height="534" alt="蛋白-蛋白界面 2D 相互作用图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>蛋白–蛋白</small><a href="docking-pp.html#fig-pp-inter">蛋白-蛋白界面 2D 相互作用图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="3">
+          <a class="zoom" href="images/pp-score.jpg" aria-label="放大查看蛋白-蛋白对接 Top 10 模型打分表">
+            <img src="images/pp-score.jpg" width="1400" height="162" alt="蛋白-蛋白对接 Top 10 模型打分表" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>蛋白–蛋白</small><a href="docking-pp.html#fig-pp-score">蛋白-蛋白对接 Top 10 模型打分表 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="3">
+          <a class="zoom" href="images/pp-md.jpg" aria-label="放大查看蛋白-蛋白复合物分子动力学模拟结果">
+            <img src="images/pp-md.jpg" width="1400" height="664" alt="蛋白-蛋白复合物分子动力学模拟结果" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>蛋白–蛋白</small><a href="docking-pp.html#fig-pp-md">蛋白-蛋白复合物分子动力学模拟结果 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="8" data-search="中药数据挖掘 R语言 处方挖掘 处方频率 频数 前15味 药名规范">
+          <a class="zoom" href="images/herbs-frequency.png" aria-label="放大查看高频中药使用频次">
+            <img src="images/herbs-frequency.png" width="1500" height="900" alt="高频中药使用频次" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>中药挖掘 · 模拟数据</small><a href="herbs.html#fig-herbs-frequency">高频中药使用频次 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="8" data-search="中药数据挖掘 R语言 处方挖掘 性味归经 四气五味 属性 功效">
+          <a class="zoom" href="images/herbs-properties.png" aria-label="放大查看四气、五味与归经分布">
+            <img src="images/herbs-properties.png" width="1500" height="900" alt="四气、五味与归经分布" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>中药挖掘 · 模拟数据</small><a href="herbs.html#fig-herbs-properties">四气、五味与归经分布 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="8" data-search="中药数据挖掘 R语言 处方挖掘 药对网络 关联网络 关联强度 配伍 共现网络">
+          <a class="zoom" href="images/herbs-network.png" aria-label="放大查看药对共现网络">
+            <img src="images/herbs-network.png" width="1500" height="900" alt="药对共现网络" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>中药挖掘 · 模拟数据</small><a href="herbs.html#fig-herbs-network">药对共现网络 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="8" data-search="中药数据挖掘 R语言 处方挖掘 Apriori 药组 配伍 支持度 置信度 提升度">
+          <a class="zoom" href="images/herbs-rules.png" aria-label="放大查看关联规则气泡图">
+            <img src="images/herbs-rules.png" width="1500" height="900" alt="关联规则气泡图" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>中药挖掘 · 模拟数据</small><a href="herbs.html#fig-herbs-rules">关联规则气泡图 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+        <figure class="sample" data-group="8" data-search="中药数据挖掘 R语言 处方挖掘 层次聚类树 相似性 热图 高频药 聚类分析">
+          <a class="zoom" href="images/herbs-cluster.png" aria-label="放大查看高频中药层次聚类">
+            <img src="images/herbs-cluster.png" width="1500" height="900" alt="高频中药层次聚类" loading="lazy">
+            <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+          </a>
+          <figcaption><small>中药挖掘 · 模拟数据</small><a href="herbs.html#fig-herbs-cluster">高频中药层次聚类 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></figcaption>
+        </figure>
+      </div>
+      <div id="nothing" hidden>未找到匹配的样图。<button class="link">清除筛选</button></div>
+      <div class="selection" hidden>
+        <span id="selectionCount" role="status"></span>
+        <button id="clearSamples" type="button">清空</button>
+        <a class="link" href="#inquiry">带入咨询 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+      </div>
+      <div class="browse"><span id="photoCount" aria-live="polite"></span>
+        <button class="iconbtn" id="prev" aria-label="上一页样图"><svg class="icon i-prev" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+        <button class="iconbtn" id="next" aria-label="下一页样图"><svg class="icon i-next" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+      </div>
+      <nav class="read-more" aria-label="完整分析流程"><b>查看完整流程</b><a href="pharm-mono.html">单体网络药理学 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="pharm-formula.html">复方网络药理学 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="docking.html">小分子–蛋白 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="docking-pp.html">蛋白–蛋白 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="omics.html">转录组联合分析 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="herbs.html">中药数据挖掘 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a><a href="reaxff.html">ReaxFF 模拟 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a></nav>
+    </div>
+  </section>
+  <section class="block wrap" id="process">
+    <h2>合作流程</h2>
+    <ol class="steps">
+      <li><span>01</span><h3>沟通需求</h3><p>说明研究目标、数据情况，或工具 / 学习需求，先评估适合的方案。</p></li>
+      <li><span>02</span><h3>确认范围</h3><p>确认报价、周期与交付清单。脚本另行明确授权范围，辅导明确主题与时长。</p></li>
+      <li><span>03</span><h3>开展与反馈</h3><p>按约定开展分析、工具适配或辅导，阶段性沟通。新增需求先确认再执行。</p></li>
+      <li><span>04</span><h3>交付与答疑</h3><p>按清单交付结果、脚本 / 工具及说明，依约结算。后续支持范围提前说清。</p></li>
+    </ol>
+    <div id="support">
+      <div><h3>交付与售后</h3><p>适用于委托分析。工具与辅导按各自约定提供支持。</p></div>
+      <div class="support-list">
+        <details><summary><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8 12h8m-8 4h6"></path></svg>按清单完整交付<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>委托分析按约定提供结果表格、高清图表、可复现分析脚本与<b>方法说明</b>（含软件版本与参数），方便核查和复现。具体文件格式在启动前确认。</p></details>
+        <details><summary><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 8v4l3 2"></path></svg>免费修改<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>交付后 <b>30 天内</b>，图表配色、样式、参数微调等免费修改。</p></details>
+        <details><summary><svg class="icon i-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 8 0 1 1 5 2.6L3 21l1-4Z M8 11.6h.1m3.9 0h.1m3.9 0h.1"></path></svg>结果讲解<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>提供一次远程讲解，把分析思路和每张图的含义讲清楚。</p></details>
+        <details><summary><svg class="icon i-book" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"></path></svg>返修支持<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>论文投稿后审稿人提出的数据分析问题，优先协助补充分析。</p></details>
+        <details><summary><svg class="icon i-receipt" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2ZM8 8h8m-8 5h5"></path></svg>发票与合同<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>由已注册的科技公司主体承接，可开具发票、签订技术服务合同，支持对公转账走课题经费。主体全称与税号在下单确认时提供。</p></details>
+        <details><summary><svg class="icon i-people" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7A4 4 0 1 1 5 7a4 4 0 0 1 8 0Zm4-4a4 4 0 0 1 0 8m1 4q4 0 4 6"></path></svg>交流群<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>加入客户交流群，日常生信问题随时提问，长期有效。</p></details>
+        <details><summary><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5l-8-3ZM8.5 11.5l2.5 2.6 4.8-5"></path></svg>数据保密<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary><p>数据仅用于本次分析。未经你同意，不会上传到任何第三方在线平台；项目结束后按要求删除，可免费签保密协议。未提出删除要求时默认保留 90 天，期满自动删除。</p></details>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="block tint">
+    <div class="wrap questions">
+      <div><h2>常见问题</h2><a href="#contact" class="link">还有其他问题 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a></div>
+      <div class="faq-list">
+        <details open><summary>怎么收费？为什么写"起价"？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+    <p>页面起价是常见小规模分析或单次答疑的参考价，并不包含服务详情中列出的所有可选模块。批量对接按化合物 / 靶点数量评估，动力学按体系及模拟要求单独报价；脚本工具按模块、授权与适配范围报价。确认清单后再开始，原约定范围内不加价；新增内容先沟通确认。</p></details>
 
-<!-- ===== FAQ ===== -->
-<section id="faq">
-  <div class="wrap" style="max-width:820px">
-    <div class="head"><h2>常见问题</h2></div>
+    <details><summary>需要我提供什么？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+    <p>网络药理学可提供中药 / 复方 / 单体与研究疾病；对接提供化合物和靶点信息；公共数据分析可提供疾病关键词或 GSE 编号；组学分析提供数据格式、样本分组与目标。工具需求可先发脱敏样例与运行环境，咨询辅导说明卡在哪一步即可。敏感资料请先确认保密和传输方式。</p></details>
 
-    <details open><summary>怎么收费？为什么写"起价"？</summary>
-    <p>生信分析价格取决于样本量、分析内容和交付要求，差别很大。页面上的起价是常见小规模项目的参考价。请把你的具体需求发我，我会给出明确报价，确认后再开始，不会中途加价。</p></details>
+    <details><summary>用 R 做中药数据挖掘，处方表要怎么整理？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+    <p>建议用匿名处方编号关联每味药，保留原药名和炮制信息。若要比较不同证型的用药差异，可另加证型列。咨询时说明方数、现有表头和研究问题即可，无需发送个人病历。<a class="link" href="herbs.html">查看统计口径与配套示例</a></p></details>
 
-    <details><summary>需要我提供什么？</summary>
-    <p>原始数据（fastq / 表达矩阵 / 芯片数据等）、样本分组信息，以及你希望得到的结果。如果只有公共数据库编号（如 GSE 号），告诉我编号即可。</p></details>
+    <details><summary>可以把网络药理学与转录组、WGCNA 或机器学习结合吗？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+    <p>可以先提供候选靶点表、GEO 编号或表达矩阵，并说明样本分组和研究问题。根据样本量、性状资料和验证条件选择分析模块，分别报告差异、模块关联与模型评价结果。<a class="link" href="omics.html">查看联合分析示例</a></p></details>
 
-    <details><summary>大概多久能做完？</summary>
+    <details><summary>ReaxFF 模拟需要准备什么？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+    <p>请说明体系元素、初始结构或晶体信息、目标温度和压力，以及想观察的反应路径、物种或结构指标。评估力场适用性后，按体系复杂度和分析范围确认周期与报价。<a class="link" href="reaxff.html">查看模拟流程</a></p></details>
+
+    <details><summary>委托分析和脚本工具有什么区别？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+    <p>委托分析是按约定由我们完成分析并交付结果；脚本工具供你在确认的环境中自行运行，按模块、使用范围及适配需求交付。工具购买不默认包含全项目分析、第三方数据库授权或无限期升级。具体说明与售后范围在确认前提供。</p></details>
+
+    <details><summary>大概多久能做完？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
     <p>常规网络药理学、中药数据挖掘 3–5 个工作日；转录组差异分析 3–5 个工作日；
     单细胞、多组学、分子对接 + 动力学等复杂项目 1–3 周。急件可加急，具体在报价时约定。</p></details>
 
-    <details><summary>会给我分析代码吗？</summary>
-    <p>会。所有项目都交付完整可复现的 R / Python / Shell 脚本，并附运行说明，方便你自己复现和修改。</p></details>
+    <details><summary>会给我分析代码吗？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+    <p>委托分析按启动前确认的清单提供可交付的分析脚本、参数与运行说明。脚本套件按约定模块和授权范围交付，不包含第三方软件源码、账户或数据库再分发权；单次咨询与课程不默认包含整套分析代码。</p></details>
 
-    <details><summary>数据安全怎么保证？</summary>
-    <p>数据仅用于本次分析，不会用于任何其他用途。项目结束后按你的要求删除，也可以先签保密协议再传数据。</p></details>
+    <details><summary>课程、专栏和训练营可以直接报名吗？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+    <p>目前可咨询一对一答疑、方法学评估和文献方法解读。系列课程、付费专栏与训练营仍在筹备，尚未开放在线报名，也没有确定开课时间。可以先告诉我们你的学习主题与基础。</p></details>
 
-    <details><summary>结果我看不懂怎么办？</summary>
+    <details><summary>数据安全怎么保证？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
+    <p>数据仅用于本次分析，不会用于任何其他用途。项目结束后按你的要求删除。如无明确要求，默认保留 90 天用于答疑和返修，期满自动删除。可以先签保密协议再传数据。</p></details>
+
+    <details><summary>结果我看不懂怎么办？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
     <p>交付后提供一次远程讲解，逐图说明含义和结论。后续在客户群里也可以随时提问。</p></details>
 
-    <details><summary>能开发票吗？可以走课题经费报销吗？</summary>
+    <details><summary>能开发票吗？可以走课题经费报销吗？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
     <p>可以。业务由<b>已注册的科技公司主体</b>承接（非个人接单），开票内容为「技术服务费 / 信息技术服务费」，
     可用于课题经费报销。需要开票请在下单时说明，并提供单位名称与税号；专用发票请提前沟通。
     同时支持签订技术服务合同与对公转账。<b>开票主体的全称、税号、开户行等信息，会在下单确认时一并提供给你核验。</b></p></details>
 
-    <details><summary>怎么付款？</summary>
+    <details><summary>怎么付款？<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></summary>
     <p>微信 / 支付宝转账，一般先付 50% 定金启动，交付后结清尾款，小额项目可一次性付清。
     如果是第一次合作、担心风险，也可以直接走<b>闲鱼下单</b>——由平台担保，你确认收货后我才拿到钱。</p></details>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="fl">
-      <a href="#services">服务项目</a>
-      <a href="#process">合作流程</a>
-      <a href="#support">答疑售后</a>
-      <a href="#faq">常见问题</a>
-      <a href="#contact">联系咨询</a>
-      <a href="disclaimer.html"><b>免责声明</b></a>
+      </div>
     </div>
-    <div>© 2026 数据分析的小能手工作室 · 保留所有权利</div>
-    <div style="margin-top:6px;font-size:12.5px;opacity:.8">江苏 · 苏州　|　生物信息学技术服务 · 数据处理服务 · 软件开发</div>
-    <p class="notice">
-      本站由已在江苏苏州注册的科技服务公司运营，提供生物信息学数据分析、技术开发与技术咨询服务。
-      分析结果基于所提供数据与所选方法得出，仅供科研参考，不作为临床诊断依据。
-      部分第三方数据库（如 KEGG、GeneCards、DrugBank 等）对商业用途设有独立授权要求，
-      相关结果仅供委托方在其自身获授权范围内用于科研目的。
-      服务内容、周期与价格以双方书面确认为准。
-      委托本方开展分析即视为已阅读并同意<a href="disclaimer.html">《免责声明》</a>全部内容。
-    </p>
+  </section>
+  <section id="contact" class="block wrap">
+    <div class="contact-info">
+      <h2>联系咨询</h2>
+      <p>工作日 9:00–22:00，通常 2 小时内回复。</p>
+      <div class="channels" aria-label="切换联系渠道">
+        <button data-qr="wechat" aria-pressed="true">微信</button><button data-qr="xianyu" aria-pressed="false">闲鱼</button><button data-qr="xiaohongshu" aria-pressed="false">小红书</button><button data-qr="group" aria-pressed="false">QQ</button>
+      </div>
+      <figure id="qr-wechat"><a class="zoom" href="images/wechat.png" aria-label="放大微信二维码"><img src="images/wechat.png" width="600" height="600" loading="lazy" alt="微信二维码"></a><figcaption>扫码加微信，直接沟通课题需求</figcaption></figure>
+      <figure id="qr-xianyu" hidden><a class="zoom" href="images/xianyu.png" aria-label="放大闲鱼二维码"><img src="images/xianyu.png" width="600" height="600" loading="lazy" alt="闲鱼二维码"></a><figcaption>扫码前往闲鱼，支持平台担保交易</figcaption></figure>
+      <figure id="qr-xiaohongshu" hidden><a class="zoom" href="images/xiaohongshu.png" aria-label="放大小红书二维码"><img src="images/xiaohongshu.png" width="600" height="600" loading="lazy" alt="小红书二维码"></a><figcaption>扫码查看生信分析答疑视频</figcaption></figure>
+      <figure id="qr-group" hidden><a class="zoom" href="images/group.png" aria-label="放大QQ二维码"><img src="images/group.png" width="600" height="600" loading="lazy" alt="QQ二维码"></a><figcaption>扫码加入 QQ 交流群，参与免费答疑</figcaption></figure>
+      <div class="addresses">
+        <div><span>微信</span>Luckiness2026y<button class="iconbtn" data-copy="Luckiness2026y" aria-label="复制微信"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM4 15q-1 0-1-2V5q0-2 2-2h8q2 0 2 1"></path></svg></button></div>
+        <div><span>QQ</span>1321269600<button class="iconbtn" data-copy="1321269600" aria-label="复制QQ"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM4 15q-1 0-1-2V5q0-2 2-2h8q2 0 2 1"></path></svg></button></div>
+        <div><span>邮箱</span><a href="mailto:dingxiao622@foxmail.com">dingxiao622@foxmail.com</a><button class="iconbtn" data-copy="dingxiao622@foxmail.com" aria-label="复制邮箱"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM4 15q-1 0-1-2V5q0-2 2-2h8q2 0 2 1"></path></svg></button></div>
+      </div>
+      <p role="status" id="feedback"></p>
+    </div>
+    <div class="inquiry" id="inquiry">
+      <h3>整理研究需求</h3>
+      <form id="reqForm" novalidate>
+        <div class="pair">
+          <label>称呼<input id="n" required placeholder="怎么称呼你" autocomplete="name" maxlength="80"></label>
+          <label>联系方式<input id="c" required placeholder="微信 / 邮箱 / 手机" maxlength="150"></label>
+        </div>
+        <label for="s">咨询方向</label>
+        <select id="s">
+            <optgroup label="主推服务">
+              <option>网络药理学 / 分子对接</option>
+              <option>网络药理学</option>
+              <option>分子对接 / 分子动力学</option>
+            </optgroup>
+            <optgroup label="更多分析支持">
+              <option>GEO / 公共数据分析</option>
+              <option>转录组 / 单细胞分析</option>
+              <option>LC-MS / 代谢组学</option>
+              <option>中药数据挖掘</option>
+            </optgroup>
+            <optgroup label="脚本与工具">
+              <option>R + BAT 自动化分析套件</option>
+              <option>数据整理小工具</option>
+            </optgroup>
+            <optgroup label="研究咨询与学习">
+              <option>代码教学 / 答疑指导</option>
+              <option>方法学评估 / 研究咨询</option>
+              <option>文献精读 / 教程学习需求</option>
+            </optgroup>
+            <option>定制化项目 / 还不确定</option>
+            <optgroup label="转录组与数据建模">
+              <option>转录组联合分析</option>
+              <option>WGCNA 共表达网络分析</option>
+              <option>机器学习与标志物筛选</option>
+            </optgroup>
+            <optgroup label="材料与反应模拟">
+              <option>ReaxFF 反应力场模拟</option>
+            </optgroup>
+          </select>
+        <label for="m">需求描述</label>
+        <textarea id="m" required rows="5" maxlength="3000"></textarea>
+        <div id="chosen" hidden>
+          <h4>参考样图</h4>
+          <ul></ul>
+        </div>
+        <p id="errors" role="alert"></p>
+        <button type="submit" class="btn primary"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM4 15q-1 0-1-2V5q0-2 2-2h8q2 0 2 1"></path></svg>整理并复制需求</button>
+        <p class="hint"><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5l-8-3ZM8.5 11.5l2.5 2.6 4.8-5"></path></svg>仅在本机整理。请自行粘贴到微信或邮件发送。</p>
+      </form>
+      <div id="reqDone" hidden>
+        <h4 id="copyStatus" tabindex="-1"></h4>
+        <p>添加微信后粘贴发送，或打开邮件客户端确认发送。</p>
+        <textarea id="reqText" readonly rows="9" aria-label="整理好的需求"></textarea>
+        <div class="actions">
+          <a href="mailto:dingxiao622@foxmail.com" id="mailLink" class="btn primary"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM3 6l9 7 9-7"></path></svg>打开邮件</a>
+          <button type="button" id="reqBack" class="btn secondary">返回修改</button>
+          <a href="#contact" class="link find-qr">查看微信二维码</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+      <nav aria-label="页脚导航"><a href="#services">分析服务</a><a href="#gallery">交付样图</a><a href="#support">答疑与售后</a><a href="#contact">联系咨询</a><a href="disclaimer.html">免责声明</a></nav>
+      <a class="iconbtn" aria-label="回到顶部" href="#home"><svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7m-7-7v15"></path></svg></a>
+    </div>
+    <p>本站由已在江苏苏州注册的科技服务公司运营。分析结果仅供科研参考，不作为临床诊断依据。部分第三方数据库对商业用途有独立授权要求，相关结果仅供委托方在自身获授权范围内用于科研。服务内容、周期与价格以双方书面确认为准。委托本方开展分析即视为已阅读并同意<a href="disclaimer.html">《免责声明》</a>全部内容。</p>
+    <div class="copyright"><span>© 2026 数据分析的小能手工作室</span><span><svg class="icon i-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"></path></svg>江苏 · 苏州</span></div>
   </div>
 </footer>
-
-<script>
-// 主题切换
-const root=document.documentElement, tb=document.getElementById('themeBtn');
-const saved=localStorage.getItem('theme');
-const init=saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-root.dataset.theme=init; tb.textContent=init==='dark'?'☀️':'🌙';
-tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';
-  root.dataset.theme=t; localStorage.setItem('theme',t); tb.textContent=t==='dark'?'☀️':'🌙';};
-
-// 需求整理 + 一键复制
-const form=document.getElementById('reqForm'), done=document.getElementById('reqDone');
-const out=document.getElementById('reqText'), mail=document.getElementById('mailLink');
-const EMAIL='dingxiao622@foxmail.com';
-
-function copy(t){
-  if(navigator.clipboard&&window.isSecureContext) return navigator.clipboard.writeText(t).catch(fallback.bind(null,t));
-  return Promise.resolve(fallback(t));
-}
-function fallback(t){
-  const ta=document.createElement('textarea');
-  ta.value=t; ta.style.cssText='position:fixed;top:-999px';
-  document.body.appendChild(ta); ta.select();
-  try{document.execCommand('copy')}catch(e){}
-  document.body.removeChild(ta);
-}
-
-form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const f={n:form.n,c:form.c,s:form.s,m:form.m};
-  let bad=null;
-  ['n','c','m'].forEach(k=>{
-    const el=f[k], empty=!el.value.trim();
-    el.classList.toggle('err',empty);
-    if(empty&&!bad) bad=el;
-  });
-  if(bad){bad.focus();return}
-
-  const txt=
-`【生信分析需求】
-称呼：${f.n.value.trim()}
-联系方式：${f.c.value.trim()}
-需要的服务：${f.s.value}
-需求描述：${f.m.value.trim()}
-
-（来自 shengxinlab.com）`;
-
-  out.value=txt;
-  mail.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('生信分析需求 - '+f.n.value.trim())+'&body='+encodeURIComponent(txt);
-  copy(txt).then(()=>{
-    form.style.display='none';
-    done.classList.add('show');
-    done.scrollIntoView({behavior:'smooth',block:'center'});
-  });
-});
-
-document.getElementById('reqBack').onclick=()=>{
-  done.classList.remove('show'); form.style.display='';
-  form.scrollIntoView({behavior:'smooth',block:'center'});
-};
-form.querySelectorAll('input,textarea').forEach(el=>
-  el.addEventListener('input',()=>el.classList.remove('err')));
-
-// 手机端菜单
-const nl=document.getElementById('navlinks');
-document.getElementById('menuBtn').onclick=()=>nl.classList.toggle('open');
-nl.querySelectorAll('a').forEach(a=>a.onclick=()=>nl.classList.remove('open'));
-</script>
 </body>
 </html>
+
+

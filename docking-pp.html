@@ -5,201 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>蛋白 – 蛋白 对接与分子动力学 · 样图与方法模板 | 数据分析的小能手工作室</title>
 <meta name="description" content="蛋白-蛋白（大分子-大分子）分子对接与 100ns 分子动力学模拟交付样图：结合界面残基分析、Top 10 模型打分表、界面 2D 相互作用图、RMSD/RMSF/Rg/氢键曲线、双蛋白自由能形貌图，附方法学描述模板。">
-<style>
-:root{
-  --bg:#ffffff; --bg-soft:#f6f8fb; --card:#ffffff; --text:#16202c;
-  --muted:#5b6b7c; --line:#e4eaf1; --brand:#1e7f6e; --brand-soft:#e6f4f1;
-  --accent:#f0a02a; --shadow:0 1px 3px rgba(16,32,48,.06),0 8px 24px rgba(16,32,48,.06);
-}
-[data-theme="dark"]{
-  --bg:#0e1520; --bg-soft:#131c29; --card:#16202e; --text:#e8eef5;
-  --muted:#9aabbd; --line:#243144; --brand:#3fbfa5; --brand-soft:#16302c;
-  --accent:#f0b45a; --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);
-  font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
-  -webkit-font-smoothing:antialiased}
-a{color:var(--brand);text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-
-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:16px;height:62px;max-width:1080px;margin:0 auto;padding:0 20px}
-.logo{font-weight:700;font-size:18px;color:var(--text)}
-.logo span{color:var(--brand)}
-.nav .back{margin-left:auto;font-size:14.5px;color:var(--muted)}
-.nav .back:hover{color:var(--brand)}
-.theme-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;
-  width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1}
-
-.top{padding:54px 0 34px;background:radial-gradient(800px 320px at 15% -20%,var(--brand-soft),transparent 70%)}
-.tag{display:inline-block;font-size:13px;color:var(--brand);background:var(--brand-soft);
-  padding:5px 13px;border-radius:99px;margin-bottom:16px;font-weight:500}
-h1{font-size:clamp(26px,4.6vw,36px);letter-spacing:-.4px;margin-bottom:12px;line-height:1.3}
-.sub{color:var(--muted);font-size:16px;max-width:680px}
-.switch{margin-top:22px;font-size:14px;color:var(--muted)}
-.switch a{padding:7px 15px;border-radius:99px;background:var(--card);
-  border:1px solid var(--line);display:inline-block;transition:.18s}
-.switch a:hover{border-color:var(--brand)}
-
-main{padding:10px 0 50px}
-h2{font-size:22px;margin:48px 0 8px;letter-spacing:-.2px;display:flex;align-items:center;gap:9px;
-  scroll-margin-top:78px}
-h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--brand)}
-h3{font-size:16px;margin:30px 0 8px}
-.lede{color:var(--muted);font-size:15px;margin-bottom:14px}
-.db{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}
-.db span{font-size:12.5px;padding:4px 11px;border-radius:7px;background:var(--bg-soft);
-  border:1px solid var(--line);color:var(--muted)}
-
-figure{background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:16px;box-shadow:var(--shadow);margin:20px 0}
-figure img{border-radius:8px;background:#fff;width:100%}
-figcaption{font-size:13.8px;color:var(--muted);margin-top:13px;line-height:1.75}
-figcaption b{color:var(--text)}
-
-.keys{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
-.key{background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.key b{display:block;font-size:14.5px;margin-bottom:2px}
-.key span{font-size:13px;color:var(--muted)}
-
-.mth{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:20px 0}
-.mth h4{font-size:15px;margin-bottom:10px;color:var(--brand)}
-.mth p{font-size:14.6px;line-height:1.95;color:var(--muted)}
-.mth p+h4{margin-top:22px}
-.mth .cut{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
-  font-size:13.3px;color:var(--muted)}
-
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
-th,td{padding:10px 14px;border:1px solid var(--line);text-align:left}
-th{background:var(--bg-soft);font-weight:600}
-td:first-child{white-space:nowrap;font-weight:600;color:var(--brand)}
-
-.note{background:var(--brand-soft);border:1px solid var(--line);border-radius:10px;
-  padding:16px 18px;margin:34px 0 0;font-size:14.2px;color:var(--muted)}
-.note b{color:var(--text)}
-
-.cta{text-align:center;background:var(--bg-soft);border:1px solid var(--line);
-  border-radius:14px;padding:34px 24px;margin:30px 0 0}
-.cta h3{font-size:20px;margin:0 0 8px}
-.cta p{color:var(--muted);font-size:14.8px;margin-bottom:20px}
-.btn{display:inline-block;padding:12px 26px;border-radius:10px;font-size:15px;
-  font-weight:500;background:var(--brand);color:#fff;border:1px solid transparent;margin:4px}
-.btn:hover{filter:brightness(1.08)}
-.btn2{background:var(--card);color:var(--text);border-color:var(--line)}
-.btn2:hover{border-color:var(--brand);color:var(--brand);filter:none}
-
-footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;
-  color:var(--muted);font-size:13.3px;background:var(--bg-soft);margin-top:50px}
-footer a{color:var(--muted)}
-</style>
+<link rel="canonical" href="https://shengxinlab.com/docking-pp.html">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/vendor/photoswipe.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script defer src="assets/vendor/photoswipe.umd.min.js"></script>
+<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/guide.css">
 </head>
-<body>
-
-<header>
-  <div class="nav">
-    <a href="index.html" class="logo">🧬 <span>数据分析的小能手</span>工作室</a>
-    <a href="index.html#services" class="back">← 返回服务项目</a>
-    <button class="theme-btn" id="themeBtn" aria-label="切换主题">🌙</button>
+<body id="home" class="guide">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast">
+  <div class="wrap nav"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+    <nav class="nav-links" id="navlinks" aria-label="主导航">
+      <a href="index.html#home">首页</a>
+      <div class="nav-group">
+        <button id="servicesMenu" aria-expanded="false" aria-controls="directions">分析服务 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <div id="directions" hidden>
+          <a href="index.html#services">核心分析</a>
+          <a href="omics.html">转录组联合分析</a>
+          <a href="herbs.html">中药数据挖掘</a>
+          <a href="reaxff.html">ReaxFF 模拟</a>
+          <a href="index.html#research">组学与挖掘</a>
+          <a href="index.html#tools">脚本工具</a>
+          <a href="index.html#learning">咨询教学</a>
+        </div>
+      </div>
+      <a href="index.html#gallery">交付样图</a>
+      <a href="index.html#process">合作流程</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="iconbtn" id="themeBtn" aria-label="切换深浅色"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"></path></svg></button>
+      <a href="index.html#contact" class="btn primary"><svg class="icon i-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 8 0 1 1 5 2.6L3 21l1-4Z M8 11.6h.1m3.9 0h.1m3.9 0h.1"></path></svg>联系咨询</a>
+      <button class="iconbtn" id="menuBtn" aria-label="导航菜单" aria-controls="navlinks" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"></path></svg><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button>
+    </div>
   </div>
 </header>
-
-<div class="top">
+<div class="guide-top" role="region" aria-labelledby="guideTitle">
   <div class="wrap">
-    <span class="tag">🧬 蛋白 – 蛋白</span>
-    <h1>蛋白 – 蛋白<br>对接与分子动力学</h1>
-    <p class="sub">两个大分子之间的对接，研究的是<b>蛋白与蛋白的相互作用界面</b>——
-    常用于验证受体–配体蛋白、酶–底物、抗原–抗体等相互作用假设，
-    并可衔接 100 ns 分子动力学模拟验证复合物稳定性。
-    所有图均为演示模板，<b>不含任何委托方数据</b>。</p>
-    <div class="switch">另一类体系 →　<a href="docking.html">🧪 小分子 – 蛋白 · 对接与动力学</a></div>
+    <a class="crumb" href="index.html#gallery"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>交付样图</a>
+    <h1 id="guideTitle">蛋白–蛋白<span>对接与分子动力学</span></h1>
+    <p class="sub">从两条蛋白链的整体结构到<b>候选相互作用界面</b>，下图依次展示对接模型、残基关系、评分和可选的动力学模拟。样图<b>不含任何委托方数据</b>。</p>
   </div>
 </div>
-
-<main class="wrap">
-
-  <h2>一、蛋白 – 蛋白对接</h2>
-  <p class="lede">从 RCSB PDB 获取两个目标蛋白的实验结构（无实验结构时采用 AlphaFold 预测结构），
-  预处理后进行大分子对接。交付内容包括复合物结合模式图、界面残基相互作用解析，
-  以及完整的 Top 10 模型打分表。</p>
+<div class="wrap reader">
+  <aside>
+    <nav aria-label="本页目录">
+      <h2>本页目录</h2>
+      <a href="#binding"><small>01</small>蛋白 – 蛋白对接</a>
+      <a href="#dynamics"><small>02</small>分子动力学模拟示例（100 ns）</a>
+      <a href="#methods"><small>03</small>方法学描述节选</a>
+      <a class="related" href="docking.html">查看小分子对接 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+    </nav>
+  </aside>
+  <main id="main">
+  <h2 id="binding">一、蛋白 – 蛋白对接</h2>
+  <p class="lede">本例展示复合物模型、界面残基图及排名前十的模型打分表。结构来源、软件和数据库依项目情况与授权条件确定。</p>
   <div class="db"><span>RCSB PDB / AlphaFold</span><span>HDOCK</span><span>PyMOL</span>
     <span>Docking Score</span><span>Confidence Score</span><span>Ligand RMSD</span>
     <span>界面残基分析</span></div>
 
-  <figure>
-    <img src="images/pp-dock.jpg" alt="蛋白-蛋白对接结合模式与界面残基" loading="lazy">
-    <figcaption><b>结合模式图 ·</b> 左：两个蛋白形成的复合物整体结构（红、蓝分别代表两条链，表面 + 卡通双重渲染）；
-    右：结合界面放大，绿色虚线为氢键，标注具体界面残基（TYR-20、GLY-21、ASP-146、TYR-409、GLU-411 等）。
-    交付时附界面残基对应关系表，可直接支撑「哪些残基介导了结合」的结论。</figcaption>
+  <figure id="fig-pp-dock">
+      <a class="zoom" href="images/pp-dock.jpg" aria-label="放大查看蛋白-蛋白对接结合模式与界面残基">
+        <img src="images/pp-dock.jpg" alt="蛋白-蛋白对接结合模式与界面残基" width="1400" height="610" loading="lazy">
+        <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+      </a>
+    <figcaption><b>结合模式图 ·</b> 左图以红蓝两色区分蛋白链，右图放大候选界面，绿色虚线标出模型中的氢键。残基编号可与界面残基对应表核对。</figcaption>
   </figure>
 
-  <figure>
-    <img src="images/pp-inter.jpg" alt="蛋白-蛋白界面 2D 相互作用图" loading="lazy">
-    <figcaption><b>界面相互作用 2D 图 ·</b> 中间虚线上下分别为两条链的残基。
-    绿色虚线标注氢键并给出键长（Å），红色 / 紫色扇形弧线表示疏水接触。
-    这张图把三维界面「摊平」，审稿人一眼能看清是哪些残基对在起作用。</figcaption>
+  <figure id="fig-pp-inter">
+      <a class="zoom" href="images/pp-inter.jpg" aria-label="放大查看蛋白-蛋白界面 2D 相互作用图">
+        <img src="images/pp-inter.jpg" alt="蛋白-蛋白界面 2D 相互作用图" width="1400" height="534" loading="lazy">
+        <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+      </a>
+    <figcaption><b>界面相互作用 2D 图 ·</b> 虚线上下分别是两条链的残基。绿色虚线标注模型中的氢键和距离（Å），红色与紫色扇形弧线表示疏水接触。</figcaption>
   </figure>
 
   <h3>Top 10 模型打分表与判读</h3>
-  <figure>
-    <img src="images/pp-score.jpg" alt="蛋白-蛋白对接 Top 10 模型打分表" loading="lazy">
-    <figcaption><b>Top 10 模型 ·</b> 按 Docking Score 排序，同时给出 Confidence Score、
-    Ligand RMSD（Å）与各模型的界面残基。示例中最优模型 Docking Score 为 −258.08，
-    Confidence Score 达 <b>0.8967</b>，属于高置信度结合。</figcaption>
+  <figure id="fig-pp-score">
+      <a class="zoom" href="images/pp-score.jpg" aria-label="放大查看蛋白-蛋白对接 Top 10 模型打分表">
+        <img src="images/pp-score.jpg" alt="蛋白-蛋白对接 Top 10 模型打分表" width="1400" height="162" loading="lazy">
+        <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+      </a>
+    <figcaption><b>Top 10 模型 ·</b> 按 Docking Score 排序。第一名模型的评分为 −258.08，Confidence Score 为 <b>0.8967</b>。下表列出该模型的三个字段。</figcaption>
   </figure>
 
-  <table>
-    <tr><th>Confidence Score</th><th>结合可能性判定</th></tr>
-    <tr><td>&gt; 0.7</td><td>两个蛋白很可能结合</td></tr>
-    <tr><td>0.5 – 0.7</td><td>两个蛋白可能结合</td></tr>
-    <tr><td>&lt; 0.5 </td><td>两个蛋白不太可能结合</td></tr>
-  </table>
-  <p class="lede">Docking Score 越负代表结合越紧密，但跨体系之间不宜直接比较；
-  Confidence Score 是经过归一化的置信度，更适合作为结论依据。</p>
+  <div class="table-scroll" tabindex="0"><table>
+    <tr><th>字段</th><th>排名第一的模型</th></tr>
+    <tr><td>Docking Score</td><td>−258.08</td></tr>
+    <tr><td>Confidence Score</td><td>0.8967</td></tr>
+    <tr><td>Ligand RMSD</td><td>61.29 Å</td></tr>
+  </table></div>
+  <p class="lede">本例仅在同一体系内比较候选模型。模型排名和置信度不能单独证明两个蛋白在实验条件下结合。</p>
 
-  <h2>二、100 ns 分子动力学模拟</h2>
-  <p class="lede">对接结果良好的蛋白复合物，可进一步做 100 ns 动力学模拟验证稳定性。
-  与小分子体系不同，蛋白–蛋白体系的每项指标都会<b>同时呈现两个蛋白</b>，
-  便于比较二者在结合过程中的行为差异。</p>
+  <h2 id="dynamics">二、分子动力学模拟示例（100 ns）</h2>
+  <p class="lede">本例用<b>两种颜色</b>展示两个蛋白在模拟期间的变化。模拟时长和输出指标按项目另行确认。</p>
 
-  <figure>
-    <img src="images/pp-md.jpg" alt="蛋白-蛋白复合物分子动力学模拟结果" loading="lazy">
+  <figure id="fig-pp-md">
+      <a class="zoom" href="images/pp-md.jpg" aria-label="放大查看蛋白-蛋白复合物分子动力学模拟结果">
+        <img src="images/pp-md.jpg" alt="蛋白-蛋白复合物分子动力学模拟结果" width="1400" height="664" loading="lazy">
+        <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+      </a>
     <figcaption><b>图 1 ·</b> 蛋白–蛋白复合物的 100 ns 模拟结果，<b>红蓝两色曲线分别对应两个蛋白</b>。
-    <b>a</b> RMSD（示例约 30 ns 后达到平衡，说明体系稳定）；
-    <b>b</b> RMSF（可看出结合后哪个蛋白的哪些区域构象发生了细微变化）；
+    <b>a</b> RMSD（随时间的变化）；
+    <b>b</b> RMSF（各残基的波动幅度）；
     <b>c</b> Rg 旋转半径（整体结构紧密性）；
-    <b>d</b> 氢键数量随时间变化（与对接结果相互印证）；
-    <b>e / f</b> 与 <b>g / h</b> 分别为两个蛋白的自由能形貌图 3D 与 2D，
-    图中能量较低的分散簇即为结合紧密、稳定性高的构象。</figcaption>
+    <b>d</b> 氢键数量随时间的变化；
+    <b>e / f</b> 与 <b>g / h</b> 分别为两个蛋白的三维与二维自由能形貌图。</figcaption>
   </figure>
 
   <div class="keys">
-    <div class="key"><b>RMSD</b><span>复合物稳定性与平衡时间</span></div>
-    <div class="key"><b>RMSF</b><span>结合后两蛋白各区域构象变化</span></div>
+    <div class="key"><b>RMSD</b><span>模拟期间的结构偏差</span></div>
+    <div class="key"><b>RMSF</b><span>两条链各区域的波动幅度</span></div>
     <div class="key"><b>Rg</b><span>两蛋白结构紧密性对比</span></div>
-    <div class="key"><b>H-bond</b><span>界面氢键数量与稳定性</span></div>
-    <div class="key"><b>FEL 3D / 2D</b><span>双蛋白自由能形貌与优势构象</span></div>
-    <div class="key"><b>界面残基表</b><span>介导结合的残基对清单</span></div>
+    <div class="key"><b>H-bond</b><span>界面氢键数量变化</span></div>
+    <div class="key"><b>FEL 3D / 2D</b><span>双蛋白自由能形貌与低能区域</span></div>
+    <div class="key"><b>界面残基表</b><span>模型中的候选残基对</span></div>
   </div>
 
-  <h2>三、方法学描述模板</h2>
-  <p class="lede">交付物包含一份填好参数的方法学描述，软件名称、版本号、参数设置齐全，
-  可直接放进论文的 Methods 部分。以下为模板节选。</p>
+  <h2 id="methods">三、方法学描述节选</h2>
+  <p class="lede">以下节选自过往演示模板。实际项目按授权条件选用软件与数据库，方法说明记录本次使用的版本和参数。若需向第三方平台上传数据，须先征得委托方同意。</p>
 
   <div class="mth">
-    <h4>1 · 蛋白 – 蛋白分子对接</h4>
+    <h3>1 · 蛋白 – 蛋白分子对接</h3>
     <p>从 RCSB PDB 数据库（https://www.rcsb.org/）获取两个目标蛋白的晶体结构；
     对于缺少实验结构的蛋白，采用 AlphaFold 数据库的预测结构。
     使用 PyMOL 软件去除水分子、配体及非必要杂原子后保存为 PDB 文件。
     采用 HDOCK 服务器进行蛋白–蛋白分子对接，按 Docking Score 对候选模型排序，
-    取排名第一的模型作为最优结合构象，并记录其 Confidence Score 与 Ligand RMSD。
+    选取排名第一的模型作为示例，并记录其 Confidence Score 与 Ligand RMSD。
     使用 PyMOL 对复合物结构进行可视化，分析结合界面的氢键与疏水相互作用，
     并绘制界面残基的二维相互作用示意图。</p>
 
-    <h4>2 · 分子动力学模拟参数</h4>
+    <h3>2 · 分子动力学模拟参数</h3>
     <p>采用 GROMACS 2020.3 软件对复合物进行分子动力学模拟。优化模拟盒的尺寸，
     使蛋白质原子与盒子边界之间的距离大于 1.0 nm；进行系统能量最小化，以减少原子接触或重叠。
     采用 NVT 与 NPT 系综进行平衡模拟，模拟总时长为 100 ns。
@@ -208,51 +147,36 @@ footer a{color:var(--muted)}
     所有原子的键长均受 LINCS 算法约束；
     静电相互作用采用粒子网格 Ewald（PME）方法计算，傅里叶间距为 0.16 nm。</p>
 
-    <h4>3 · 结果描述（节选）</h4>
-    <p>基于两个蛋白的良好对接结果，在 100 ns 内进行分子动力学模拟，
-    以进一步评估蛋白与蛋白靶点之间的相互作用。
-    选择均方根偏差（RMSD）作为评价蛋白与蛋白受体结合体系稳定性的标准。
-    均方根波动（RMSF）可计算每个原子相对于其平均位置的波动，反映蛋白质每个区域的柔韧性；
-    在结合后整个体系的 RMSF 值若略有变化，说明结合过程可能导致两个蛋白受体的空间构象发生细微改变。
-    旋转半径（Rg）用于证明模拟过程中整体结构的紧密性。
-    并统计模拟期间复合物中氢键的总数，与分子对接结果相互印证。
-    最后绘制自由能形貌图，观察其中能量较低的分散簇。</p>
+    <h3>3 · 结果描述（节选）</h3>
+    <p>本例展示了 100 ns 模拟期间的均方根偏差（RMSD）、均方根波动（RMSF）、旋转半径（Rg）和氢键数量，并以二维、三维图展示自由能形貌。解读仅限于本次模拟条件与观察范围。</p>
 
-    <p class="cut">📄 完整版包含结果描述模板（平均 RMSD / RMSF / Rg 数值填写位、
-    界面残基相互作用描述句式、结论段落），随项目一并交付。</p>
+    <p class="cut">项目可按约定附结果描述模板，包含 RMSD、RMSF、Rg 统计值与残基相互作用的填写示例。</p>
   </div>
 
   <div class="note">
-    ⚠️ <b>关于本页图片：</b>以上均为方法学演示用模板图，不来自任何委托方的真实项目数据。
+    <b>图片说明</b>　全部样图仅供演示。
     委托方的数据与结果不会出现在本站或任何对外材料中，除非事先取得书面同意。
     详见<a href="disclaimer.html">《免责声明》</a>第十一条。
   </div>
 
   <div class="cta">
-    <h3>想做同样的分析？</h3>
-    <p>告诉我两个蛋白的名称或 PDB 编号，我先看结构能不能拿到，再给方案和报价。</p>
-    <a href="index.html#contact" class="btn">联系咨询 →</a>
-    <a href="docking.html" class="btn btn2">🧪 看小分子 – 蛋白对接</a>
+    <h3>咨询项目方案</h3>
+    <p>提供两个蛋白的名称或 PDB 编号，便于核对结构来源、评估方案和报价。</p>
+    <a href="index.html?service=dock#contact" class="btn primary">联系咨询 →</a>
+    <a href="docking.html" class="btn secondary">看小分子 – 蛋白对接</a>
   </div>
-
-</main>
-
-<footer>
+  </main>
+</div>
+<footer class="foot">
   <div class="wrap">
-    <div style="margin-bottom:8px">
-      <a href="index.html">返回首页</a>　·　<a href="docking.html">小分子–蛋白对接</a>　·　<a href="pharm-mono.html">单体网络药理学</a>　·　<a href="disclaimer.html">免责声明</a>
+    <div class="foot-top"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+      <nav aria-label="页脚导航"><a href="index.html#services">分析服务</a><a href="index.html#gallery">交付样图</a><a href="index.html#support">答疑与售后</a><a href="index.html#contact">联系咨询</a><a href="disclaimer.html">免责声明</a></nav>
+      <a class="iconbtn" aria-label="回到顶部" href="#home"><svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7m-7-7v15"></path></svg></a>
     </div>
-    <div>© 2026 数据分析的小能手工作室 · 保留所有权利</div>
+    <p>本站由已在江苏苏州注册的科技服务公司运营。分析结果仅供科研参考，不作为临床诊断依据。部分第三方数据库对商业用途有独立授权要求，相关结果仅供委托方在自身获授权范围内用于科研。服务内容、周期与价格以双方书面确认为准。委托本方开展分析即视为已阅读并同意<a href="disclaimer.html">《免责声明》</a>全部内容。</p>
+    <div class="copyright"><span>© 2026 数据分析的小能手工作室</span><span><svg class="icon i-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"></path></svg>江苏 · 苏州</span></div>
   </div>
 </footer>
-
-<script>
-const root=document.documentElement, tb=document.getElementById('themeBtn');
-const saved=localStorage.getItem('theme');
-const init=saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-root.dataset.theme=init; tb.textContent=init==='dark'?'☀️':'🌙';
-tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';
-  root.dataset.theme=t; localStorage.setItem('theme',t); tb.textContent=t==='dark'?'☀️':'🌙';};
-</script>
 </body>
 </html>
+

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>转录组差异分析、WGCNA 与机器学习筛选 | 数据分析的小能手工作室</title>
+<meta name="description" content="从 GEO 公开队列或已有表达矩阵出发，了解转录组差异分析、WGCNA 共表达模块、机器学习特征筛选和网络药理学联合分析，查看九张模拟样图与配套数据。">
+<link rel="canonical" href="https://shengxinlab.com/omics.html">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/vendor/photoswipe.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script defer src="assets/vendor/photoswipe.umd.min.js"></script>
+<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body id="home" class="guide">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast">
+  <div class="wrap nav"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+    <nav class="nav-links" id="navlinks" aria-label="主导航">
+      <a href="index.html#home">首页</a>
+      <div class="nav-group">
+        <button id="servicesMenu" aria-expanded="false" aria-controls="directions">分析服务 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <div id="directions" hidden>
+          <a href="index.html#services">核心分析</a>
+          <a href="omics.html">转录组联合分析</a>
+          <a href="herbs.html">中药数据挖掘</a>
+          <a href="reaxff.html">ReaxFF 模拟</a>
+          <a href="index.html#research">组学与挖掘</a>
+          <a href="index.html#tools">脚本工具</a>
+          <a href="index.html#learning">咨询教学</a>
+        </div>
+      </div>
+      <a href="index.html#gallery">交付样图</a>
+      <a href="index.html#process">合作流程</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="iconbtn" id="themeBtn" aria-label="切换深浅色"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"></path></svg></button>
+      <a href="index.html#contact" class="btn primary"><svg class="icon i-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 8 0 1 1 5 2.6L3 21l1-4Z M8 11.6h.1m3.9 0h.1m3.9 0h.1"></path></svg>联系咨询</a>
+      <button class="iconbtn" id="menuBtn" aria-label="导航菜单" aria-controls="navlinks" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"></path></svg><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button>
+    </div>
+  </div>
+</header>
+<div class="guide-top topic-top omics" role="region" aria-labelledby="guideTitle">
+  <div class="wrap">
+    <div>
+      <a class="crumb" href="index.html#services"><svg class="icon i-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>分析服务</a>
+      <h1 id="guideTitle">转录组联合分析</h1>
+      <p>从表达矩阵或 GEO 队列出发，查看基因表达差异、共表达模块与模型表现。可结合网络药理学靶点表，按课题需要选择 WGCNA 或机器学习分析。下方 9 张样图均使用模拟数据。</p>
+      <div class="actions">
+        <a href="index.html?service=omics#inquiry" class="btn primary">咨询联合分析 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+        <a href="#rna" class="btn secondary"><svg class="icon i-gallery" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17l6-6 6 6m-2-2 3-3 5 5M16.5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg> 浏览样图</a>
+      </div>
+    </div>
+    <img src="assets/expression.svg" width="460" height="270" alt="">
+  </div>
+</div>
+<div class="wrap reader">
+  <aside>
+    <nav aria-label="本页目录">
+      <h2>本页目录</h2>
+      <a href="#rna"><small>01</small>转录组差异分析</a>
+      <a href="#wgcna"><small>02</small>WGCNA 共表达网络</a>
+      <a href="#ml"><small>03</small>机器学习与模型评价</a>
+      <a href="#combined"><small>04</small>与网络药理学联合分析</a>
+      <a href="#delivery"><small>05</small>交付文件与咨询准备</a>
+      <a class="related" href="pharm-formula.html">复方网络药理学 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+    </nav>
+  </aside>
+  <main id="main">
+    <section class="step" id="rna">
+      <div class="step-h"><span class="step-n">1</span><h2>转录组差异分析</h2></div>
+      <p>手里有 GEO 编号或表达矩阵，想了解两组之间哪些基因的表达存在差异？可以先核对样本分组、数据质量和批次，再进行差异分析。已有药理学靶点时，还可单独查看候选靶点在各组的表达分布。</p>
+      <div class="db"><span>队列整理</span><span>PCA 与批次检查</span><span>差异表达</span><span>候选基因箱线图</span><span>GSEA</span></div>
+      <p class="data-caption">下列三图使用同一份模拟表达矩阵，图中的筛选阈值仅作演示。</p>
+      <figure id="fig-rna-volcano">
+        <a class="zoom" href="images/rna-volcano.png" aria-label="放大查看差异表达火山图">
+          <img src="images/rna-volcano.png" width="1500" height="900" alt="差异表达火山图" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>差异表达火山图</b>　以 A 组为参照，在 1,024 个模拟特征中比较 B 组。示例使用双侧 Welch 检验和 BH 校正。图示条件为 |log₂FC| ≥ 1 且校正后 P < 0.05，得到 75 个上调和 68 个下调特征。</figcaption>
+      </figure>
+      <div class="two">
+      <figure id="fig-rna-pca">
+        <a class="zoom" href="images/rna-pca.png" aria-label="放大查看样本主成分分析（PCA）">
+          <img src="images/rna-pca.png" width="1500" height="900" alt="样本主成分分析（PCA）" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>样本主成分分析（PCA）</b>　每个点代表一个模拟样本。A、B 两组各 16 个样本，前两个主成分分别解释 14.0% 和 3.9% 的方差。可观察分组、样本离散程度与偏离整体分布的点。</figcaption>
+      </figure>
+      <figure id="fig-rna-heatmap">
+        <a class="zoom" href="images/rna-heatmap.png" aria-label="放大查看差异表达热图">
+          <img src="images/rna-heatmap.png" width="1500" height="900" alt="差异表达热图" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>差异表达热图</b>　按校正后 P 值排序，上调与下调特征各取 8 个，逐行对全部 32 个模拟样本做标准化。橙色与蓝色分别表示该行中的相对高值与低值。</figcaption>
+      </figure>
+      </div>
+      <div class="out">按需交付标准化表达矩阵、样本分组与质控表、全量统计表、差异基因清单和筛选条件。</div>
+      <div class="topic-links">
+        <a href="index.html?service=rna#inquiry">咨询转录组分析 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+        <a href="index.html?gallery=rna#gallery">挑选参考图 <svg class="icon i-gallery" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17l6-6 6 6m-2-2 3-3 5 5M16.5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg></a>
+        <a href="images/rna-demo.zip" download>模拟数据（ZIP） <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+      </div>
+    </section>
+    <section class="step" id="wgcna">
+      <div class="step-h"><span class="step-n">2</span><h2>WGCNA 共表达网络</h2></div>
+      <p>如果研究重点是一组协同变化的基因与某个性状之间的联系，可评估加权基因共表达网络分析（WGCNA）。先确认独立样本量、表达矩阵与性状表能够对应，再讨论模块划分与候选基因筛选。</p>
+      <div class="db"><span>样本聚类</span><span>软阈值评估</span><span>模块划分</span><span>模块与性状关联</span><span>GS–MM 散点图</span></div>
+      <p class="data-caption">下列三图用于演示读图方式。模块为模拟时预设，未用 WGCNA 软件识别模块。</p>
+      <figure id="fig-wgcna-traits">
+        <a class="zoom" href="images/wgcna-traits.png" aria-label="放大查看模块与性状相关性热图">
+          <img src="images/wgcna-traits.png" width="1500" height="900" alt="模块与性状相关性热图" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>模块与性状相关性热图</b>　每个格子表示一个预设模块的第一主成分与一个模拟性状的相关系数。橙色表示正相关，蓝色表示负相关，可结合数值比较不同模块。</figcaption>
+      </figure>
+      <div class="two">
+      <figure id="fig-wgcna-tree">
+        <a class="zoom" href="images/wgcna-tree.png" aria-label="放大查看共表达模块聚类树">
+          <img src="images/wgcna-tree.png" width="1500" height="900" alt="共表达模块聚类树" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>共表达模块聚类树</b>　根据 96 个模拟观测，对 192 个特征做平均连接聚类，距离为 1 − Pearson r。树下色带标记模拟时预设的四个模块，供对照树枝与分组。</figcaption>
+      </figure>
+      <figure id="fig-wgcna-scatter">
+        <a class="zoom" href="images/wgcna-scatter.png" aria-label="放大查看模块成员度与性状关联散点图">
+          <img src="images/wgcna-scatter.png" width="1500" height="900" alt="模块成员度与性状关联散点图" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>模块成员度与性状关联散点图</b>　每个点代表模块 A 中的一个模拟特征。横轴为该特征与模块第一主成分的相关系数绝对值 |MM|，纵轴为其与性状 1 的相关系数绝对值 |GS|。</figcaption>
+      </figure>
+      </div>
+      <div class="out">按需交付软阈值比较表、模块归属、模块特征向量、性状相关性结果和候选集交集表。</div>
+      <div class="topic-links">
+        <a href="index.html?service=wgcna#inquiry">咨询WGCNA分析 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+        <a href="index.html?gallery=wgcna#gallery">挑选参考图 <svg class="icon i-gallery" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17l6-6 6 6m-2-2 3-3 5 5M16.5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg></a>
+        <a href="images/wgcna-demo.zip" download>模拟数据（ZIP） <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+      </div>
+    </section>
+    <section class="step" id="ml">
+      <div class="step-h"><span class="step-n">3</span><h2>机器学习与模型评价</h2></div>
+      <p>有了候选特征和清楚的分组或预测目标，可以比较不同算法的筛选结果，再评估分类模型。区分训练、交叉验证与独立验证结果，记录特征入选频次和模型参数。</p>
+      <div class="db"><span>LASSO</span><span>SVM-RFE</span><span>随机森林</span><span>ROC / AUC</span><span>校准曲线</span><span>SHAP</span></div>
+      <p class="data-caption">下列三图基于一个独立的模拟分类任务，训练集 1,400 个样本，测试集 600 个样本。</p>
+      <figure id="fig-ml-roc">
+        <a class="zoom" href="images/ml-roc.png" aria-label="放大查看分类模型 ROC 曲线">
+          <img src="images/ml-roc.png" width="1500" height="900" alt="分类模型 ROC 曲线" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>分类模型 ROC 曲线</b>　在相同的留出测试集上比较随机森林、逻辑回归与决策树。曲线和 AUC 来自本次模拟，不能用于推断实际队列的预测表现。</figcaption>
+      </figure>
+      <div class="two">
+      <figure id="fig-ml-importance">
+        <a class="zoom" href="images/ml-importance.png" aria-label="放大查看随机森林特征重要性排序">
+          <img src="images/ml-importance.png" width="1500" height="900" alt="随机森林特征重要性排序" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>随机森林特征重要性排序</b>　随机森林按基尼不纯度的减少量对 10 个模拟特征排序。图中 F01 权重最高。模型中的重要性不能证明因果关系。</figcaption>
+      </figure>
+      <figure id="fig-ml-calibration">
+        <a class="zoom" href="images/ml-calibration.png" aria-label="放大查看模型校准曲线">
+          <img src="images/ml-calibration.png" width="1500" height="900" alt="模型校准曲线" loading="lazy">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption><b>模型校准曲线</b>　将 600 个模拟测试样本按预测概率分成 10 组，对照每组的预测概率与观测正类比例。竖线是 95% Wilson 置信区间。</figcaption>
+      </figure>
+      </div>
+      <div class="out">按需交付算法入选频次与交集、候选特征表、交叉验证预测、调参记录、单指标或模型评价图表。</div>
+      <div class="topic-links">
+        <a href="index.html?service=ml#inquiry">咨询机器学习分析 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+        <a href="index.html?gallery=ml#gallery">挑选参考图 <svg class="icon i-gallery" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17l6-6 6 6m-2-2 3-3 5 5M16.5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg></a>
+        <a href="images/ml-demo.zip" download>模拟数据（ZIP） <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
+      </div>
+    </section>
+    <section class="step" id="combined">
+      <div class="step-h"><span class="step-n">4</span><h2>如何与网络药理学结合？</h2></div>
+      <p>如果已经有<a href="pharm-mono.html">单体</a>或<a href="pharm-formula.html">复方</a>的候选靶点表，可以根据问题和现有资料选择后续分析。各模块可单独委托。</p>
+      <div class="table-scroll" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">想回答的问题</th><th scope="col">可组合的分析</th><th scope="col">重点查看</th></tr></thead>
+          <tbody>
+            <tr><td>哪些候选靶点在研究分组间有表达差异？</td><td>药理学候选表与转录组差异结果匹配</td><td>交集、变化方向、效应量与校正后 P 值</td></tr>
+            <tr><td>哪些候选靶点落在与性状相关的模块中？</td><td>候选靶点与 WGCNA 模块归属对照</td><td>模块与性状相关性、成员度及候选基因表</td></tr>
+            <tr><td>候选特征能否区分不同样本组？</td><td>按数据条件安排特征筛选、交叉验证或外部评价</td><td>入选稳定性、ROC 曲线与校准表现</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>需要进一步了解通路或免疫细胞组成时，可评估 GSEA、免疫浸润分组比较、细胞相关性及基因与细胞关联热图。具体范围取决于数据类型和工具授权。</p>
+    </section>
+    <section class="step" id="delivery">
+      <div class="step-h"><span class="step-n">5</span><h2>交付文件与咨询准备</h2></div>
+      <div class="deliver">
+        <div class="dv"><b>已有数据</b>提供 GEO 编号，或说明表达矩阵类型、物种、独立样本量与分组。有性状表或候选靶点时一并说明。</div>
+        <div class="dv"><b>分析目标</b>说明关注的比较、性状或分类目标，以及是否有独立验证队列。先用脱敏信息沟通即可。</div>
+        <div class="dv"><b>文件清单</b>图表可按约定提供 PNG、PDF 或 TIFF。表格、分析脚本、方法说明、环境记录及整合报告按项目确认。</div>
+        <div class="dv"><b>费用与周期</b>根据队列数量、数据质量、分析模块和验证要求评估。联合分析单独报价。</div>
+      </div>
+      <div class="note">本页三个模块分别使用独立的模拟数据。图中的数值、特征代号与分组没有真实课题含义。研究分析不能替代实验验证或临床判断，不承诺指定结果。</div>
+    </section>
+    <div class="cta">
+      <h3>已有候选靶点或表达矩阵？</h3>
+      <p>说说现有数据、分组和研究问题，一起确定适合的模块、验证方式与交付范围。</p>
+      <a class="btn primary" href="index.html?service=omics#inquiry">咨询联合分析 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+      <a class="btn secondary" href="index.html#gallery">全部交付样图</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+      <nav aria-label="页脚导航"><a href="index.html#services">分析服务</a><a href="index.html#gallery">交付样图</a><a href="index.html#support">答疑与售后</a><a href="index.html#contact">联系咨询</a><a href="disclaimer.html">免责声明</a></nav>
+      <a class="iconbtn" aria-label="回到顶部" href="#home"><svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7m-7-7v15"></path></svg></a>
+    </div>
+    <p>本站由已在江苏苏州注册的科技服务公司运营。分析结果仅供科研参考，不作为临床诊断依据。部分第三方数据库对商业用途有独立授权要求，相关结果仅供委托方在自身获授权范围内用于科研。服务内容、周期与价格以双方书面确认为准。委托本方开展分析即视为已阅读并同意<a href="disclaimer.html">《免责声明》</a>全部内容。</p>
+    <div class="copyright"><span>© 2026 数据分析的小能手工作室</span><span><svg class="icon i-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"></path></svg>江苏 · 苏州</span></div>
+  </div>
+</footer>
+</body>
+</html>
+
+

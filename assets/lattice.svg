@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 270"><defs>
+<radialGradient id="g0" fx="30%" fy="20%" cx="48%" cy="45%" r="60%"><stop stop-color="#edffff"/><stop offset=".18" stop-color="#6fdcf6"/><stop offset=".55" stop-color="#2483df"/><stop offset=".81" stop-color="#2150bd"/><stop offset="1" stop-color="#6fc6ff"/></radialGradient>
+<radialGradient id="g1" fx="30%" fy="20%" cx="48%" cy="45%" r="60%"><stop stop-color="#fff9e5"/><stop offset=".18" stop-color="#ffc585"/><stop offset=".55" stop-color="#f37842"/><stop offset=".81" stop-color="#bf4019"/><stop offset="1" stop-color="#ff9755"/></radialGradient>
+<radialGradient id="g2" fx="30%" fy="20%" cx="48%" cy="45%" r="60%"><stop stop-color="#fdffff"/><stop offset=".18" stop-color="#ecfbff"/><stop offset=".55" stop-color="#bed6ee"/><stop offset=".81" stop-color="#6d9bcb"/><stop offset="1" stop-color="#ceeeff"/></radialGradient>
+<radialGradient id="g3" fx="30%" fy="20%" cx="48%" cy="45%" r="60%"><stop stop-color="#ecffff"/><stop offset=".18" stop-color="#93fede"/><stop offset=".55" stop-color="#2cbbbe"/><stop offset=".81" stop-color="#0876a3"/><stop offset="1" stop-color="#62dae4"/></radialGradient>
+<radialGradient id="sh"><stop stop-color="#335fc5" stop-opacity=".18"/><stop offset="1" stop-color="#4386db" stop-opacity="0"/></radialGradient>
+<linearGradient id="bond" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#578cc7"/><stop offset=".32" stop-color="#f2f9ff"/><stop offset=".65" stop-color="#93bfe5"/><stop offset="1" stop-color="#4474b1"/></linearGradient>
+</defs>
+<ellipse cx="230" cy="235" rx="186" ry="35" fill="url(#sh)"/>
+<path d="M15 189Q131 29 402 51M92 43Q244 302 441 118" stroke="#9ebee0" stroke-width="1.5" stroke-dasharray="4 7" fill="none"/>
+<g opacity=".72"><circle cx="93" cy="46" r="8" fill="url(#g1)"/><circle cx="408" cy="50" r="11" fill="url(#g0)"/>
+<circle cx="38" cy="161" r="5" fill="url(#g0)"/><circle cx="362" cy="194" r="7" fill="url(#g1)"/></g>
+<g transform="rotate(-9 230 135)"><circle cx="181" cy="114.5" r="14.6" fill="url(#g1)"/>
+<rect transform="translate(181 114.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(181 114.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<rect transform="translate(181 114.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<circle cx="181" cy="52.5" r="20" fill="url(#g0)"/>
+<circle cx="243" cy="131.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(181 52.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<rect transform="translate(243 131.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(181 52.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<rect transform="translate(243 131.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<circle cx="137" cy="143.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(243 131.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<circle cx="243" cy="69.5" r="14.6" fill="url(#g1)"/>
+<rect transform="translate(137 143.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(137 143.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<circle cx="305" cy="148.5" r="14.6" fill="url(#g1)"/>
+<rect transform="translate(243 69.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<rect transform="translate(137 143.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<circle cx="137" cy="81.5" r="14.6" fill="url(#g1)"/>
+<rect transform="translate(305 148.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(243 69.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<rect transform="translate(305 148.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<circle cx="199" cy="160.5" r="14.6" fill="url(#g1)"/>
+<rect transform="translate(137 81.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<rect transform="translate(305 148.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<circle cx="305" cy="86.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(199 160.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(137 81.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<rect transform="translate(199 160.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<circle cx="93" cy="172.5" r="14.6" fill="url(#g1)"/>
+<circle cx="367" cy="165.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(305 86.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<rect transform="translate(199 160.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<circle cx="199" cy="98.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(93 172.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(367 165.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(305 86.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<rect transform="translate(93 172.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<circle cx="261" cy="177.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(199 98.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<circle cx="93" cy="110.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(367 165.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<circle cx="367" cy="103.5" r="14.6" fill="url(#g1)"/>
+<rect transform="translate(261 177.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(199 98.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<rect transform="translate(261 177.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<circle cx="155" cy="189.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(93 110.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<rect transform="translate(261 177.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<circle cx="261" cy="115.5" r="14.6" fill="url(#g1)"/>
+<rect transform="translate(155 189.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(367 103.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<rect transform="translate(155 189.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<circle cx="323" cy="194.5" r="14.6" fill="url(#g1)"/>
+<rect transform="translate(261 115.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<circle cx="155" cy="127.5" r="14.6" fill="url(#g1)"/>
+<rect transform="translate(323 194.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(261 115.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<circle cx="217" cy="206.5" r="14.6" fill="url(#g1)"/>
+<rect transform="translate(155 127.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<rect transform="translate(323 194.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<circle cx="323" cy="132.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(217 206.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<rect transform="translate(217 206.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<circle cx="217" cy="144.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(323 132.5) rotate(146.61)" y="-3.5" width="52.7" height="7" fill="url(#bond)"/>
+<circle cx="279" cy="223.5" r="20" fill="url(#g0)"/>
+<rect transform="translate(217 144.5) rotate(15.33)" y="-3.5" width="64.3" height="7" fill="url(#bond)"/>
+<rect transform="translate(279 223.5) rotate(-90.00)" y="-3.5" width="62.0" height="7" fill="url(#bond)"/>
+<circle cx="279" cy="161.5" r="14.6" fill="url(#g1)"/></g></svg>
