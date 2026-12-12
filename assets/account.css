@@ -1,0 +1,31 @@
+#auth,#wallet{width:min(94%,428px);padding:30px 32px;color:#172c4a;box-shadow:0 24px 80px #10234030}
+#auth::backdrop,#wallet::backdrop{background:#13264561}
+#auth .close,#wallet .close{color:#647792;top:9px;right:13px;line-height:1.1;width:32px;height:32px}
+.accountBrand{display:flex;align-items:center;font-weight:750;font-size:16px;letter-spacing:-.55px}
+.accountBrand b{color:#1264e9}.accountBrand img{width:25px;margin-right:6px}
+#auth h2,#wallet h2{font-size:22px;line-height:1.4;letter-spacing:-.4px}
+#auth h2{margin:20px 0 6px}
+#authIntro,#user{color:#596d88;margin:3px 0 20px;font-size:13px;overflow-wrap:anywhere}
+#auth label,#wallet label{margin:14px 0 6px;font-weight:600;font-size:13px;color:#253d5e}
+#auth small,#wallet small{font-weight:400}
+#auth input,#profile input{margin:0;min-width:0;padding:11px 12px;line-height:1.35;font-size:14px;border-radius:9px}
+#auth input:focus,#profile input:focus{outline:0;box-shadow:0 0 0 3px #185be015;border-color:#347aff}
+#auth input::placeholder,#profile input::placeholder{color:#8293ac}
+.codeBox,.creditCard,.demoMail{display:flex;align-items:center;gap:9px}
+.codeBox button{white-space:nowrap;font-weight:600;padding:0 14px;align-self:stretch;color:#155bd6;background:#edf4ff;border-radius:9px}
+.codeBox button:hover:not(:disabled){background:#deebff}
+.demoMail{justify-content:space-between;color:#62738d;font-size:12px;margin-top:6px;gap:4px;flex-wrap:wrap}
+#changeAuth,#demoFill{color:#195dcc;font-weight:500}
+.authNext{width:100%;font-size:14px;min-height:44px;margin-top:21px}
+#codeMessage,#profileInfo{font-size:12px;color:#126654;margin-top:6px}
+#authError{margin:12px 0 0}
+#codeMessage:empty,#profileInfo:empty,#authError:empty{display:none}
+.authFoot{margin-top:20px;border-top:1px solid #e7edf5;padding-top:14px;font-size:12px;color:#61738d;line-height:1.65}
+#changeAuth{display:block;margin:12px auto 0}
+.verifiedMail{background:#eff8f7;border-radius:9px;padding:11px 14px;color:#097460}
+.verifiedMail strong{display:block;overflow-wrap:anywhere;color:#23435d}
+.creditCard{margin:22px 0 6px;background:#f1f6ff;padding:14px;border-radius:12px;justify-content:space-between;flex-wrap:wrap}
+#credits{font-size:18px;color:#153975}
+#wallet #history{font-size:12px;max-height:160px;color:#4c627f}
+#profileInfo[data-error=true]{color:#ac342d}
+@media(max-width:480px){#auth,#wallet{padding:24px 20px}#auth input,#profile input{font-size:16px}.creditCard{padding:12px}.codeBox button{padding:0 11px}}

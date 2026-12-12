@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>在线科研作图 · ShengxinLab</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/plot.css"><script defer src="assets/vendor/fflate.js"></script><script defer src="assets/workbook.js"></script><link rel="stylesheet" href="assets/venn.css"><script defer src="assets/venn-layouts.js"></script><script defer src="assets/venn.js"></script><script defer src="assets/venn-inline.js"></script><script defer src="assets/figures.js"></script><script defer src="assets/styles.js"></script><script defer src="assets/plot.js"></script><link rel="stylesheet" href="assets/account.css"><script defer src="assets/account.js"></script></head>
+<body>
+<header><a class="logo" href="/"><img src="assets/mark.svg" alt=""><span>Shengxin<b>Lab</b></span></a><strong>科研作图工作台</strong><span class="badge">在线作图</span><i></i><a href="/#gallery">样图中心 ↗</a><button id="catalogBtn" class="accent">图型总览</button><button id="refs">参考文献</button><button id="account" class="blue">登录 / 注册</button></header>
+<main>
+<aside><div class="row"><h2>图形库</h2><small id="total"></small></div><div id="tools" role="navigation" aria-label="图形库"></div></aside>
+<section class="work">
+<div class="row heading"><h1 id="toolname"></h1><span class="badge" id="source"></span><i></i><button id="undo" title="撤销上一次设置">↶ 撤销</button><button id="reset">重置</button></div>
+<div class="panel canvas">
+<div class="row toolbar"><button id="vnFocus" class="blue" hidden>粘贴名单</button><button id="paste" class="blue">＋ 导入数据</button><button id="template">下载模板 ↓</button><i></i><button id="minus" aria-label="缩小">−</button><button id="zoom">100%</button><button id="plus" aria-label="放大">＋</button><button id="expand">全屏 ↗</button></div>
+<div id="vennTools" hidden>
+<div class="row vn-head"><b>集合数</b><div id="vnNumbers" class="seg"></div><i></i><div class="seg" id="vnViews"><button>韦恩图</button><button>韦恩图 + 柱图</button><button>UpSet 矩阵</button></div></div>
+<div class="vnQuickHead">
+<strong>粘贴名单</strong>
+<label title="粘贴 Excel 表格时，将第一行用作各组名称"><input type="checkbox" id="vnHeaders">首行是组名</label>
+<i></i><button id="vnRestore">恢复示例</button><button id="vnClearInputs">清空名单</button>
+</div>
+<div id="vnTotals" aria-label="集合名称与成员"></div>
+<div class="vnQuickFoot"><small id="vnQuickInfo" role="status"></small><button id="vnCollapse" aria-expanded="true">收起名单</button></div>
+<div id="vnInlineError" role="alert" hidden></div>
+</div>
+<div id="viewport"><div id="paper"></div></div>
+<div class="row direct" id="typeBar"><span id="pickNote">点选文字可改字号、颜色，拖动可调整位置</span><div id="typeControls" hidden>
+<label>字号 <input type="number" id="tsize" min="4" max="40" step=".5"></label>
+<input type="color" id="tcolor" aria-label="文字颜色">
+<button id="bold" aria-label="加粗"><b>B</b></button><button id="clearType">恢复此项</button><button id="deselect">完成</button></div></div>
+<div class="row" id="vnOpenBar" hidden><div><strong id="vnStatus"></strong><small id="vnAdvice"></small></div><i></i><button id="vnOp" class="blue">查询交集与名单 ↗</button><button id="vnExport">导出结果表 ↓</button></div>
+<div id="warning" role="alert" hidden></div>
+<div class="row out"><label id="vnFileLabel" hidden>文件名<input type="text" autocomplete="off" id="vnFilename" maxlength="90" placeholder="导出文件名" spellcheck="false"><span id="vnExtension">.png</span></label><div><strong id="dimensions"></strong><p id="cost"></p></div><i></i><select id="format" aria-label="导出格式"><option value="png">PNG</option><option value="svg">SVG 矢量</option></select><select id="dpi" aria-label="分辨率"><option>300 DPI</option><option>600 DPI</option><option>150 DPI</option></select><button id="save" class="blue">导出图片 ↓</button></div>
+<div id="retry" hidden></div></div>
+<div class="panel dataset"><div class="row"><h2>数据表</h2><small id="nrows"></small><i></i><button id="sample">恢复示例</button><button id="edit" class="accent">编辑数据 ↗</button></div><div id="table"></div><p id="schema"></p></div>
+<p class="note">仅绘制已有统计结果。表格在浏览器内处理，请勿输入隐私信息。刷新页面会清除本次数据。</p>
+</section>
+<section class="inspector"><div class="row"><h2>图形设置</h2><i></i><button id="store">保存样式</button><button id="restore">载入</button></div><div id="settings"></div></section>
+</main>
+<dialog id="editor"><button class="close" aria-label="关闭">×</button><h2>导入或编辑数据</h2><p id="help"></p>
+<label id="drop">选择文件或拖到这里 · XLSX / CSV / TSV / TXT · 2 MB 内<input id="file" type="file" accept=".xlsx,.csv,.tsv,.txt"></label><div id="sheetBox" hidden><label>选择工作表<select id="sheet"></select></label></div>
+<div id="vnInput" hidden>
+<div class="row"><div class="seg"><button id="vnLists" aria-pressed="true">分组粘贴</button><button id="vnTable" aria-pressed="false">整表粘贴</button></div>
+<i></i><button id="vnBlank">清空成员</button><label>集合数 <select id="vnNum"></select></label></div>
+<p>每行一个成员。自动去除首尾空格与组内重复项，组间允许长度不同。7–10 组使用 UpSet 矩阵。</p>
+<div id="vnFields"></div></div>
+<p id="rawHint">可直接粘贴 Excel 中包含表头的区域。数据仅在当前页面内处理。</p><textarea id="raw" spellcheck="false" aria-label="编辑数据表"></textarea><p role="alert" id="error"></p><div class="row"><button id="fill">填入模板</button><i></i><button id="apply" class="blue">应用数据</button></div></dialog>
+<form id="vnRename" hidden autocomplete="off">
+<label id="vnRenameLabel" for="vnRenameInput">名称</label>
+<div><input type="text" id="vnRenameInput" spellcheck="false"><button type="submit" class="blue">完成</button></div>
+<label id="vnPositionRow" hidden>全部标签位置<select id="vnPosition"></select></label>
+<small id="vnRenameInfo"></small>
+</form>
+<dialog id="vnExplorer" aria-labelledby="vnLabel">
+<button class="close" aria-label="关闭">×</button>
+<h2 id="vnLabel">集合运算</h2>
+<div class="row" id="vnChips"></div>
+<div class="row vn-query">
+<select id="vnMethod" aria-label="集合运算方式"><option value="all">交集 · 包含其他组</option><option value="exact">精确交集 · 仅所选组</option><option value="any">并集 · 至少一组</option><option value="minus">差集 · 首组减其余所选组</option><option value="atleast">至少出现在 K 组</option><option value="advanced">自定义组合</option></select>
+<select id="vnK" aria-label="至少出现组数" hidden></select>
+<input id="vnFormula" placeholder="(A | B) &amp; C" maxlength="120" aria-label="自定义集合表达式" hidden>
+<button id="vnAll">全选</button><button id="vnClear">清除</button></div>
+<p id="vnDescription"></p>
+<div class="vn-result"><div class="row"><b id="vnCount" role="status"></b><i></i><button id="vnCopy">复制名单</button><button id="vnTxt">下载 TXT</button><button id="vnExcel" class="blue">结果工作簿 ↓</button></div>
+<div class="row"><input type="search" id="vnSearch" placeholder="搜索全部成员，查看所属集合" aria-label="搜索全部成员"><select aria-label="显示范围" id="vnScope"><option value="hit">当前结果</option><option value="all">全部成员</option></select></div>
+<div class="vn-scroll"><table><thead><tr><th>成员</th><th>所属集合</th><th>集合数</th><th>符合条件</th></tr></thead><tbody id="vnRows"></tbody></table></div>
+<div class="row vn-page"><small id="vnPageInfo"></small><i></i><button id="vnBack">上一页</button><button id="vnNext">下一页</button></div></div>
+<details id="vnDetail"><summary>查看全部精确交集</summary><div id="vnRegions"></div></details>
+<small>Excel 包含当前结果、精确交集、成员归属、集合汇总和按组合分列的名单。搜索仅影响页面显示。下载完整名单不扣图像额度。</small></dialog>
+<dialog id="catalog"><button class="close" aria-label="关闭">×</button><h2>图型总览</h2><p>以下为模拟数据预览。选择图型后，可使用相应模板和图形设置。</p><div id="examples"></div></dialog><dialog id="sources"><button class="close" aria-label="关闭">×</button><h2>图形方法与参考</h2>
+<p>集合图参考 <a href="https://www.interactivenn.net/index2.html" target="_blank" rel="noreferrer">InteractiVenn</a>、<a href="https://www.bioinformatics.com.cn/static/others/jvenn/example.html" target="_blank" rel="noreferrer">jvenn</a> 和 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4720993/" target="_blank" rel="noreferrer">UpSet</a>。区域数量采用精确交集，大小不按面积编码。六组图用两个半圆和四条径向曲线分区。点选组合或通过集合运算核对名单。</p><p>GO 三类的竖向排列与 KEGG 气泡布局参考 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12066697/" target="_blank" rel="noreferrer">论文图 2D–E ↗</a>。三合一柱图参考 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12659411/" target="_blank" rel="noreferrer">论文图 3 ↗</a>。布局与参数按当前数据动态生成。</p>
+<p>关系图参考 <a href="https://github.com/YuLab-SMU/enrichplot" target="_blank" rel="noreferrer">enrichplot ↗</a> 的图形语义。配色参考 <a href="https://github.com/nanxstats/ggsci" target="_blank" rel="noreferrer">ggsci ↗</a>，仅作风格预设。投稿前请按具体期刊检查尺寸、字体、颜色和文件格式。</p>
+<p>显著性沿用输入列，不重算多重检验。GO 分面按类别独立选取前 N 项。气泡面积按计数缩放。关系图每条连线代表一次去重后的条目与基因关联。示例数据均为模拟。</p></dialog>
+<dialog id="auth" aria-labelledby="authHeading">
+<button type="button" class="close" aria-label="关闭">×</button>
+<div class="accountBrand"><img src="assets/mark.svg" alt=""> Shengxin<b>Lab</b></div>
+<h2 id="authHeading">邮箱登录 / 注册</h2>
+<p id="authIntro">验证邮箱后继续，新用户可获 3 次免费导出。</p>
+<form id="identity" method="post">
+ <label for="emailAddress">邮箱地址</label>
+ <input autofocus id="emailAddress" name="email" required type="email" autocomplete="email" placeholder="请输入常用邮箱" maxlength="254">
+ <label class="switch"><input type="checkbox" id="agreement">已阅读并同意下方的资料使用说明</label>
+ <label for="emailCode">邮箱验证码</label>
+ <div class="codeBox"><input id="emailCode" name="code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 位验证码">
+ <button type="button" id="sendCode">获取验证码</button></div>
+ <div role="status" id="codeMessage"></div>
+ <button type="submit" class="blue authNext" id="verifyCode">验证并继续</button>
+</form>
+<form id="signup" method="post" hidden>
+ <div class="verifiedMail"><span>已验证邮箱</span><strong id="verifiedAddress"></strong></div>
+ <label for="signupWechat">微信号 <small>选填</small></label>
+ <input id="signupWechat" name="wechat" maxlength="32" autocomplete="off" placeholder="用于作图服务沟通，可稍后填写">
+ <button type="submit" value="register" class="blue authNext">注册并登录</button>
+</form>
+<p role="alert" id="authError"></p>
+<div class="authFoot"><div id="accountPrivacy">邮箱用于登录，微信号选填，用于服务沟通。<details><summary>查看资料使用说明</summary>ShengxinLab 通过 QQ 邮箱发送验证码，使用 Cloudflare 服务存储账号、会话和额度记录，数据可能在境外处理。验证码 5 分钟有效，会话 24 小时有效。账户内可清空微信号或删除账户和关联额度。作图表格在浏览器内处理，请勿提交患者或敏感信息。<a href="/#inquiry" target="_blank" rel="noopener">联系站方</a></details></div>
+<button type="button" id="changeAuth" hidden>返回邮箱验证</button></div>
+</dialog>
+<dialog id="wallet" aria-labelledby="accountHeading">
+<button class="close" aria-label="关闭">×</button><h2 id="accountHeading">我的账户</h2>
+<div id="user"></div>
+<form id="profile" method="post" hidden>
+ <label for="contactWechat">微信号 <small>选填，可清空</small></label>
+ <div class="codeBox"><input id="contactWechat" name="wechat" maxlength="32" autocomplete="off" placeholder="用于作图服务沟通">
+ <button type="submit">保存</button></div>
+ <div id="profileInfo" role="status"></div>
+</form>
+<div class="creditCard"><strong id="credits"></strong></div>
+<small>免费预览，注册赠 3 次图片导出。暂未开放付费充值。</small>
+<h3>最近 30 笔明细</h3><div id="history"></div><div class="row"><button id="logout">退出登录</button><button id="remove">删除账户</button></div></dialog>
+<dialog id="large"><button class="close" aria-label="关闭">×</button><div></div></dialog><div role="status" id="notice" hidden></div></body></html>

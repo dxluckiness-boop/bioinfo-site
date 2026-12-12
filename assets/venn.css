@@ -1,0 +1,149 @@
+/* Set operations share the editor's native buttons, tokens, grid and dialogs. */
+#vennTools{padding:13px 17px 0}
+.vn-head,.vn-query,#vnOpenBar,#vnChips,#vnInput .row,#vnExplorer .row{flex-wrap:wrap;gap:9px}
+.seg{display:inline-flex;flex-wrap:wrap;padding:3px;background:#eef3fa;border-radius:9px;gap:2px}
+.seg button{color:#425575;border-radius:6px;padding:5px 9px;font-size:12px;min-width:27px;font-weight:600;line-height:1.5}
+.seg button[aria-pressed=true]{background:#fff;color:#184fc1;box-shadow:0 1px 4px #21345726}
+.seg button:hover:enabled{color:#154eba;background:#ffffff8a}
+#vnTotals{flex-wrap:wrap;gap:7px;margin-top:11px}
+#vnTotals button,#vnChips button{display:flex;align-items:center;gap:7px;background:var(--page);padding:4px 9px 4px 4px;border:1px solid #dce5f1;border-radius:8px;font-size:12px;overflow-wrap:anywhere}
+#vnTotals button:hover,#vnChips button[aria-pressed=true]{border-color:var(--vcolor);background:color-mix(in srgb,var(--vcolor) 9%,white)}
+#vnTotals button b,#vnChips button b,#vnFields b,#vnRows span{background:color-mix(in srgb,var(--vcolor) 22%,white);color:color-mix(in srgb,var(--vcolor) 40%,#0a1428);font-weight:700;display:inline-grid;place-items:center;border-radius:5px;min-width:22px;height:22px}
+#vnTotals span{white-space:nowrap;overflow:hidden;max-width:145px;text-overflow:ellipsis}
+#vnTotals strong{font-variant-numeric:tabular-nums}
+#vnChips button[aria-pressed=false] b{color:#53617a;background:#edf1f6}
+#vnChips button[aria-pressed=true]:after{content:'✓';font-weight:bold}
+#vnOpenBar{padding:12px 16px;background:#f7faff;border-top:1px solid var(--line)}
+#vnOpenBar small{display:block}
+#vnExport{color:var(--blue);padding:7px 3px}
+.venn #paper{padding:5px 13px}
+.venn #paper [data-zone] text,#large [data-zone],.venn [data-shape]{cursor:pointer}
+.venn [data-zone]:is(:hover,:focus-visible) text{fill:#073d9d;stroke:white;paint-order:stroke;stroke-width:2px}
+.venn #paper [data-zone]:hover text{outline:none}
+.venn .colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(36px,1fr))}
+.venn #typeBar{background:white;padding:4px 8px 10px;min-height:0}
+#vnExplorer{width:min(94vw,810px);max-height:91dvh;padding:24px}
+#vnChips{margin-block:16px}
+.vn-query select,#vnNum,#vnScope{width:auto}
+#vnFormula{flex:1;min-width:145px}
+#vnDescription{font-size:13px;color:#465a77;margin:9px 0 15px;overflow-wrap:anywhere}
+.vn-result{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px}
+.vn-result .row{padding:10px 14px}
+.vn-result .row:first-child{background:#f2f6fd}
+#vnSearch{flex:1;min-width:145px}
+#vnCount{font-size:14px}
+#vnRows td:first-child{max-width:280px;overflow-wrap:anywhere;white-space:normal}
+#vnRows span{margin-right:3px;height:19px;min-width:19px}
+.vn-scroll{max-height:31vh;overflow:auto}
+.vn-scroll td,.vn-scroll th{padding:6px 14px;vertical-align:middle}
+#vnRegions{display:flex;gap:6px;flex-wrap:wrap;overflow:auto;max-height:200px}
+#vnRegions button{background:#edf3fd;border-radius:6px;padding:4px 8px;font-size:12px}
+#vnRegions b{color:var(--blue);margin-left:6px}
+#vnDetail{margin:6px 0 10px}
+#vnDetail summary{padding:8px 0}
+#vnCount.vn-error{color:#a62a22}
+#editor.venn-edit{width:min(95vw,970px);max-height:92dvh}
+#editor.venn-edit #rawHint{display:none}
+#vnInput{margin-top:14px}
+#vnInput p{margin:9px 0}
+#vnNum{display:inline-block;margin:0 0 0 6px}
+#vnFields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-height:45vh;overflow:auto;padding:5px}
+#vnFields:has(>div:nth-child(2):last-child),#vnFields:has(>div:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}
+#vnFields>div{padding:11px 12px 7px;border:1px solid var(--line);border-top:3px solid var(--vcolor);border-radius:9px}
+#vnFields label{display:flex;align-items:center;gap:8px}
+#vnFields input{margin:0;font-size:13px;font-weight:600}
+#vnFields textarea{min-height:100px;height:18vh;resize:vertical;margin:8px 0 5px}
+#editor.venn-edit #raw{margin:12px 0}
+@media(max-width:1420px){.vn-head i{display:none}.vn-head{justify-content:flex-start}.vn-head .seg button{padding:5px 7px}}
+@media(max-width:820px){#vennTools{padding:10px 10px 0}#vnTotals{gap:6px}#vnTotals span{max-width:94px}
+#vnFields,#vnFields:has(>div:nth-child(2):last-child),#vnFields:has(>div:nth-child(4):last-child){grid-template-columns:1fr}
+#vnInput .row{justify-content:start}#vnInput .row i{display:none}
+#editor.venn-edit,#vnExplorer{padding:22px 12px 14px}
+#vnOpenBar{padding:10px;gap:6px}#vnOpenBar>div{width:100%}
+#vnOpenBar i{display:none}.vn-result .row{padding:9px}.vn-query select{max-width:100%}
+#vnExplorer .row{justify-content:flex-start;font-size:12px}
+#vnCount{width:100%}.vn-scroll th,.vn-scroll td{padding:6px 9px}
+#vnRows td:first-child{max-width:108px}.vn-head{gap:5px}
+#vnNumbers{gap:1px}.vn-head #vnNumbers button{padding:5px;min-width:24px}
+.venn #paper{padding:3px}.venn #viewport{max-height:62dvh}
+.venn #paper [data-zone] text{touch-action:manipulation}
+}
+
+/* Quick entry stays mounted when a chart redraws, so caret, focus and IME survive. */
+.vnQuickHead,.vnQuickFoot,.vn-entry-top,.vn-entry-top label,#vnFileLabel,#vnRename div{display:flex;align-items:center;gap:9px}
+.vnQuickHead{margin-top:13px;flex-wrap:wrap;font-size:12px;color:#526782}
+.vnQuickHead strong{font-size:14px;color:#152644}
+.vnQuickHead label{display:flex;align-items:center;gap:5px}
+.vnQuickHead input{width:14px;height:14px;margin:0;accent-color:var(--blue)}
+#vnRestore,#vnCollapse{color:#1558c6}
+#vnTotals{display:grid;grid-template-columns:repeat(var(--setCount),minmax(181px,1fr));overflow-x:auto;padding:3px 2px 6px;gap:9px;scrollbar-width:thin;margin:6px -2px 0;scroll-snap-type:x proximity}
+.vn-entry{background:#fff;min-width:0;border:1px solid #dbe4f0;border-radius:10px;overflow:hidden;scroll-snap-align:start}
+.vn-entry:focus-within{border-color:var(--vcolor);box-shadow:0 0 0 2px color-mix(in srgb,var(--vcolor) 17%,transparent)}
+.vn-entry-top{padding:6px 9px;gap:6px;background:color-mix(in srgb,var(--vcolor) 7%,white)}
+.vn-entry-top b{width:22px;line-height:22px;text-align:center;border-radius:6px;background:color-mix(in srgb,var(--vcolor) 19%,white);color:color-mix(in srgb,var(--vcolor) 42%,#0e254c)}
+.vn-entry-top label{gap:3px;flex:1;min-width:0;cursor:text}
+.vn-entry-top label svg{color:#617491;flex:none}
+.vn-entry-top .vn-name{font:600 13px/1.6 var(--font);padding:1px 3px;min-width:0;border:1px solid transparent;outline:0;background:transparent;text-overflow:ellipsis;border-radius:5px}
+.vn-entry-top .vn-name:focus,.vn-entry-top .vn-name:hover{background:white;border-color:#c7d6e7}
+#vnTotals .vn-total{display:block;padding:0 3px;font:600 12px/1.6 var(--font);color:#374c69;background:none;border:0;font-variant-numeric:tabular-nums}
+#vnTotals .vn-total:hover{text-decoration:underline}
+.vn-entry .vn-raw{display:block;width:100%;height:70px;min-height:54px;outline:none;padding:8px 11px;resize:vertical;border:0;border-top:1px solid #e1e9f2;border-radius:0;white-space:pre;overflow:auto;font:13px/18px Consolas,"Microsoft YaHei",monospace}
+.vn-raw::placeholder{font:12px/18px var(--font);color:#667890}
+#vnTotals.folded textarea{display:none}
+.vnQuickFoot{justify-content:space-between;margin:1px 0 6px;line-height:1.6;font-size:12px}
+#vnCollapse{flex:none}
+#vnInlineError{padding:6px 9px;border-radius:6px;background:#fff3ec;font-size:13px}
+.venn #paper [data-rename],#large [data-rename]{cursor:text;touch-action:manipulation}
+.venn #paper [data-rename]:hover,#large [data-rename]:hover{fill:#174db1;outline:1px dashed #3866d8;outline-offset:2px}
+.venn .out{row-gap:10px}
+#vnFileLabel{color:#526782;font-size:12px;gap:5px}
+#vnFilename{max-width:205px;min-width:64px;flex:1;padding:6px 8px}
+#vnExtension{font-size:13px}
+#vnRename{position:fixed;z-index:1001;background:white;border:1px solid #bfd1eb;border-radius:12px;box-shadow:0 10px 38px #1635632e;padding:14px;width:min(325px,95vw)}
+#vnRename label{font-weight:600}#vnRename div{margin:7px 0}
+#vnRename input{padding:8px;border:1px solid #4984e5;outline:0}
+#vnRename button{white-space:nowrap}
+#vnRename small{line-height:1.4;display:block}
+#vnPositionRow:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0}
+#vnPosition{width:55%;padding:5px 8px}
+.vn-incomplete #paper [data-zone],.vn-incomplete #paper [data-zone] text{cursor:default}
+.venn .dataset #sample{display:none}
+@media(min-width:821px){.venn #paper{width:100%;padding-inline:4%}}
+@media(max-width:820px){
+ .vnQuickHead{gap:6px;font-size:12px}
+ .vnQuickHead strong{font-size:13px}
+ #vnTotals{grid-template-columns:repeat(var(--setCount),minmax(170px,1fr))}
+ #vnTotals:has(>.vn-entry:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vn-entry-top{padding:5px;gap:2px}
+ .vn-entry-top .vn-name{font-size:12px}
+ .vn-entry-top label svg{width:12px}
+ .vn-entry-top b{width:18px;font-size:11px;line-height:20px}
+ .vn-entry .vn-raw{padding:7px;height:60px}
+ .vn-raw::placeholder{font-size:11px}
+ #vnFileLabel{flex-basis:100%}
+ .venn .toolbar{gap:7px}
+ .venn #vnTotals{scrollbar-width:thin}
+}
+@media(max-width:410px){.vn-entry-top label svg{display:none}.vn-entry-top b{width:17px}#vnTotals .vn-total{font-size:11px}.vn-entry-top label{gap:0}.vn-name{letter-spacing:-.2px}}
+.venn #paste{color:var(--blue)!important;background:transparent;box-shadow:none;padding:4px 0;font-weight:500}
+.venn .toolbar{gap:13px}
+#vnFocus{display:inline-flex;gap:6px;align-items:center}
+.venn .toolbar #template{font-size:12px}
+.venn #vnInlineError{margin:5px 0}
+.venn:has(#vnInlineError:not([hidden])) #viewport{display:none}
+@media(max-width:750px){
+ .venn .toolbar{gap:7px}
+ .venn .toolbar #template{order:1}
+ .venn .toolbar #expand{padding:0}
+}
+@media(max-width:450px){
+ .venn .toolbar #vnFocus{padding:7px 10px}
+ .venn .toolbar #template{order:0}
+ .venn .toolbar i{flex-basis:100%;height:0}
+ .venn .toolbar{row-gap:4px;column-gap:13px}
+ .venn .toolbar #template{margin-left:auto}
+ .venn .toolbar #minus,.venn .toolbar #plus{width:24px;height:24px;background:#edf3fd;border-radius:6px}
+ .venn .toolbar #zoom{min-width:30px}
+ .venn .toolbar #expand{margin-left:auto}
+}
+
