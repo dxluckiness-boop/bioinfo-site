@@ -96,7 +96,9 @@ const accountPanel=(()=>{
 })();
 $('account').onclick=()=>me.name?$('wallet').showModal():login();
 $('wallet').addEventListener('close',()=>{
- $('profileInfo').textContent='';$('contactWechat').value=me.wechat||''
+ $('profileInfo').textContent='';$('contactWechat').value=me.wechat||'';
+ if($('redeemInfo'))$('redeemInfo').textContent='';
+ if($('redeemCode'))$('redeemCode').value=''
 });
 $('profile').onsubmit=async e=>{
  e.preventDefault();
@@ -109,4 +111,24 @@ $('profile').onsubmit=async e=>{
   info.textContent=me.wechat?'微信号已保存':'微信号已清空'
  }catch(err){info.dataset.error='true';info.textContent=err.message}
  finally{btn.disabled=false}
+};
+if($('redeemForm'))$('redeemForm').onsubmit=async e=>{
+ e.preventDefault();
+ const btn=e.target.querySelector('button'),info=$('redeemInfo'),input=$('redeemCode');
+ const code=input.value.trim().toUpperCase();
+ if(!code){info.dataset.error='true';info.textContent='请先输入活动口令';input.focus();return}
+ if(btn.disabled)return;
+ btn.disabled=true;info.textContent='';
+ try{
+  const result=await requestAccount('redeem',{code});
+  refresh(result);input.value='';info.dataset.error='false';
+  info.textContent='兑换成功，已增加 '+(result.added||'')+' 次导出额度';
+  toast('口令兑换成功，当前剩余 '+result.balance+' 次')
+ }catch(err){info.dataset.error='true';info.textContent=err.message}
+ finally{btn.disabled=false}
+};
+if($('copyWechat'))$('copyWechat').onclick=async()=>{
+ const wx='Luckiness2026y';
+ try{await navigator.clipboard.writeText(wx);toast('已复制微信号：'+wx)}
+ catch{const a=document.createElement('textarea');a.value=wx;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy');toast('已复制微信号：'+wx)}catch{toast('请手动添加微信：'+wx)}finally{a.remove()}}
 };

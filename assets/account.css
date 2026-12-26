@@ -27,5 +27,21 @@
 .creditCard{margin:22px 0 6px;background:#f1f6ff;padding:14px;border-radius:12px;justify-content:space-between;flex-wrap:wrap}
 #credits{font-size:18px;color:#153975}
 #wallet #history{font-size:12px;max-height:160px;color:#4c627f}
-#profileInfo[data-error=true]{color:#ac342d}
-@media(max-width:480px){#auth,#wallet{padding:24px 20px}#auth input,#profile input{font-size:16px}.creditCard{padding:12px}.codeBox button{padding:0 11px}}
+#profileInfo[data-error=true],#redeemInfo[data-error=true]{color:#ac342d}
+#redeemForm{margin:14px 0 4px}
+#redeemForm input{margin:0;min-width:0;padding:9px 11px;font-size:13px;border-radius:9px;text-transform:uppercase}
+#redeemInfo{font-size:12px;color:#126654;margin-top:6px}
+#redeemInfo:empty{display:none}
+.walletBridge{margin:14px 0 6px;padding:13px 14px;border-radius:12px;background:#f5f9ff;border:1px solid #d7e5fb;font-size:12px;line-height:1.65;color:#3d5372}
+.walletBridge.urgent{background:#fff8f0;border-color:#f2cfa3}
+.walletBridge strong{display:block;color:#173566;font-size:13px;margin-bottom:4px}
+.walletBridge.urgent strong{color:#8c4209}
+.walletBridge p{margin:0 0 10px}
+.walletActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.walletActions button{padding:5px 10px;border-radius:7px;background:#e6f0ff;color:#1251c4;font-weight:600;font-size:12px}
+.walletActions a{font-weight:600;color:#1251c4}
+.walletQr{margin-top:8px;border:0;padding:0}
+.walletQr summary{padding:6px 0 0;font-size:12px;font-weight:600;color:#4a6182}
+.walletQr summary:after{content:''}
+.walletQr img{display:block;margin:10px auto 2px;border-radius:10px;border:1px solid #dce6f4;background:white;padding:4px}
+@media(max-width:480px){#auth,#wallet{padding:24px 20px}#auth input,#profile input,#redeemForm input{font-size:16px}.creditCard{padding:12px}.codeBox button{padding:0 11px}}

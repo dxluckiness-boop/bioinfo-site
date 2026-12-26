@@ -8,7 +8,7 @@ const enabled=env=>!!(env.QQ_SENDER&&env.QQ_SMTP_KEY);
 const cookie=(token,ttl)=>'__Host-studio='+token+'; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age='+ttl;
 const json=(data,status=200,headers={})=>Response.json(data,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff',...headers}});
 const problem=(error,status=400)=>json({error},status);
-const paths=new Set(['me','send-code','verify','register','profile','export','logout','delete']);
+const paths=new Set(['me','send-code','verify','register','profile','export','redeem','logout','delete']);
 const isEmail=email=>email.length<=254&&email.split('@')[0].length<=64&&!email.includes('..')&&!email.startsWith('.')&&!email.includes('.@')&&/^[a-z0-9_+.'%-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(email);
 export default {
  async fetch(req,env){
@@ -55,6 +55,7 @@ export class Accounts extends DurableObject{
    CREATE TABLE IF NOT EXISTS sessions(key TEXT PRIMARY KEY,uid TEXT REFERENCES users(id) ON DELETE CASCADE,expires INTEGER);
    CREATE TABLE IF NOT EXISTS proof(key TEXT PRIMARY KEY,hash TEXT,attempts INTEGER,expires INTEGER);
    CREATE TABLE IF NOT EXISTS limits(key TEXT PRIMARY KEY,n INTEGER,expires INTEGER);
+   CREATE TABLE IF NOT EXISTS promos(code TEXT PRIMARY KEY,credits INTEGER,max_uses INTEGER,used INTEGER DEFAULT 0,expires INTEGER,note TEXT,active INTEGER DEFAULT 1,created INTEGER);
    CREATE INDEX IF NOT EXISTS sessionExpiry ON sessions(expires);
    CREATE INDEX IF NOT EXISTS proofExpiry ON proof(expires);
    CREATE INDEX IF NOT EXISTS limitExpiry ON limits(expires)`)
@@ -68,11 +69,11 @@ export class Accounts extends DurableObject{
   this.run('INSERT OR REPLACE INTO limits VALUES (?,?,?)',key,row?.expires>now?row.n+1:1,row?.expires>now?row.expires:now+ms);
   return true
  }
- snapshot(user,headers){
+ snapshot(user,headers,extra={}){
   const events=this.run('SELECT ref,delta,ts FROM ledger WHERE uid=? ORDER BY rowid DESC LIMIT 30',user.id);
-  return json({name:user.email,email:user.email,wechat:user.wechat,mailEnabled:true,
+  return json({name:user.email,email:user.email,wechat:user.wechat,mailEnabled:true,...extra,
    balance:this.one('SELECT coalesce(sum(delta),0) AS n FROM ledger WHERE uid=?',user.id).n,
-   events:events.map(e=>({...e,kind:e.ref.startsWith('admin:')?'管理员调整':e.delta>0?'新用户体验':'导出图片'}))},200,headers)
+   events:events.map(e=>({...e,kind:e.ref.startsWith('admin:')?'管理员调整':e.ref.startsWith('promo:')?'口令兑换':e.delta>0?'新用户体验':'导出图片'}))},200,headers)
  }
  session(user){
   this.run('INSERT OR REPLACE INTO activity VALUES(?,?)',user.id,Date.now());
@@ -97,10 +98,29 @@ export class Accounts extends DurableObject{
     count(CASE WHEN ${debit} THEN 1 END) exports,max(CASE WHEN ${debit} THEN ts END) lastExport
     FROM page u LEFT JOIN ledger l ON u.id=l.uid LEFT JOIN activity a ON u.id=a.uid GROUP BY u.id ORDER BY cursor`,d.cursor)})
   }
+  if(d.op==='promos'){
+   return json({promos:this.run('SELECT code,credits,max_uses,used,expires,note,active,created FROM promos ORDER BY created DESC LIMIT 100')})
+  }
+  if(d.op==='promo-create'){
+   const code=typeof d.code==='string'?d.code.trim().toUpperCase():'';
+   const note=typeof d.note==='string'?d.note.trim().slice(0,60):'';
+   if(!/^[A-Z0-9_-]{3,24}$/.test(code)||!Number.isInteger(d.credits)||d.credits<1||d.credits>500||
+      !Number.isInteger(d.maxUses)||d.maxUses<1||d.maxUses>10000||!Number.isInteger(d.days)||d.days<0||d.days>365)return problem('请检查口令格式与参数范围');
+   if(this.one('SELECT 1 FROM promos WHERE code=?',code))return problem('该口令已存在，请更换名称');
+   const now=Date.now(),expires=d.days>0?now+d.days*86400000:0;
+   this.run('INSERT INTO promos(code,credits,max_uses,used,expires,note,active,created) VALUES(?,?,?,0,?,?,1,?)',code,d.credits,d.maxUses,expires,note,now);
+   return json({ok:true,code})
+  }
+  if(d.op==='promo-toggle'){
+   const code=typeof d.code==='string'?d.code.trim().toUpperCase():'';
+   if(!code||!this.one('SELECT 1 FROM promos WHERE code=?',code)||(d.active!==0&&d.active!==1))return problem('口令不存在或状态无效');
+   this.run('UPDATE promos SET active=? WHERE code=?',d.active,code);
+   return json({ok:true})
+  }
   if(typeof d.uid!=='string'||!this.one('SELECT 1 FROM users WHERE id=?',d.uid))return problem('客户不存在，请刷新');
   if(d.op==='history'){
    return json({events:this.run(`SELECT l.rowid cursor,ts,delta,reason,
-    CASE WHEN l.ref='welcome' THEN '注册赠送' WHEN l.ref LIKE 'admin:%' THEN '管理员调整' ELSE '导出 · '||coalesce(chart,'未记录') END kind
+    CASE WHEN l.ref='welcome' THEN '注册赠送' WHEN l.ref LIKE 'admin:%' THEN '管理员调整' WHEN l.ref LIKE 'promo:%' THEN '口令兑换' ELSE '导出 · '||coalesce(chart,'未记录') END kind
     FROM ledger l LEFT JOIN details USING(uid,ref) WHERE l.uid=? AND l.rowid<? ORDER BY l.rowid DESC LIMIT 50`,d.uid,d.before??Number.MAX_SAFE_INTEGER)})
   }
   if(d.op!=='adjust'||typeof d.ref!=='string'||!/^[a-f0-9-]{36}$/.test(d.ref)||!Number.isInteger(d.delta)||!d.delta||Math.abs(d.delta)>10000||
@@ -179,11 +199,28 @@ export class Accounts extends DurableObject{
    this.run('UPDATE users SET wechat=? WHERE id=?',wechat,user.id);
    return this.snapshot({...user,wechat})
   }
+  if(path==='redeem'){
+   if(!this.hit('rdm'+client,20,600000)||!this.hit('rdmu'+user.id,10,600000))return problem('尝试过于频繁，请稍后再试',429);
+   const code=typeof d.code==='string'?d.code.trim().toUpperCase():'';
+   if(!/^[A-Z0-9_-]{3,24}$/.test(code))return problem('请输入有效的活动口令');
+   return this.ctx.storage.transactionSync(()=>{
+    const promo=this.one('SELECT * FROM promos WHERE code=?',code);
+    if(!promo||!promo.active)return problem('口令无效或已停用');
+    if(promo.expires&&promo.expires<=now)return problem('该活动口令已过期');
+    if(promo.used>=promo.max_uses)return problem('该活动口令已被领完');
+    const ref='promo:'+code;
+    if(this.one('SELECT 1 FROM ledger WHERE uid=? AND ref=?',user.id,ref))return problem('你已兑换过该口令');
+    this.run('INSERT INTO ledger VALUES(?,?,?,?)',user.id,ref,promo.credits,now);
+    this.run('INSERT INTO details(uid,ref,reason) VALUES(?,?,?)',user.id,ref,'口令兑换 · '+code);
+    this.run('UPDATE promos SET used=used+1 WHERE code=?',code);
+    return this.snapshot(user,{},{added:promo.credits})
+   })
+  }
   if(path!=='export'||typeof d.ref!=='string'||!/^[a-f0-9-]{36}$/.test(d.ref))return problem('无效请求');
   if(!this.one('SELECT 1 FROM ledger WHERE uid=? AND ref=?',user.id,d.ref)){
    if(this.one('SELECT sum(delta) AS n FROM ledger WHERE uid=?',user.id).n<1)return problem('免费导出次数已用完');
    this.run('INSERT INTO ledger VALUES(?,?,-1,?)',user.id,d.ref,now);
-   if(['GO 分面气泡图', 'KEGG 气泡图', '富集柱状图', '差异火山图', '多集合韦恩图', '表达热图', 'GO 三合一柱图', 'GO 分面柱图', '富集棒棒糖图', 'KEGG 分类柱图', '基因概念网络', '富集网络图', '通路基因热图', '基因通路弦图', '基因通路桑基图'].includes(d.chart))this.run('INSERT INTO details(uid,ref,chart) VALUES(?,?,?)',user.id,d.ref,d.chart)
+   if(['GO 分面气泡图', 'KEGG 气泡图', '富集柱状图', '差异火山图', '多集合韦恩图', '表达热图', 'GO 三合一柱图', 'GO 分面柱图', '富集棒棒糖图', 'KEGG 分类柱图', '基因概念网络', '富集网络图', '通路基因热图', '基因通路弦图', '基因通路桑基图', '对接热图', '多指标 ROC 曲线', '临床森林图', '分组表达箱线图'].includes(d.chart))this.run('INSERT INTO details(uid,ref,chart) VALUES(?,?,?)',user.id,d.ref,d.chart)
   }
   return this.snapshot(user)
  }

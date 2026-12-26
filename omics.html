@@ -24,7 +24,7 @@
         <button id="servicesMenu" aria-expanded="false" aria-controls="directions">分析服务 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
         <div id="directions" hidden>
           <a href="index.html#services">核心分析</a>
-          <a href="omics.html">转录组联合分析</a>
+          <a href="plot.html">在线作图</a><a href="herbs-tool.html">中药处方预检</a><a href="omics.html">转录组联合分析</a>
           <a href="herbs.html">中药数据挖掘</a>
           <a href="reaxff.html">ReaxFF 模拟</a>
           <a href="index.html#research">组学与挖掘</a>
@@ -150,7 +150,7 @@
           <img src="images/ml-roc.png" width="1500" height="900" alt="分类模型 ROC 曲线" loading="lazy">
           <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
         </a>
-        <figcaption><b>分类模型 ROC 曲线</b>　在相同的留出测试集上比较随机森林、逻辑回归与决策树。曲线和 AUC 来自本次模拟，不能用于推断实际队列的预测表现。</figcaption>
+        <figcaption><b>分类模型 ROC 曲线</b>　在相同的留出测试集上比较随机森林、逻辑回归与决策树。曲线和 AUC 来自本次模拟，不能用于推断实际队列的预测表现。　<a href="plot.html?tool=roc">用自己的数据画 ROC 曲线 ↗</a></figcaption>
       </figure>
       <div class="two">
       <figure id="fig-ml-importance">

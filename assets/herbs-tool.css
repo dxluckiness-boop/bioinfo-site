@@ -1,0 +1,62 @@
+.ht-hero{background:linear-gradient(120deg,var(--page),color-mix(in srgb,#1ba685 8%,var(--page)) 60%,color-mix(in srgb,#1ca987 16%,var(--page)));border-bottom:1px solid var(--line);padding-block:44px}
+.ht-hero-in{display:grid;grid-template-columns:1.35fr .65fr;gap:32px;align-items:center}
+.ht-tag{display:inline-block;padding:4px 12px;border-radius:20px;background:color-mix(in srgb,#0e806a 12%,var(--page));color:#096c59;font-size:13px;font-weight:600;margin-bottom:14px}
+[data-theme=dark] .ht-tag{color:#7ae4c6}
+.ht-hero h1{font:800 clamp(30px,3vw,42px)/1.22 LabDisplay,var(--font);margin-bottom:14px}
+.ht-hero p{font-size:16px;line-height:1.8;color:var(--body);max-width:660px}
+.ht-hero .actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.ht-hero img{width:100%;height:auto;max-width:380px;margin-left:auto}
+.ht-main{padding-block:34px 72px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.ht-main>*,#htReport,.ht-input-grid>*,.ht-hero-in>*{min-width:0}
+.ht-card{background:var(--page);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 4px 14px #102a4e07;min-width:0;max-width:100%}
+.ht-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ht-head h2{font-size:20px;margin-bottom:6px}
+.ht-head p{font-size:14px;color:var(--muted);max-width:740px}
+.ht-btns,.ht-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ht-btn{padding:8px 14px;border:1px solid var(--line);border-radius:9px;background:var(--page);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}
+.ht-btn:hover{border-color:var(--blue);color:var(--blue)}
+.ht-sm{padding:9px 16px;font-size:13px;min-height:auto}
+.ht-input-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:20px;align-items:start}
+.ht-drop{display:block;position:relative;border:1px dashed color-mix(in srgb,var(--blue) 55%,var(--line));border-radius:11px;padding:13px 14px;text-align:center;color:var(--blue);background:var(--wash);font-size:13px;font-weight:600;margin-bottom:12px;cursor:pointer}
+.ht-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+#htSheetRow{margin-bottom:10px;font-size:13px}
+#htSheetRow select,.ht-controls select,.ht-subbar select{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--ink);font-size:13px}
+#htInput{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:var(--page);color:var(--ink);font:13px/1.7 Consolas,monospace;resize:vertical}
+#htError{color:#c0323c;font-size:13px;margin-top:8px;min-height:18px}
+.ht-opts{background:var(--wash);border:1px solid var(--line);border-radius:13px;padding:18px;display:grid;gap:12px}
+.ht-opts h3{font-size:15px}
+.ht-check{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.55;color:var(--body);cursor:pointer}
+.ht-check input{margin-top:3px;width:15px;height:15px;flex:none;accent-color:var(--blue)}
+.ht-opt-note{font-size:12px;line-height:1.65;color:var(--muted);padding:10px 12px;border-radius:9px;background:var(--page);border:1px solid var(--line)}
+.ht-run{width:100%;justify-content:center}
+.ht-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.ht-kpi{background:var(--page);border:1px solid var(--line);border-radius:13px;padding:14px 16px}
+.ht-kpi small{display:block;font-size:12px;color:var(--muted)}
+.ht-kpi b{display:block;font-size:25px;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ht-kpi.warn{border-color:color-mix(in srgb,#d97b1c 40%,var(--line));background:color-mix(in srgb,#ff9d3b 7%,var(--page))}
+.ht-kpi.warn b{color:#b45309}
+[data-theme=dark] .ht-kpi.warn b{color:#fbbf24}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px;padding:4px 0}
+.ht-table-wrap{overflow:auto;max-height:280px;margin-top:10px;border:1px solid var(--line);border-radius:10px}
+.ht-table-wrap table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;white-space:nowrap}
+.ht-table-wrap th,.ht-table-wrap td{padding:9px 14px;border-bottom:1px solid var(--line)}
+.ht-table-wrap th{background:var(--wash);position:sticky;top:0;font-weight:600;color:var(--muted)}
+.ht-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ht-chips span{padding:4px 10px;border-radius:16px;background:var(--wash);border:1px solid var(--line);font-size:12px;color:var(--body)}
+.ht-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.ht-tabs button{padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);background:var(--wash);border:1px solid transparent;cursor:pointer}
+.ht-tabs button[aria-selected=true]{background:var(--pale);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
+.ht-subbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px;padding:11px 14px;border-radius:10px;background:var(--wash);font-size:13px}
+.ht-subbar label{display:flex;align-items:center;gap:8px;color:var(--body)}
+.ht-canvas{background:#ffffff;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto}
+.ht-canvas svg{display:block;width:100%;max-width:1060px;height:auto;margin:auto}
+.ht-note{font-size:12px;color:var(--muted);margin-top:10px}
+#htRulesWrap{margin-top:18px}
+#htRulesHeading{font-size:15px;margin-bottom:8px}
+.ht-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 28px;border-radius:16px;border:1px solid color-mix(in srgb,#0e806a 32%,var(--line));background:linear-gradient(120deg,var(--page),color-mix(in srgb,#1ba685 10%,var(--page)))}
+.ht-cta strong{display:block;font-size:18px;margin-bottom:6px;color:var(--ink)}
+.ht-cta p{font-size:14px;color:var(--body);max-width:740px}
+.ht-cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:960px){.ht-hero-in,.ht-input-grid{grid-template-columns:1fr}.ht-hero img{display:none}.ht-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.ht-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ht-card{padding:16px}}

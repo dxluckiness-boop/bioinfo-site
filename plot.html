@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>在线科研作图 · ShengxinLab</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/plot.css"><script defer src="assets/vendor/fflate.js"></script><script defer src="assets/workbook.js"></script><link rel="stylesheet" href="assets/venn.css"><script defer src="assets/venn-layouts.js"></script><script defer src="assets/venn.js"></script><script defer src="assets/venn-inline.js"></script><script defer src="assets/figures.js"></script><script defer src="assets/styles.js"></script><script defer src="assets/plot.js"></script><link rel="stylesheet" href="assets/account.css"><script defer src="assets/account.js"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>在线科研作图工作台 · GO/KEGG/韦恩图/对接热图/ROC/森林图 | ShengxinLab</title><meta name="description" content="免费在线科研作图工具：支持 GO/KEGG 富集气泡图与柱图、多集合韦恩图与 UpSet、差异火山图、Nature 矩形/环形分子对接热图、多指标 ROC 曲线、临床森林图与分组箱线图，支持 300/600 DPI PNG、SVG 与矢量 PDF 导出，数据仅在本地浏览器处理。"><link rel="canonical" href="https://shengxinlab.com/plot.html"><meta property="og:title" content="在线科研作图工作台 · ShengxinLab"><meta property="og:description" content="19 种生信与医学论文高频图型：GO/KEGG、韦恩图/UpSet、Nature 对接热图、ROC 曲线、森林图与箱线图，支持矢量 SVG 与 PDF 导出。"><meta property="og:image" content="https://shengxinlab.com/images/helix.webp"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/plot.css"><script defer src="assets/vendor/fflate.js"></script><script defer src="assets/workbook.js"></script><link rel="stylesheet" href="assets/venn.css"><script defer src="assets/venn-layouts.js"></script><script defer src="assets/venn.js"></script><script defer src="assets/venn-inline.js"></script><script defer src="assets/dockheat.js"></script><script defer src="assets/charts-extra.js"></script><script defer src="assets/figures.js"></script><script defer src="assets/styles.js"></script><script defer src="assets/plot.js"></script><link rel="stylesheet" href="assets/account.css"><script defer src="assets/account.js"></script></head>
 <body>
-<header><a class="logo" href="/"><img src="assets/mark.svg" alt=""><span>Shengxin<b>Lab</b></span></a><strong>科研作图工作台</strong><span class="badge">在线作图</span><i></i><a href="/#gallery">样图中心 ↗</a><button id="catalogBtn" class="accent">图型总览</button><button id="refs">参考文献</button><button id="account" class="blue">登录 / 注册</button></header>
+<header><a class="logo" href="/"><img src="assets/mark.svg" alt=""><span>Shengxin<b>Lab</b></span></a><strong>科研作图工作台</strong><span class="badge">在线作图</span><i></i><a href="herbs-tool.html">中药处方预检</a><a href="/#gallery">样图中心 ↗</a><button id="catalogBtn" class="accent">图型总览</button><button id="refs">参考文献</button><button id="account" class="blue">登录 / 注册</button></header>
 <main>
 <aside><div class="row"><h2>图形库</h2><small id="total"></small></div><div id="tools" role="navigation" aria-label="图形库"></div></aside>
 <section class="work">
@@ -26,9 +26,10 @@
 <button id="bold" aria-label="加粗"><b>B</b></button><button id="clearType">恢复此项</button><button id="deselect">完成</button></div></div>
 <div class="row" id="vnOpenBar" hidden><div><strong id="vnStatus"></strong><small id="vnAdvice"></small></div><i></i><button id="vnOp" class="blue">查询交集与名单 ↗</button><button id="vnExport">导出结果表 ↓</button></div>
 <div id="warning" role="alert" hidden></div>
-<div class="row out"><label id="vnFileLabel" hidden>文件名<input type="text" autocomplete="off" id="vnFilename" maxlength="90" placeholder="导出文件名" spellcheck="false"><span id="vnExtension">.png</span></label><div><strong id="dimensions"></strong><p id="cost"></p></div><i></i><select id="format" aria-label="导出格式"><option value="png">PNG</option><option value="svg">SVG 矢量</option></select><select id="dpi" aria-label="分辨率"><option>300 DPI</option><option>600 DPI</option><option>150 DPI</option></select><button id="save" class="blue">导出图片 ↓</button></div>
+<div class="row out"><label id="vnFileLabel" hidden>文件名<input type="text" autocomplete="off" id="vnFilename" maxlength="90" placeholder="导出文件名" spellcheck="false"><span id="vnExtension">.png</span></label><div><strong id="dimensions"></strong><p id="cost"></p></div><i></i><select id="format" aria-label="导出格式"><option value="png">PNG</option><option value="svg">SVG 矢量</option><option value="pdf">PDF 矢量</option></select><select id="dpi" aria-label="分辨率"><option>300 DPI</option><option>600 DPI</option><option>150 DPI</option></select><button id="save" class="blue">导出图片 ↓</button></div>
 <div id="retry" hidden></div></div>
 <div class="panel dataset"><div class="row"><h2>数据表</h2><small id="nrows"></small><i></i><button id="sample">恢复示例</button><button id="edit" class="accent">编辑数据 ↗</button></div><div id="table"></div><p id="schema"></p></div>
+<div class="panel service-bridge" id="serviceBridge"></div>
 <p class="note">仅绘制已有统计结果。表格在浏览器内处理，请勿输入隐私信息。刷新页面会清除本次数据。</p>
 </section>
 <section class="inspector"><div class="row"><h2>图形设置</h2><i></i><button id="store">保存样式</button><button id="restore">载入</button></div><div id="settings"></div></section>
@@ -102,6 +103,21 @@
  <div id="profileInfo" role="status"></div>
 </form>
 <div class="creditCard"><strong id="credits"></strong></div>
-<small>免费预览，注册赠 3 次图片导出。暂未开放付费充值。</small>
+<small>免费预览，注册赠 3 次高清导出。用完可输入活动口令，或加微信沟通增额与定制分析。</small>
+<form id="redeemForm" method="post">
+ <label for="redeemCode">活动口令兑换额度 <small>小红书 / 交流群专属</small></label>
+ <div class="codeBox"><input id="redeemCode" name="code" maxlength="24" autocomplete="off" spellcheck="false" placeholder="输入小红书 / 交流群活动口令"><button type="submit">兑换</button></div>
+ <div id="redeemInfo" role="status"></div>
+</form>
+<div class="walletBridge" id="walletBridge">
+ <strong id="walletBridgeTitle">需要更多导出额度或完整数据分析？</strong>
+ <p id="walletBridgeDesc">加微信备注注册邮箱即可沟通增额、审稿返修精修，或委托网络药理学、转录组与分子对接全套分析。</p>
+ <div class="walletActions">
+  <button type="button" id="copyWechat" class="accent">复制微信 Luckiness2026y</button>
+  <a href="/#inquiry" target="_blank" rel="noopener">预约委托分析 ↗</a>
+  <a href="/#contact" target="_blank" rel="noopener">闲鱼担保</a>
+ </div>
+ <details class="walletQr"><summary>扫码添加微信二维码</summary><img src="images/wechat.png" alt="ShengxinLab 微信二维码" width="160" height="160" loading="lazy"></details>
+</div>
 <h3>最近 30 笔明细</h3><div id="history"></div><div class="row"><button id="logout">退出登录</button><button id="remove">删除账户</button></div></dialog>
 <dialog id="large"><button class="close" aria-label="关闭">×</button><div></div></dialog><div role="status" id="notice" hidden></div></body></html>

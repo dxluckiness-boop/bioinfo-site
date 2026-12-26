@@ -25,7 +25,7 @@ function parse(raw){
  return {head,norm,table}
 }
 const tools=[
- ['go','GO 分面气泡图','GO enrichment'],['kegg','KEGG 气泡图','KEGG pathway enrichment'],['bar','富集柱状图','Enriched pathways'],['volcano','差异火山图','Differential expression'],['venn','多集合韦恩图','Target overlap'],['heat','表达热图','Expression matrix'],['combo','GO 三合一柱图','Gene Ontology classification'],['gobar','GO 分面柱图','GO enrichment'],['stick','富集棒棒糖图','Pathway enrichment'],['category','KEGG 分类柱图','KEGG classification'],['cnet','基因概念网络','Gene–concept network'],['emap','富集网络图','Enrichment map'],['matrix','通路基因热图','Pathway–gene matrix'],['chord','基因通路弦图','Gene–pathway links'],['sankey','基因通路桑基图','Gene–pathway associations']
+ ['go','GO 分面气泡图','GO enrichment'],['kegg','KEGG 气泡图','KEGG pathway enrichment'],['bar','富集柱状图','Enriched pathways'],['volcano','差异火山图','Differential expression'],['venn','多集合韦恩图','Target overlap'],['heat','表达热图','Expression matrix'],['combo','GO 三合一柱图','Gene Ontology classification'],['gobar','GO 分面柱图','GO enrichment'],['stick','富集棒棒糖图','Pathway enrichment'],['category','KEGG 分类柱图','KEGG classification'],['cnet','基因概念网络','Gene–concept network'],['emap','富集网络图','Enrichment map'],['matrix','通路基因热图','Pathway–gene matrix'],['chord','基因通路弦图','Gene–pathway links'],['sankey','基因通路桑基图','Gene–pathway associations'],['dockheat','对接热图',''],['roc','多指标 ROC 曲线','ROC curve comparison'],['forest','临床森林图','Forest plot'],['boxplot','分组表达箱线图','Group expression comparison']
 ];
 const palettes={
  '集合':['#4087df','#ee725b','#18a889','#9469d5','#efac29','#cd5d92'],
@@ -42,8 +42,10 @@ const palettes={
 const ontology=['BP','CC','MF'];
 const goNames=[...go.slice(0,5),'Membrane raft','Cytoplasmic vesicle','Focal adhesion','Receptor complex','Cell surface','Protein kinase binding','Enzyme binding','Cytokine activity','Receptor ligand activity','Transcription factor binding'];
 const genes=['AKT1','MAPK1','IL6','TNF','EGFR','JUN','TP53','VEGFA','STAT3','CASP3','SRC','MMP9','ESR1','MAPK3'];
-const isGO=()=>[0,6,7].includes(mode),rel=()=>mode>=10;
+const isGO=()=>[0,6,7].includes(mode),rel=()=>mode>=10&&mode<=14;
 function example(){
+ if(mode>=16&&mode<=18)return ExtraCharts.sample(mode);
+ if(mode===15)return DockHeat.sample();
  if(mode===3)return 'Gene,log2FoldChange,padj\n'+Array.from({length:360},(_,i)=>{const x=3*Math.sin(i*53)*Math.cos(i*3.1);return ['G'+i,x.toFixed(3),Math.pow(10,-(Math.abs(x)+.25)*(1+Math.sin(i*21)*.76)).toFixed(6)].join(',')}).join('\n');
  if(mode===4)return Venn.sample(3);
  if(mode===5) return 'Gene,A1,A2,A3,B1,B2,B3\n'+Array.from({length:12},(_,i)=>['Gene '+(i+1),...Array.from({length:6},(_,j)=>(Math.sin(i*.56)*(j<3?1:-1)+.4*Math.cos(i*2+j)).toFixed(2))].join(',')).join('\n')
@@ -74,6 +76,8 @@ function normalize(raw){
  const groupIdx=col('category','class','ontology','ont','group','分类','type');
  const simple=mode===6&&head.length===3&&pIdx===undefined;
  if(head.length>150)invalid('最多 150 列');
+ if(mode>=16&&mode<=18)return ExtraCharts.read(mode,head,norm,table,num);
+ if(mode===15)return DockHeat.read(head,table,num);
  if(mode===4)return Venn.prepare(head,table);
  if(mode===5&&(head.length<3||head.length>17||table.length>40))invalid('热图支持 2–16 个样本、最多 40 行');
  const data=table.map((r,i)=>{
@@ -116,11 +120,13 @@ let cfg,rawText='',zoom=1,past=[],busy=false,valid=true;
 const selected=(i)=>[0,1,2,6,7,8,9].includes(i);
 const chooseDefaults=()=>({
  setView:'韦恩图',vennPosition:'自动',autoSize:true,asPct:false,showEmpty:true,ignoreCase:false,letters:true,totals:true,columns:18,barColor:'#3461b6',
- labels:{},xt:8,w:8,h:6,title:tools[mode][2],font:'Arial',term:mode===6?8:8.5,legend:mode===4?10:8,x:10,y:8,titleSize:13,num:mode===4?16:7,grid:true,frame:true,values:false,dec:mode===6?2:0,
- angle:74,offset:4,bar:.76,radius:mode===3?2:mode>=10?9:7,edge:mode===4?1.1:.6,opacity:mode===4?.37:.46,sim:.2,sort:'显著性升序',limit:mode===3?5:isGO()?6:rel()?8:12,metric:[1,8].includes(mode)?'GeneRatio':'Count',axis:'',ticks:'',paint:'显著性',fc:1,cut:.05,
- colors:mode===4?[...Venn.hues]:[...palettes[mode===6?'自然色':rel()?'NPG':'网药 R']],low:'#e06663',high:'#327eba',palette:mode===4?'集合':mode===6?'自然色':rel()?'NPG':'网药 R'
+ labels:{},xt:8,w:mode===16?7.4:mode===17?8.6:mode===18?7.2:8,h:mode===16?5.8:mode===17||mode===18?5.6:6,title:tools[mode][2],font:'Arial',term:mode===6?8:8.5,legend:mode===4?10:8.5,x:10,y:8,titleSize:13,num:mode===4?16:mode===17||mode===18?8.5:7,grid:true,frame:true,values:mode===16,dec:mode===6||mode===17?2:0,
+ angle:74,offset:4,bar:mode===18?.54:.76,radius:mode===17?4:mode===3?2:mode>=10&&mode<=14?9:7,edge:mode===16?1.9:mode===4?1.1:.6,opacity:mode===18?.32:mode===4?.37:.46,sim:.2,sort:'显著性升序',limit:mode===3?5:isGO()?6:rel()?8:12,metric:[1,8].includes(mode)?'GeneRatio':'Count',axis:'',ticks:'',paint:'显著性',fc:1,cut:.05,
+ rocAutoDir:true,rocCI:true,forestLog:true,boxPoints:true,boxStats:true,boxExactP:false,
+ colors:mode===4?[...Venn.hues]:[...palettes[mode===6?'自然色':rel()||mode>=16?'NPG':'网药 R']],low:mode===17?'#E64B35':'#e06663',high:mode===17?'#3C5488':'#327eba',palette:mode===4?'集合':mode===6?'自然色':rel()||mode>=16?'NPG':'网药 R',
+ ...(mode===15?{...DockHeat.settings(0),heatScheme:'auto',heatReverse:false}:{})
 });
-const family=i=>[0,6,7].includes(i)?'go':[1,2,8,9].includes(i)?'kegg':i>=10?'rel':String(i);
+const family=i=>[0,6,7].includes(i)?'go':[1,2,8,9].includes(i)?'kegg':i>=10&&i<=14?'rel':String(i);
 function controls(){
  const c=cfg;
  const input=(k,name,attr,wide=false)=>'<label class="'+(wide?'wide':'')+'">'+name+'<input id="'+k+'" data-id="'+k+'" '+attr+' value="'+esc(c[k])+'"></label>';
@@ -130,8 +136,8 @@ function controls(){
  const check=(k,name)=>'<label class="switch"><input id="'+k+'" data-id="'+k+'" type="checkbox" '+(c[k]?'checked':'')+'>'+name+'</label>';
  const section=(name,content,open=true)=>content?'<details '+(open?'open':'')+'><summary>'+name+'</summary><div class="fields">'+content+'</div></details>':'';
  const enrich=selected(mode),combo=mode===6,bar=[2,6,7,9].includes(mode);
- const colors=mode===5||mode===3?0:mode===4?rows.head.length:mode===9||rel()?6:3;
- const gradient=[0,1,2,3,5,7,8,11].includes(mode);
+ const colors=mode===5||mode===3||mode===17?0:mode===4?rows.head.length:mode===16||mode===18?Math.min(6,rows.length):mode===9||rel()?6:3;
+ const gradient=[0,1,2,3,5,7,8,11,17].includes(mode);
  const labels=mode===4?rows.head.map((_,i)=>String.fromCharCode(65+i)):isGO()?ontology:[];
  const presets='<div class="wide" id="swatches">'+Object.entries(palettes).map(([k,v])=>'<button data-pal="'+k+'" aria-pressed="'+(k===c.palette)+'"><span style="background:linear-gradient(to right,'+v.map((col,i)=>col+' '+i*100/6+'% '+(i+1)*100/6+'%').join(',')+')"></span>'+k+'</button>').join('')+'</div>';
  const boxes='<div class="colors">'+c.colors.slice(0,colors).map((v,i)=>'<label>'+(labels[i]||'色 '+(i+1))+'<input type="color" id="color'+i+'" data-id="color'+i+'" value="'+v+'"></label>').join('')+'</div>';
@@ -140,22 +146,28 @@ function controls(){
    pick('vennPosition','标签位置',Venn.positions,true)+
    check('showEmpty','显示零值')+check('autoSize','字号自动适配')+check('letters','显示组号')+check('totals','显示各组总数')+
    check('frame','轮廓线')+num('edge','线宽（pt）',.1,4,.1))+'<p id="vnToolsStyle"></p>'):'';
- const templates=figureStyles.map((s,i)=>s.tool==='*'||[s.tool].flat().includes(tools[mode][0])?'<option value="'+i+'">'+esc(s.name)+'</option>':'').join('');
- const settings='<div class="stylebar"><select aria-label="应用作图样式" id="styleChoice"><option value="">一键应用样式…</option>'+templates+'</select><button type="button" id="styleExport" title="导出不含数据和标题的样式 JSON">导出样式</button></div>'+section('内容与映射',text('title','图表标题')+vnStyle+
+ const heat=mode===15,ring=heat&&c.heatLayout===DockHeat.layouts[2];
+ const templates=(heat?DockHeat.layouts.map((v,i)=>'<option value="heat-'+i+'">'+v+'</option>').join(''):'')+figureStyles.map((s,i)=>s.tool==='*'||[s.tool].flat().includes(tools[mode][0])?'<option value="'+i+'">'+esc(s.name)+'</option>':'').join('');
+ const settings='<div class="stylebar"><select aria-label="应用作图样式" id="styleChoice"><option value="">一键应用样式…</option>'+templates+'</select><button type="button" id="styleExport" title="导出不含数据和标题的样式 JSON">导出样式</button></div>'+section('内容与映射',(heat?pick('heatLayout','热图样式',DockHeat.layouts,true)+'<div class="wide" style="font-size:12px;line-height:1.65"><div style="height:7px;border-radius:5px;margin:3px 0 5px;background:linear-gradient(90deg,'+DockHeat.scheme(c).colors.join(',')+')"></div>低值 → 高值　灰格为缺失值<br>'+(ring?'靶点按 Ward 聚类，化合物按原顺序从内向外排列。建议至少 8 个靶点。':c.heatLayout===DockHeat.layouts[1]?'靶点和化合物分别按 Ward 聚类。':'行是靶点，列是化合物，保留原顺序。')+'</div>':'')+text('title','图表标题')+vnStyle+
  (enrich||rel()||mode===3?num('limit',mode===3?'标注数量':isGO()||mode===9?'每类 Top N':'Top N',1,mode>=10?18:50)+pick('sort','排序依据',mode===3?['显著性升序','原始顺序']:['显著性升序','Count 降序','原始顺序']):'')+
  (enrich?pick('metric','数值映射',['Count','GeneRatio','−log10(P)'])+(gradient?pick('paint','颜色映射',['显著性','分类配色']):''):'')+
  (mode===3?num('fc','|log₂FC| 下限',.01,100,.1)+num('cut','P 值上限',.000001,1,.001)+check('values','标注基因'):'')+
- (mode===11?num('sim','Jaccard 下限',0,1,.05):''))+
- section('色彩方案',presets+(gradient?input('low',mode===5?'正值':mode===3?'上调':'低 P 值','type="color"')+input('high',mode===5?'负值':mode===3?'下调':'高 P 值','type="color"'):'')+(colors?boxes:'')+
- '<label class="wide">自定义颜色 · 空格分隔<input id="customPalette" placeholder="#25A17C #D96622 #6C73B2"></label><div class="row wide"><button id="applyColors" class="accent">应用色值</button><button id="shuffle">随机配色</button></div>')+
+ (mode===11?num('sim','Jaccard 下限',0,1,.05):'')+
+ (mode===16?check('rocAutoDir','自动识别反向指标')+check('rocCI','图例显示 95% CI')+check('values','标注最佳约登点'):'')+
+ (mode===17?check('forestLog','对数刻度（推荐 OR/HR）')+num('cut','显著性 P 阈值',.0001,1,.01)+num('dec','小数位数',1,4,1):'')+
+ (mode===18?check('boxPoints','显示原始散点')+check('boxStats','Welch t 检验显著性')+check('boxExactP','显示精确 P 值')+check('values','显示样本量 n'):''))+
+ (heat?section('科研配色',DockHeat.swatches(c)+check('heatReverse','反转色阶')+'<button id="heatDefault" type="button" class="accent">恢复默认配色</button>'):section('色彩方案',presets+(gradient?input('low',mode===5?'正值':mode===3?'上调':mode===17?'风险项 (>1)':'低 P 值','type="color"')+input('high',mode===5?'负值':mode===3?'下调':mode===17?'保护项 (<1)':'高 P 值','type="color"'):'')+(colors?boxes:'')+
+ '<label class="wide">自定义颜色 · 空格分隔<input id="customPalette" placeholder="#25A17C #D96622 #6C73B2"></label><div class="row wide"><button id="applyColors" class="accent">应用色值</button><button id="shuffle">随机配色</button></div>'))+
  section('画布与字体',num('w','宽度（英寸）',4,16,.1)+num('h','高度（英寸）',4,18,.1)+pick('font','字体',['Arial','Times New Roman','Georgia','Microsoft YaHei'],true)+
- [['titleSize','标题'],['term','条目 / 基因'],['legend','图例'],['x','坐标标题'],['xt','X 轴刻度'],['y','Y 轴刻度'],['num','标注']].filter(([k])=>['titleSize','legend'].includes(k)||k==='term'&&mode!==4||k==='num'&&(enrich||[4,5,12].includes(mode))||k==='x'&&(enrich||mode===3)||k==='xt'&&(enrich&&mode!==6||mode===3)||k==='y'&&[3,5,6,12].includes(mode)).map(([k,l])=>num(k,l+'（pt）',4,30,.5)).join(''))+
- section('图形与坐标',(enrich||mode===3?text('axis','数值轴标题 · 留空自动')+check('grid','网格线'):'')+
+ [['titleSize','标题'],['term','条目 / 基因'],['legend','图例'],['x','坐标标题'],['xt','X 轴刻度'],['y','Y 轴刻度'],['num','标注']].filter(([k])=>['titleSize','legend'].includes(k)||k==='term'&&![4,16].includes(mode)||k==='num'&&(enrich||[4,5,12,17,18].includes(mode)||heat&&!ring)||k==='x'&&(enrich||[3,16,17,18].includes(mode))||k==='xt'&&(enrich&&mode!==6||[3,16,17].includes(mode))||k==='y'&&[3,5,6,12,15,16,18].includes(mode)).map(([k,l])=>num(k,(heat&&k==='term'?'靶点':heat&&k==='y'?'化合物':mode===17&&k==='term'?'变量名':mode===18&&k==='term'?'组名':l)+'（pt）',4,30,.5)).join(''))+
+ section('图形与坐标',(enrich||[3,16,17,18].includes(mode)?text('axis',mode===18?'Y 轴标题 · 留空自动':mode===17?'森林列标题 · 留空自动':'数值轴标题 · 留空自动')+check('grid',mode===17?'隔行底纹':'网格线'):'')+
  (enrich?text('ticks',(combo?'Y':'X')+' 轴刻度 · 例如 0,10,20,30')+num('offset','左侧偏移（pt）',0,60):'')+
+ (heat?check('frame','白色格线')+(ring?'':check('values','标注数值')+num('dec','小数位数',0,5)):'')+
  (enrich||[5,12].includes(mode)?check('frame',combo?'条目框线':'保留框线')+check('values','标注数值')+num('dec','小数位数',0,5):'')+
- (bar?num('bar','柱宽比例',.1,1,.05):'')+(combo?num('angle','条目旋转（°）',0,90):'')+
- ([0,1,3,7,8,10,11].includes(mode)&&mode!==7?num('radius','点半径（pt）',.5,16,.5):'')+
- (mode===10?num('edge','线宽（pt）',.1,4,.1):'')+([4,13,14].includes(mode)?num('opacity','不透明度',.05,1,.05):''));
+ ([16,18].includes(mode)?check('frame','保留框线'):'')+
+ (bar||mode===18?num('bar',mode===18?'箱体宽比例':'柱宽比例',.1,1,.05):'')+(combo?num('angle','条目旋转（°）',0,90):'')+
+ ([0,1,3,8,10,11,16,17,18].includes(mode)?num('radius',mode===17?'方块大小（pt）':mode===18?'散点大小（pt）':'点半径（pt）',.5,16,.5):'')+
+ ([10,16].includes(mode)?num('edge',mode===16?'曲线宽（pt）':'线宽（pt）',.1,4,.1):'')+([4,13,14,18].includes(mode)?num('opacity','不透明度',.05,1,.05):''));
  const folded=[...$('settings').querySelectorAll('details:not([open]) summary')].map(v=>v.textContent);
  $('settings').innerHTML=settings;
  $('settings').querySelectorAll('details').forEach(d=>{if(folded.includes(d.firstChild.textContent))d.open=false});
@@ -166,12 +178,12 @@ function update(){controls();draw()}
 function failPlot(msg){$('warning').textContent=msg;$('warning').hidden=false;valid=false;$('save').disabled=true}
 function dimensions(){
  const dpi=parseInt($('dpi').value),w=Math.round(cfg.w*dpi),h=Math.round(cfg.h*dpi);
- $('dpi').hidden=$('format').value==='svg';
- $('dimensions').textContent=$('dpi').hidden?cfg.w+' × '+cfg.h+' in · SVG':w+' × '+h+' px';return {w,h,dpi}
+ $('dpi').hidden=['svg','pdf'].includes($('format').value);
+ $('dimensions').textContent=$('dpi').hidden?cfg.w+' × '+cfg.h+' in · '+$('format').value.toUpperCase():w+' × '+h+' px';return {w,h,dpi}
 }
 function draw(){
  try{
- const {svg,notes}=figure(rows,cfg,mode);
+ const {svg,notes}=figure(rows,cfg,mode);if(mode===15)setZoom(zoom);
  if(/(?:width|height|cx|cy|x|y)="(?:NaN|Infinity|-Infinity)/.test(svg))invalid('数值范围异常，请检查输入');
  $('paper').innerHTML=svg;labelLayer();const complete=mode!==4||Venn.refresh();$('warning').hidden=!notes.length;$('warning').textContent=notes.join(' · ');
  $('save').disabled=busy||!complete;valid=complete;dimensions()
@@ -185,6 +197,11 @@ function setPalette(cols,k=''){
 }
 $('settings').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(mode===15&&(b.dataset.heat||b.id==='heatDefault')){
+  remember();cfg.heatScheme=b.dataset.heat||'auto';
+  if(b.id==='heatDefault')cfg.heatReverse=false;
+  update();return
+ }
  if(b.id==='styleExport'){
   if(!valid)return toast('请先检查设置');
   const {title,axis,labels,ignoreCase,ticks,...style}=cfg;
@@ -203,6 +220,9 @@ $('settings').onclick=e=>{
 };
 $('settings').onchange=e=>{
  if(e.target.id!=='styleChoice'||!e.target.value)return;
+ if(mode===15&&e.target.value.startsWith('heat-')){
+  remember();Object.assign(cfg,DockHeat.settings(+e.target.value.slice(5)),{labels:{}});update();return
+ }
  const style=structuredClone(figureStyles[+e.target.value].settings);
  remember();
  if(style.colors){style.colors=cfg.colors.map((v,i)=>style.colors[i]||v);style.palette=''}
@@ -214,6 +234,11 @@ $('settings').oninput=e=>{
  const val=el.type==='checkbox'?el.checked:el.type==='number'?el.valueAsNumber:el.value;
  if(el.type==='number'&&(!Number.isFinite(val)||val<+el.min||val>+el.max||+el.step===1&&!Number.isInteger(val)))return failPlot('请检查参数，范围 '+el.min+' – '+el.max);
  remember();
+ if(k==='heatReverse'){cfg.heatReverse=val;update();return}
+ if(k==='heatLayout'){
+  const i=DockHeat.layouts.indexOf(val);
+  Object.assign(cfg,DockHeat.settings(i),{labels:{}});update();return
+ }
  if(k.startsWith('color')){
   cfg.colors[+k.slice(5)]=val;
   if($('paint'))cfg.paint=$('paint').value='分类配色'
@@ -257,11 +282,21 @@ function choose(i){
  Venn.enter();
  $('toolname').textContent=tools[i][1];
  $('tools').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===i));
- $('help').textContent=$('schema').textContent=rel()?'Description、geneID（用 / 分隔基因），可附 p.adjust。同一条目内基因去重。也可导入 gene、pathway 两列边表。':[
+ for(const opt of [...$('format').options])if(opt.value==='zip')opt.remove();
+ if(mode===15)$('format').append(new Option('全套 ZIP','zip'));
+ $('help').textContent=$('schema').textContent=mode===18?'支持宽表（每列一个分组，允许每组样本数不同，空值/NA 自动跳过）或两列长表（Group, Value）。支持 2–8 组，自动按 Welch t 检验与首组比较。':mode===17?'提供 Factor、HR/OR、Lower、Upper 四列，可选 Pvalue 列。支持最多 40 项，全为正数时自动采用对数刻度并标出 1 参考线。':mode===16?'支持原始二分类表（首列 Label 如 0/1，后接 1–6 列预测分数或基因表达量，自动算 AUC 与 95% CI），也支持预计算表（Model, FPR, TPR）。':mode===15?'首列为化合物名，后面每列一个靶点，填入对接分数（kcal/mol）。空格、NA 或 NaN 表示缺失。支持 40 行 × 60 个靶点。全套 ZIP 含 PNG、SVG、PDF 和来源记录。':rel()?'Description、geneID（用 / 分隔基因），可附 p.adjust。同一条目内基因去重。也可导入 gene、pathway 两列边表。':[
  '建议提供 ONTOLOGY（BP / CC / MF）、Description、Count、p.adjust。GeneRatio 可用分数或小数。','Description、Count、GeneRatio、p.adjust，颜色按显著性连续映射。','Description、Count，可附 p.adjust。','Gene、log2FoldChange、padj。小于 1e−16 的值按 1e−16 绘制。','每列代表一组，首行为集合名。自动去空、去重，可选统一大写。支持 2–6 组韦恩图、2–10 组 UpSet。','首列基因名，后续 2–16 列为样本值。原值展示，最多 40 行。','兼容三列表（条目、类别、数值）和标准富集表。分类支持 BP、CC、MF 或英文全称。','Description、ONTOLOGY、Count、p.adjust，按类别分面。','Description、Count、GeneRatio、p.adjust。','Description、Category、Count，最多六类。'
  ][i];
+ updateBridge(i);
  setZoom(1);present();
  if(i!==4)history.replaceState(null,'','?tool='+tools[i][0])
+}
+function updateBridge(i){
+ const box=$('serviceBridge');if(!box)return;
+ const item=i===15?['需要批量分子对接或 100 ns 动力学模拟？','支持 AutoDock Vina、PyMOL 三联图与 GROMACS 动力学验证。','docking.html','小分子对接流程 ↗','index.html?service=dock#inquiry','预约对接方案']:
+  [3,5,16,17,18].includes(i)?['还没跑出差异表达、WGCNA 或机器学习结果？','支持 GEO/TCGA 队列整理、多算法特征筛选与联合分析。','omics.html','转录组联合流程 ↗','index.html?service=omics#inquiry','咨询联合分析']:
+  ['只有中药 / 复方或疾病名称，还没整理富集结果？','提供靶点预测、PPI 网络、富集分析与可复现脚本。','pharm-formula.html','复方网药流程 ↗','index.html?service=pharm#inquiry','预约全套分析'];
+ box.innerHTML='<div><strong>'+item[0]+'</strong><span>'+item[1]+'</span></div><div class="bridge-links"><a href="'+item[2]+'" target="_blank" rel="noopener">'+item[3]+'</a><a href="'+item[4]+'" target="_blank" rel="noopener">'+item[5]+'</a></div>'
 }
 const mini=[
  '<rect x="21" width="3" height="22" fill="#b3bfd3"/><circle cx="6" cy="5" r="3"/><circle cx="15" cy="12" r="4" fill="#ed775c"/><circle cx="8" cy="20" r="2.5"/>',
@@ -280,7 +315,11 @@ const mini=[
  '<circle cx="13" cy="12" r="10" fill="none" stroke="#4483d8" stroke-width="3" stroke-dasharray="8 2"/><path d="M4 8Q15 12 21 6Q10 10 5 19Q15 10 21 17" fill="none" stroke="#e57255" stroke-width="2"/>',
  '<path d="M2 4C15 4 10 17 24 17M2 18C13 18 12 4 24 4" stroke="#4782ce" stroke-width="5" fill="none"/><path d="M2 10Q15 9 24 12" stroke="#e87852" stroke-width="4"/>'
 ];
-for(const [label,idx] of [['富集分析',[0,6,7,1,9,2,8]],['基因与通路',[13,14,10,11,12]],['组学与集合',[3,5,4]]]){
+mini.push('<path d="M3 4h4v16H3m4-8h4" fill="none" stroke="#426294"/><path d="M12 2h6v6h-6zm7 7h6v6h-6zm-7 7h6v6h-6z" fill="#3c5488"/><path d="M19 2h6v6h-6zm-7 7h6v6h-6zm7 7h6v6h-6z" fill="#e64b35"/>');
+mini.push('<path d="M3 21L23 3" stroke="#9aa6b8" stroke-dasharray="2 2" fill="none"/><path d="M3 21Q5 6 23 3" stroke="#E64B35" stroke-width="2" fill="none"/><path d="M3 21Q9 11 23 3" stroke="#3C5488" stroke-width="1.8" fill="none"/>');
+mini.push('<path d="M12 2v20" stroke="#9aa6b8" stroke-dasharray="2 2"/><path d="M8 6h14M5 12h12M11 18h13" stroke="#3C5488" stroke-width="1.4"/><rect x="13" y="4" width="4" height="4" fill="#E64B35"/><rect x="9" y="10" width="4" height="4" fill="#3C5488"/><rect x="16" y="16" width="4" height="4" fill="#E64B35"/>');
+mini.push('<path d="M7 4v16M19 6v14" stroke="#3C5488" stroke-width="1.2"/><rect x="4" y="8" width="6" height="8" fill="#4DBBD5" stroke="#3C5488"/><rect x="16" y="10" width="6" height="7" fill="#E64B35" opacity=".75" stroke="#B83B28"/>');
+for(const [label,idx] of [['富集分析',[0,6,7,1,9,2,8]],['基因与通路',[13,14,10,11,12]],['组学与集合',[3,5,15,4]],['临床与模型',[16,17,18]]]){
  const h=document.createElement('h3');h.textContent=label;$('tools').append(h);
  for(const i of idx){
   const b=document.createElement('button');b.dataset.mode=i;
@@ -298,6 +337,13 @@ function refresh(data){
  $('profile').hidden=!me.email;
  if(!$('wallet').open)$('contactWechat').value=me.wechat||'';
  $('credits').textContent='剩余 '+me.balance+' 次';
+ const wb=$('walletBridge');
+ if(wb){
+  const zero=!!me.name&&me.balance<=0;
+  wb.classList.toggle('urgent',zero);
+  $('walletBridgeTitle').textContent=zero?'免费导出额度已用完？两步继续出图':'需要更多导出额度或完整数据分析？';
+  $('walletBridgeDesc').textContent=zero?'可在上方输入小红书 / 交流群活动口令立即领额度，或加微信备注注册邮箱沟通增额与定制分析。':'加微信备注注册邮箱即可沟通增额、审稿返修精修，或委托网络药理学、转录组与分子对接全套分析。';
+ }
  $('history').replaceChildren(...(me.events||[]).map(e=>{const el=document.createElement('div');el.textContent=new Date(e.ts).toLocaleString()+' · '+e.kind+' '+(e.delta>0?'+':'')+e.delta;return el}));
 }
 async function requestAccount(path,data){
@@ -332,7 +378,7 @@ async function loadFile(f){
    sel.replaceChildren(...book.names.map((name,i)=>new Option(name,i)));
    $('sheetBox').hidden=false;
    const k=book.names.findIndex(n=>n.toUpperCase()==='KEGG');
-   if(k>=0&&!isGO()&&mode!==4)sel.selectedIndex=k;
+   if(k>=0&&!isGO()&&mode!==4&&mode!==15)sel.selectedIndex=k;
    sel.onchange=()=>{
     try{$('raw').value=book.read(sel.selectedIndex);$('error').textContent=''}
     catch(e){$('raw').value='';$('error').textContent=e.message}
@@ -344,7 +390,7 @@ async function loadFile(f){
 $('file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
 $('drop').ondragover=e=>e.preventDefault();
 $('drop').ondrop=e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])};
-function setZoom(z){zoom=Math.min(3,Math.max(.5,z));$('zoom').textContent=Math.round(zoom*100)+'%';$('paper').style.width=zoom*100+'%';$('paper').style.maxWidth=zoom*1100+'px'}
+function setZoom(z){zoom=Math.min(3,Math.max(.5,z));$('zoom').textContent=Math.round(zoom*100)+'%';$('paper').style.width=zoom*100+'%';$('paper').style.maxWidth=(mode===15?'min('+zoom*1100+'px, calc('+zoom*74*cfg.w/cfg.h+'vh - '+Math.max(0,32*cfg.w/cfg.h-30)+'px))':zoom*1100+'px')}
 $('zoom').onclick=()=>setZoom(1);$('minus').onclick=()=>setZoom(zoom-.25);$('plus').onclick=()=>setZoom(zoom+.25);
 $('expand').onclick=()=>{$('large').querySelector('div').replaceChildren($('paper').firstChild.cloneNode(true));$('large').showModal()};
 $('format').onchange=$('dpi').onchange=dimensions;
@@ -367,6 +413,22 @@ async function render(format){
  const {w,h,dpi}=dimensions();
  const el=$('paper').firstChild.cloneNode(true);el.querySelectorAll('.picked').forEach(v=>v.removeAttribute('class'));
  if(mode===4){el.querySelectorAll('[data-zone],[data-rename]').forEach(g=>{g.removeAttribute('tabindex');g.removeAttribute('role');if(g.hasAttribute('data-rename')){g.removeAttribute('data-rename');g.removeAttribute('aria-label')}})}
+ if(format==='pdf'||format==='zip'){
+  const pw=cfg.w*72,ph=cfg.h*72;
+  if(!el.getAttribute('font-family'))el.setAttribute('font-family',cfg.font+', Microsoft YaHei, sans-serif');
+  el.querySelectorAll('text').forEach(t=>{
+   if(!t.getAttribute('font-weight'))t.setAttribute('font-weight','normal');
+   if(!t.getAttribute('text-anchor'))t.setAttribute('text-anchor','start');
+   if(!t.getAttribute('fill'))t.setAttribute('fill','#1c2027');
+   if(!t.getAttribute('font-size'))t.setAttribute('font-size','10');
+   if(t.getAttribute('x')===null)t.setAttribute('x','0');
+   if(t.getAttribute('y')===null)t.setAttribute('y','0');
+  });
+  const pdf=import('./vendor/heatpdf.js').then(lib=>lib.makePDF(el,pw,ph));
+  if(format==='pdf')return pdf;
+  const meta=DockHeat.chart(rows,cfg).meta;
+  return DockHeat.pack(meta,rawText,custom,dpi,[render('png'),render('svg'),pdf])
+ }
  if(format==='png'){
   if(w*h>36000000)invalid('超过 3600 万像素，请缩小画布、降低 DPI 或导出 SVG');
   el.setAttribute('width',w);el.setAttribute('height',h)
@@ -469,3 +531,4 @@ $('catalogBtn').onclick=()=>{
  }
  $('catalog').showModal()
 };
+

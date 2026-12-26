@@ -1,5 +1,7 @@
 // Native SVG geometry in typographic points. Export uses the same drawing.
 function figure(rows,c,mode){
+ if(mode>=16&&mode<=18)return ExtraCharts.chart(mode,rows,c);
+ if(mode===15)return DockHeat.chart(rows,c);
  if(mode===4)return Venn.chart(rows,c);
  const W=c.w*72,H=c.h*72, ink='#1c2027',a=c.colors,groups=['BP','CC','MF'],title=c.title;
  const top=title?c.titleSize+23:16, bottom=H-39;

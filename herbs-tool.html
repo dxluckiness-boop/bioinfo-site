@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中药处方数据预检与配伍美化工具 | ShengxinLab</title>
+<meta name="description" content="纯本地浏览器运行的中药处方免费预检工具：自动识别常见别名与炮制差异、方内去重、统计高频中药与四气五味归经，绘制出版级频次图、性味归经三联图与 Apriori 关联规则气泡图，支持免费导出 SVG 与 300 DPI PNG。">
+<link rel="canonical" href="https://shengxinlab.com/herbs-tool.html">
+<meta property="og:title" content="中药处方数据预检与配伍美化工具 · ShengxinLab">
+<meta property="og:description" content="粘贴处方即刻完成别名/炮制预检、频次与性味归经统计、药对关联规则筛选与高清矢量图导出，数据完全留在本地浏览器。">
+<meta property="og:image" content="https://shengxinlab.com/images/herbs-frequency.png">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/herbs-tool.css">
+<script src="assets/theme.js"></script>
+<script defer src="assets/vendor/fflate.js"></script>
+<script defer src="assets/workbook.js"></script>
+<script defer src="assets/site.js"></script>
+<script defer src="assets/herbs-tool.js"></script>
+</head>
+<body id="home" class="guide">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast">
+  <div class="wrap nav"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+    <nav class="nav-links" id="navlinks" aria-label="主导航">
+      <a href="index.html#home">首页</a>
+      <div class="nav-group">
+        <button id="servicesMenu" aria-expanded="false" aria-controls="directions">分析服务 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <div id="directions" hidden>
+          <a href="index.html#services">核心分析</a>
+          <a href="plot.html">在线作图</a><a href="herbs-tool.html">中药处方预检</a><a href="omics.html">转录组联合分析</a>
+          <a href="herbs.html">中药数据挖掘</a>
+          <a href="reaxff.html">ReaxFF 模拟</a>
+          <a href="index.html#research">组学与挖掘</a>
+          <a href="index.html#tools">脚本工具</a>
+          <a href="index.html#learning">咨询教学</a>
+        </div>
+      </div>
+      <a href="index.html#gallery">交付样图</a>
+      <a href="index.html#process">合作流程</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="iconbtn" id="themeBtn" aria-label="切换深浅色"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"></path></svg></button>
+      <a href="index.html#contact" class="btn primary"><svg class="icon i-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 8 0 1 1 5 2.6L3 21l1-4Z M8 11.6h.1m3.9 0h.1m3.9 0h.1"></path></svg>联系咨询</a>
+      <button class="iconbtn" id="menuBtn" aria-label="导航菜单" aria-controls="navlinks" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"></path></svg><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="ht-hero">
+  <div class="wrap ht-hero-in">
+    <div>
+      <span class="ht-tag">纯前端本地计算 · 处方不上传服务器</span>
+      <h1>中药处方数据预检与配伍美化</h1>
+      <p>粘贴脱敏处方或上传 Excel/CSV，3 秒查出疑似别名与炮制差异、自动方内去重，生成高频中药、四气五味归经与关联规则高清矢量图，免费下载 SVG / 300 DPI PNG。</p>
+      <div class="actions">
+        <a href="#workspace" class="btn primary">开始预检处方 ↓</a>
+        <a href="herbs.html" class="btn secondary">查看完整 R 语言挖掘流程 ↗</a>
+        <a href="plot.html" class="btn secondary">19 种在线科研作图 ↗</a>
+      </div>
+    </div>
+    <img src="assets/herbs.svg" width="380" height="224" alt="">
+  </div>
+</section>
+
+<main id="main" class="wrap ht-main">
+  <section id="workspace" class="ht-card">
+    <div class="ht-head">
+      <div>
+        <h2>1. 导入或粘贴脱敏处方</h2>
+        <p>支持两种常见格式：① <b>每行一张处方</b>（空格、逗号、顿号、分号或制表符分隔，可带剂量如「黄芪30g」）；② <b>两列表格</b>（<code>处方编号, 药名</code>）。请勿粘贴患者姓名、病历号等隐私信息。</p>
+      </div>
+      <div class="ht-btns">
+        <button type="button" id="htSample" class="ht-btn">载入 80 首模拟示例</button>
+        <button type="button" id="htClear" class="ht-btn">清空</button>
+      </div>
+    </div>
+    <div class="ht-input-grid">
+      <div>
+        <label class="ht-drop" id="htDrop">选择或拖入处方文件 · XLSX / CSV / TSV / TXT（2 MB 内）
+          <input type="file" id="htFile" accept=".xlsx,.csv,.tsv,.txt">
+        </label>
+        <div id="htSheetRow" hidden><label>选择工作表 <select id="htSheet"></select></label></div>
+        <textarea id="htInput" rows="10" spellcheck="false" aria-label="输入处方列表" placeholder="示例（每行一方）：&#10;生黄芪30g 炒白术15g 炙甘草6g 当归10g 云苓15g&#10;黄芪 党参 白术 茯苓 甘草 陈皮 法半夏"></textarea>
+        <p id="htError" role="alert"></p>
+      </div>
+      <div class="ht-opts">
+        <h3>预检与清洗规则</h3>
+        <label class="ht-check"><input type="checkbox" id="optAlias" checked> 启用常见别名与炮制合并预检（如 炙甘草→甘草、云苓→茯苓）</label>
+        <label class="ht-check"><input type="checkbox" id="optDedupe" checked> 同一处方内重复药物自动去重</label>
+        <label class="ht-check"><input type="checkbox" id="optDose" checked> 自动剥离常见剂量写法（如 15g、10克、6枚）</label>
+        <div class="ht-opt-note">
+          内置约 165 味高频中药四气五味归经速查与 90+ 常见炮制/别名规则，仅作快速预检参考；正式论文数据请结合《中国药典》逐味核对。
+        </div>
+        <button type="button" id="htRun" class="btn primary ht-run">立即预检并生成图表</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="htReport" hidden>
+    <div class="ht-kpis" id="htKpis"></div>
+
+    <div class="ht-card">
+      <div class="ht-head">
+        <div>
+          <h2>2. 药名规范预检清单</h2>
+          <p id="htAuditSummary"></p>
+        </div>
+        <div class="ht-btns">
+          <button type="button" id="dlClean" class="ht-btn">下载清洗后处方 (CSV)</button>
+          <button type="button" id="dlMap" class="ht-btn">下载药名对照表 (CSV)</button>
+        </div>
+      </div>
+      <details id="htAuditDetail" open>
+        <summary>查看检测到归并/清洗的药名明细</summary>
+        <div class="ht-table-wrap"><table><thead><tr><th>原写法</th><th>预检归并名</th><th>处理类型</th><th>涉及方次</th></tr></thead><tbody id="htMapRows"></tbody></table></div>
+      </details>
+      <details id="htUnknownDetail">
+        <summary id="htUnknownTitle">查看未命中内置速查表的药材（需人工核对性味归经）</summary>
+        <div id="htUnknownList" class="ht-chips"></div>
+      </details>
+    </div>
+
+    <div class="ht-card">
+      <div class="ht-head">
+        <div>
+          <h2>3. 出版级图表预览与导出</h2>
+          <p>切换下方标签查看高频用药、四气五味归经三联分布与药对关联规则气泡图，支持免费下载 SVG 矢量或 300 DPI PNG。</p>
+        </div>
+        <div class="ht-controls">
+          <label>配色 <select id="htPalette"><option value="teal">青碧科研</option><option value="npg">NPG</option><option value="lancet">Lancet</option><option value="nature">自然色</option></select></label>
+          <button type="button" id="dlSvg" class="ht-btn">导出 SVG ↓</button>
+          <button type="button" id="dlPng" class="btn primary ht-sm">导出 300 DPI PNG ↓</button>
+        </div>
+      </div>
+
+      <div class="ht-tabs" role="tablist" aria-label="中药图表类型">
+        <button type="button" role="tab" data-tab="freq" aria-selected="true">高频中药频次图</button>
+        <button type="button" role="tab" data-tab="prop" aria-selected="false">四气 · 五味 · 归经三联图</button>
+        <button type="button" role="tab" data-tab="rules" aria-selected="false">药对关联规则气泡图</button>
+      </div>
+
+      <div id="tabFreqBar" class="ht-subbar">
+        <label>展示前 N 味高频药 <select id="htTopN"><option value="10">Top 10</option><option value="15" selected>Top 15</option><option value="20">Top 20</option><option value="25">Top 25</option></select></label>
+      </div>
+
+      <div id="tabRulesBar" class="ht-subbar" hidden>
+        <label>支持度 ≥ <b id="htSupV">10%</b> <input type="range" id="htSup" min="2" max="40" value="10" step="1"></label>
+        <label>置信度 ≥ <b id="htConfV">55%</b> <input type="range" id="htConf" min="10" max="100" value="55" step="1"></label>
+        <label>提升度 &gt; <b id="htLiftV">1.0</b> <input type="range" id="htLift" min="0" max="4" value="1.0" step="0.1"></label>
+        <button type="button" id="dlRules" class="ht-btn">导出规则表 (CSV)</button>
+      </div>
+
+      <div id="htCanvas" class="ht-canvas"></div>
+      <p id="htChartNote" class="ht-note"></p>
+
+      <div id="htRulesWrap" hidden>
+        <h3 id="htRulesHeading">筛选命中关联规则</h3>
+        <div class="ht-table-wrap"><table><thead><tr><th>关联规则（前项 → 后项）</th><th>共现方数</th><th>支持度</th><th>置信度</th><th>提升度</th></tr></thead><tbody id="htRuleRows"></tbody></table></div>
+      </div>
+    </div>
+
+    <div class="ht-cta">
+      <div>
+        <strong>需要按《中国药典》人工全量规范 + 隐结构 / 聚类 + 完整分析整理报告？</strong>
+        <p>我们提供中医传承计算平台 V3.5（正版授权）与 R 语言定制化中药数据挖掘，包含人工核对药名炮制、证型分层、药对共现、复杂网络、聚类分析、高清图集与 Word 整理报告（¥600 起）。</p>
+      </div>
+      <div class="ht-cta-actions">
+        <button type="button" id="htToConsult" class="btn primary">带入处方概况去咨询 →</button>
+        <a href="herbs.html" class="btn secondary">查看交付样例</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+      <nav aria-label="页脚导航"><a href="index.html#services">分析服务</a><a href="plot.html">在线作图</a><a href="herbs.html">中药挖掘</a><a href="index.html#contact">联系咨询</a><a href="disclaimer.html">免责声明</a></nav>
+      <a class="iconbtn" aria-label="回到顶部" href="#home"><svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7m-7-7v15"></path></svg></a>
+    </div>
+    <p>本工具全部在本地浏览器中运行，不采集、不上传任何处方数据。内置属性仅供初筛参考，正式学术研究请核对权威药典及文献。分析结果不作为临床诊断或用药依据。</p>
+    <div class="copyright"><span>© 2026 数据分析的小能手工作室</span><span>江苏 · 苏州</span></div>
+  </div>
+</footer>
+</body>
+</html>

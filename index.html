@@ -18,7 +18,9 @@
 <script defer src="assets/vendor/photoswipe.umd.min.js"></script>
 <script defer src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/home-extra.css">
 <script defer src="assets/home.js"></script>
+<script defer src="assets/home-extra.js"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">跳至正文</a>
@@ -30,7 +32,7 @@
         <button id="servicesMenu" aria-expanded="false" aria-controls="directions">分析服务 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
         <div id="directions" hidden>
           <a href="#services">核心分析</a>
-          <a href="plot.html">在线作图</a><a href="omics.html">转录组联合分析</a>
+          <a href="plot.html">在线作图</a><a href="herbs-tool.html">中药处方预检</a><a href="omics.html">转录组联合分析</a>
           <a href="herbs.html">中药数据挖掘</a>
           <a href="reaxff.html">ReaxFF 模拟</a>
           <a href="#research">组学与挖掘</a>
@@ -500,6 +502,61 @@
       </article>
     </section>
     <p class="pricing-note">起价适用于常规小规模需求，实际费用以双方确认的分析范围和交付清单为准。</p>
+    <!-- SHENGXIN_PLANNER_START -->
+    <div class="planner-wrap" id="planner">
+      <div class="planner-head">
+        <div>
+          <small>30 秒自助评估</small>
+          <h3>不确定该选哪种组合？按现有资料配方案</h3>
+        </div>
+        <p>勾选你手头的资料与目标深度，自动给出建议路线、参考周期和准备清单，可一键带入下方需求表。</p>
+      </div>
+      <div class="planner-grid">
+        <div>
+          <div class="planner-step">
+            <b>第 1 步：你目前手里有什么资料？</b>
+            <div class="planner-chips" role="group" aria-label="选择现有资料">
+              <button type="button" data-base="formula" aria-pressed="true">中药 / 复方名与疾病</button>
+              <button type="button" data-base="mono" aria-pressed="false">单体 / 化合物与疾病</button>
+              <button type="button" data-base="omics" aria-pressed="false">GEO 编号 / 表达矩阵</button>
+              <button type="button" data-base="herbs" aria-pressed="false">临床 / 文献处方表</button>
+              <button type="button" data-base="dock" aria-pressed="false">已有成分与靶点列表</button>
+              <button type="button" data-base="reaxff" aria-pressed="false">材料 / 催化反应体系</button>
+            </div>
+          </div>
+          <div class="planner-step">
+            <b>第 2 步：希望衔接哪些进阶模块或服务？（可多选）</b>
+            <div class="planner-chips" role="group" aria-label="选择进阶模块">
+              <button type="button" data-addon="dock" aria-pressed="true">＋ 分子对接（三联图/热图）</button>
+              <button type="button" data-addon="md" aria-pressed="false">＋ 100 ns 分子动力学</button>
+              <button type="button" data-addon="geo" aria-pressed="false">＋ GEO 转录组 / WGCNA 交集</button>
+              <button type="button" data-addon="ml" aria-pressed="false">＋ 机器学习筛选与 ROC</button>
+              <button type="button" data-addon="report" aria-pressed="true">＋ 整理报告与方法学模板</button>
+              <button type="button" data-addon="invoice" aria-pressed="false">需要课题经费开票 / 合同</button>
+              <button type="button" data-addon="rush" aria-pressed="false">需要评估加急档期</button>
+            </div>
+          </div>
+        </div>
+        <div class="planner-out" aria-live="polite">
+          <span class="planner-badge">推荐分析方案</span>
+          <h4 id="plTitle">复方网络药理学机制方案</h4>
+          <div class="planner-route" id="plRoute"></div>
+          <div class="planner-meta">
+            <div><small>参考周期</small><strong id="plDays"></strong></div>
+            <div><small>参考报价方式</small><strong id="plPrice"></strong></div>
+          </div>
+          <div>
+            <small style="color:var(--muted);font-weight:600">建议提前准备：</small>
+            <ul class="planner-prep" id="plPrep"></ul>
+          </div>
+          <div class="planner-actions">
+            <button type="button" id="applyPlan" class="btn primary">一键带入下方需求表 →</button>
+            <a id="plToolLink" href="plot.html">免费试画样图 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SHENGXIN_PLANNER_END -->
   </div>
   <section class="block tint" id="gallery">
     <div class="wrap">
@@ -932,6 +989,37 @@
       <li><span>03</span><h3>开展与反馈</h3><p>按约定开展分析、工具适配或辅导，阶段性沟通。新增需求先确认再执行。</p></li>
       <li><span>04</span><h3>交付与答疑</h3><p>按清单交付结果、脚本 / 工具及说明，依约结算。后续支持范围提前说清。</p></li>
     </ol>
+    <!-- SHENGXIN_DELIVERABLES_START -->
+    <div class="deliv-wrap" id="deliverables">
+      <div class="deliv-head">
+        <div>
+          <h3>标准交付包长什么样？</h3>
+          <p>点击切换典型项目与目录，提前查看结果文件夹结构、脱敏三线表样式与方法学说明节选。</p>
+        </div>
+        <div class="deliv-tabs" role="tablist" aria-label="典型交付包类型">
+          <button type="button" role="tab" data-pack="np" aria-selected="true">复方网药 + 分子对接</button>
+          <button type="button" role="tab" data-pack="omics" aria-selected="false">转录组 + WGCNA + 机器学习</button>
+          <button type="button" role="tab" data-pack="herbs" aria-selected="false">中药数据挖掘</button>
+        </div>
+      </div>
+      <div class="deliv-grid">
+        <div class="deliv-tree">
+          <h4>典型交付目录结构（点击查看说明）</h4>
+          <ul id="delivFiles"></ul>
+        </div>
+        <div class="deliv-detail">
+          <p id="delivDesc"></p>
+          <div class="deliv-subtabs" role="tablist" aria-label="样例视图切换">
+            <button type="button" role="tab" data-sub="table" aria-selected="true">脱敏三线表样例</button>
+            <button type="button" role="tab" data-sub="method" aria-selected="false">方法学说明模板节选</button>
+          </div>
+          <div id="delivTableWrap" class="deliv-table-wrap"><table class="deliv-table" id="delivTable"></table></div>
+          <div id="delivMethod" class="deliv-method" hidden></div>
+          <span class="deliv-caption">以上表格数值与方法文字均为脱敏演示样例，不含任何委托方数据；实际交付清单以启动前书面确认为准。</span>
+        </div>
+      </div>
+    </div>
+    <!-- SHENGXIN_DELIVERABLES_END -->
     <div id="support">
       <div><h3>交付与售后</h3><p>适用于委托分析。工具与辅导按各自约定提供支持。</p></div>
       <div class="support-list">
