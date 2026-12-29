@@ -13,6 +13,9 @@
 <script defer src="assets/vendor/photoswipe.umd.min.js"></script>
 <script defer src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/guide.css">
+<link rel="stylesheet" href="assets/dock3d.css">
+<script defer src="assets/vendor/3Dmol-min.js"></script>
+<script defer src="assets/dock3d.js"></script>
 </head>
 <body id="home" class="guide">
 <a class="skip" href="#main">跳至正文</a>
@@ -25,6 +28,7 @@
         <div id="directions" hidden>
           <a href="index.html#services">核心分析</a>
           <a href="plot.html">在线作图</a><a href="herbs-tool.html">中药处方预检</a><a href="omics.html">转录组联合分析</a>
+          <a href="knockout.html">单细胞虚拟敲除</a>
           <a href="herbs.html">中药数据挖掘</a>
           <a href="reaxff.html">ReaxFF 模拟</a>
           <a href="index.html#research">组学与挖掘</a>
@@ -55,6 +59,7 @@
     <nav aria-label="本页目录">
       <h2>本页目录</h2>
       <a href="#binding"><small>01</small>分子对接结果可视化</a>
+      <a href="#viewer3d"><small>01b</small>在线 3D 交互式口袋预览</a>
       <a href="#dynamics"><small>02</small>分子动力学模拟示例（100 ns）</a>
       <a href="#methods"><small>03</small>方法学描述节选</a>
       <a class="related" href="docking-pp.html">查看双蛋白对接 <svg class="icon i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
@@ -65,6 +70,30 @@
   <p class="lede">一张三联图呈现一个成分与靶点的对接模型。先看整体位置，再看放大的三维口袋，最后对照二维图中的残基编号和相互作用类型。下列软件与版本仅为本例所用，实际项目依授权和约定方案确定。</p>
   <div class="db"><span>PubChem</span><span>ChemOffice 20.0</span><span>RCSB PDB</span>
     <span>PyMOL 2.6.0</span><span>MOE 2019</span><span>Discovery Studio 2019</span></div>
+
+  <section id="viewer3d" class="dock3d-card" aria-label="在线 3D 分子对接交互式预览">
+    <div class="dock3d-head">
+      <div class="dock3d-title">
+        <span>在线 3D 交互式结构预览 · EGFR (1M17) × Erlotinib</span>
+        <span class="dock3d-tag">3Dmol.js · 可拖拽旋转</span>
+      </div>
+      <div class="dock3d-controls">
+        <button type="button" class="dock3d-btn active" id="dock3dPocket">聚焦口袋</button>
+        <button type="button" class="dock3d-btn" id="dock3dOverview">整体视图</button>
+        <button type="button" class="dock3d-btn" id="dock3dSurface">口袋表面</button>
+        <button type="button" class="dock3d-btn" id="dock3dSpin">自动旋转</button>
+        <button type="button" class="dock3d-btn" id="dock3dReset">重置</button>
+      </div>
+    </div>
+    <div class="dock3d-stage-wrap">
+      <div id="dock3dStatus" class="dock3d-status">正在初始化 3D 视图…</div>
+      <div id="dock3dStage" class="dock3d-stage"></div>
+    </div>
+    <div class="dock3d-foot">
+      <span>操作：左键拖拽旋转 · 滚轮缩放 · 右键平移（绿色棍棒为配体 AQ4，周边 4.5 Å 残基以细棍棒高亮）</span>
+      <span>数据源：RCSB PDB 公开晶体 1M17（不含任何委托方数据）</span>
+    </div>
+  </section>
 
   <figure id="fig-hero-docking-coixol-egfr">
       <a class="zoom" href="images/hero-docking-coixol-egfr.png" aria-label="放大查看Coixol × EGFR 对接三联图">

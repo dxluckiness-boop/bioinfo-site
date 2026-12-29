@@ -1,0 +1,121 @@
+.dock3d-card {
+  margin: 1.5rem 0 2rem;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.28));
+  border-radius: 14px;
+  background: var(--page, #ffffff);
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="dark"] .dock3d-tag { color: #5eead4; }
+
+.dock3d-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--line, rgba(148, 163, 184, 0.24));
+}
+
+.dock3d-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.dock3d-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--accent, #0f766e);
+}
+
+.dock3d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.dock3d-btn {
+  appearance: none;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.35));
+  background: transparent;
+  color: inherit;
+  border-radius: 8px;
+  padding: 0.32rem 0.68rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dock3d-btn:hover {
+  border-color: var(--accent, #0f766e);
+  color: var(--accent, #0f766e);
+}
+
+.dock3d-btn.active {
+  background: var(--accent, #0f766e);
+  border-color: var(--accent, #0f766e);
+  color: #ffffff;
+}
+
+.dock3d-stage-wrap {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: #f8fafc;
+}
+
+[data-theme="dark"] .dock3d-stage-wrap {
+  background: #0f172a;
+}
+
+.dock3d-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.dock3d-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--muted, #64748b);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dock3d-status.hidden {
+  display: none;
+}
+
+.dock3d-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.72rem 1.15rem;
+  font-size: 0.82rem;
+  color: var(--muted, #64748b);
+  border-top: 1px solid var(--line, rgba(148, 163, 184, 0.24));
+}
+
+@media (max-width: 640px) {
+  .dock3d-stage-wrap {
+    height: 300px;
+  }
+  .dock3d-head {
+    padding: 0.75rem 0.9rem;
+  }
+}

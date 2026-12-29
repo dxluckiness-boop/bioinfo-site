@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单细胞虚拟敲除分析与 GEO 样图 | ShengxinLab</title>
+<meta name="description" content="使用 scTenifoldKnk 预测指定细胞亚群中的基因网络扰动。查看公开单细胞数据 GSE256291 的三组虚拟敲除样图、原始计数要求、质控限制与交付说明。">
+<link rel="canonical" href="https://shengxinlab.com/knockout">
+<meta property="og:title" content="单细胞虚拟敲除分析与 GEO 样图 | ShengxinLab">
+<meta property="og:description" content="切换 CD14、LYZ 与 HLA-DRA 的公开演示图，了解网络扰动排序的用途和局限。">
+<meta property="og:url" content="https://shengxinlab.com/knockout">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shengxinlab.com/images/ko-cd14-rank.png">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/vendor/photoswipe.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/theme.js"></script>
+<script defer src="assets/vendor/photoswipe.umd.min.js"></script>
+<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/guide.css">
+<link rel="stylesheet" href="assets/knockout.css">
+<script defer src="assets/knockout.js"></script>
+</head>
+<body id="home" class="guide">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast">
+  <div class="wrap nav"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+    <nav class="nav-links" id="navlinks" aria-label="主导航">
+      <a href="index.html#home">首页</a>
+      <div class="nav-group">
+        <button id="servicesMenu" aria-expanded="false" aria-controls="directions">分析服务 <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+        <div id="directions" hidden>
+          <a href="index.html#services">核心分析</a>
+          <a href="plot.html">在线作图</a><a href="herbs-tool.html">中药处方预检</a><a href="omics.html">转录组联合分析</a>
+          <a aria-current="page" href="knockout.html">单细胞虚拟敲除</a>
+          <a href="herbs.html">中药数据挖掘</a>
+          <a href="reaxff.html">ReaxFF 模拟</a>
+          <a href="index.html#research">组学与挖掘</a>
+          <a href="index.html#tools">脚本工具</a>
+          <a href="index.html#learning">咨询教学</a>
+        </div>
+      </div>
+      <a href="index.html#gallery">交付样图</a>
+      <a href="index.html#process">合作流程</a>
+      <a href="index.html#faq">常见问题</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="iconbtn" id="themeBtn" aria-label="切换深浅色"><svg class="icon i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg><svg class="icon i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"></path></svg></button>
+      <a href="index.html#contact" class="btn primary"><svg class="icon i-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 8 0 1 1 5 2.6L3 21l1-4Z M8 11.6h.1m3.9 0h.1m3.9 0h.1"></path></svg>联系咨询</a>
+      <button class="iconbtn" id="menuBtn" aria-label="导航菜单" aria-controls="navlinks" aria-expanded="false"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"></path></svg><svg class="icon i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"></path></svg></button>
+    </div>
+  </div>
+</header>
+<div class="guide-top topic-top ko-intro">
+  <div class="wrap">
+    <div>
+      <a class="crumb" href="index.html#research">← 组学与挖掘</a>
+      <h1>单细胞虚拟敲除</h1>
+      <p>在特定细胞亚群中，如果一个基因失去调控作用，哪些基因可能受影响？我们用 scTenifoldKnk 比较虚拟敲除前后的调控网络，帮你筛选值得优先验证的候选基因。</p>
+      <div class="actions">
+        <a href="index.html?service=rna#inquiry" class="btn primary">咨询虚拟敲除</a>
+        <a href="#examples" class="btn secondary">浏览 GEO 样图</a>
+      </div>
+    </div>
+    <svg class="ko-diagram" viewBox="0 0 460 238" role="img" aria-label="原理示意：保留周边网络，将目标基因的调控输出置零">
+      <defs>
+        <g id="net">
+          <circle r="91" fill="var(--page)" fill-opacity=".8"/>
+          <path d="M-69 -8 -34 -58 26 -67 67 -22 53 39 0 69 -54 42Z M-34 -58 -54 42 M26 -67 53 39 M-69 -8 0 69" fill="none" stroke="#91b5dc" stroke-width="2"/>
+          <g fill="#2f72ce"><circle cx="-69" cy="-8" r="9"/><circle cx="-34" cy="-58" r="12"/><circle cx="67" cy="-22" r="11"/><circle cy="69" r="9"/></g>
+          <g fill="#16a39b"><circle cx="26" cy="-67" r="8"/><circle cx="53" cy="39" r="12"/><circle cx="-54" cy="42" r="9"/></g>
+        </g>
+        <path id="edges" d="M-34 -58 0 0 67 -22 M-54 42 0 0 53 39 M0 0 0 69" stroke-width="2.6" fill="none"/>
+      </defs>
+      <g transform="translate(105 102)">
+        <use href="#net"/><use href="#edges" stroke="#f5894e"/>
+        <circle r="22" fill="#f5894e" opacity=".22"/><circle r="15" fill="#e66627" stroke="white" stroke-width="3"/>
+      </g>
+      <path d="M209 102h41m-10-10 10 10-10 10" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <g transform="translate(355 102)">
+        <use href="#net"/><use href="#edges" stroke="#a3b2c6" stroke-dasharray="4 6"/>
+        <circle r="16" fill="var(--page)" stroke="#e66627" stroke-width="2.5"/>
+        <path d="m-6 -6 12 12m0-12-12 12" stroke="#e66627" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g fill="var(--body)" text-anchor="middle" font-size="15" font-weight="600">
+        <text x="105" y="223">原始网络</text><text x="355" y="223">虚拟敲除后</text>
+      </g>
+    </svg>
+  </div>
+</div>
+<div class="wrap reader">
+  <aside>
+    <nav aria-label="本页目录">
+      <h2>本页目录</h2>
+      <a href="#examples">公开数据样图</a>
+      <a href="#interpret">如何解读结果</a>
+      <a href="#inputs">需要哪些数据</a>
+      <a href="#delivery">交付内容</a>
+      <a class="related" href="omics.html">转录组联合分析 ↗</a>
+    </nav>
+  </aside>
+  <main id="main">
+    <section class="step" id="examples">
+      <h2>公开数据样图</h2>
+      <p>样本来自 GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE256291">GSE256291</a>（<a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM8093095">GSM8093095</a>）。在一名健康供者的外周血 CD14+ 单核细胞中，分别模拟敲除 CD14、LYZ 和 HLA-DRA。</p>
+      <p class="ko-limit"><b>仅供流程验证，技术验收有条件通过。</b>三个靶点的前 20 个受扰动基因高度重叠，预测方向几乎全部为下调。单供者结果无法据此确定靶点特异机制或实际表达变化。</p>
+      <div id="ko-controls" hidden>
+        <div role="group" aria-label="选择模拟敲除的基因">
+          <button type="button" aria-pressed="true">CD14</button>
+          <button type="button" aria-pressed="false">LYZ</button>
+          <button type="button" aria-pressed="false">HLA-DRA</button>
+        </div>
+        <label>图型
+          <select id="ko-chart">
+            <option value="rank">扰动排序图</option>
+            <option value="top">扰动距离棒棒糖图</option>
+            <option value="z">Z 分数棒棒糖图</option>
+            <option value="volcano">扰动火山图</option>
+            <option value="network">调控子网络图</option>
+            <option value="go">GO 富集气泡图</option>
+            <option value="kegg">KEGG 富集气泡图</option>
+          </select>
+        </label>
+      </div>
+      <figure id="ko-figure">
+        <a class="zoom" href="images/ko-cd14-rank.png" aria-label="放大查看 CD14 扰动排序图">
+          <img src="images/ko-cd14-rank.png" width="2280" height="1620" alt="CD14 扰动排序图">
+          <svg class="icon i-full" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"></path></svg>
+        </a>
+        <figcaption aria-live="polite"><b>CD14 扰动排序图</b>　按网络扰动距离排序，越靠前的基因在模型中受影响越大。</figcaption>
+      </figure>
+      <p class="data-caption">点击图片可放大。本例只有 CD14 生成了 GO 和 KEGG 图，参与富集的基因很少，多条注释可能由同一组基因驱动。</p>
+    </section>
+    <section class="step" id="interpret">
+      <h2>如何解读结果</h2>
+      <p>如果你已有单细胞数据和候选靶点，希望为下一步实验挑选观察指标，可以先在一个细胞亚群内建立调控网络。模型将目标基因的调控输出置零，再比较其他基因在两个网络中的变化。</p>
+      <p><b>扰动距离反映网络变化。</b>它与处理组和对照组之间的表达倍数变化含义不同。排名靠前也可能源于基因在网络中的连接方式，不能直接推断因果关系。</p>
+      <p><b>方向预测需要单独复核。</b>多个靶点产生相似排序时，要考虑细胞群共有的表达特征。可用独立供者的数据检查结果是否稳定。虚拟敲除用于提出机制假设和功能预测，不能替代湿实验敲除或敲低验证。</p>
+    </section>
+    <section class="step" id="inputs">
+      <h2>需要哪些数据</h2>
+      <p><b>物种与靶点</b>　请注明人或小鼠，列出目标基因的标准符号。多个基因请说明要逐个分析，还是研究联合敲除。</p>
+      <p><b>亚群与分组</b>　提供细胞注释、供者与分组对应表，标出目标亚群和对照组。一般优先使用同一亚群的野生型或对照细胞。</p>
+      <p><b>原始计数</b>　可提供基因 × 细胞的原始 counts 矩阵、10x 计数目录，或保留原始 counts 的 Seurat / SCE 对象（.rds）。只有归一化、取对数或缩放后的矩阵时，需先找回原始计数。</p>
+    </section>
+    <section class="step" id="delivery">
+      <h2>交付内容</h2>
+      <p><b>质控与检出率表</b>　列出亚群细胞数、靶点检出率和过滤记录。检出率低于 5% 会标注风险，未通过过滤的靶点会说明跳过原因。</p>
+      <p><b>扰动结果表与图件</b>　包括扰动距离、Z 分数、校正后 P 值和预测方向，以及排序图、棒棒糖图、火山图和调控子网络图（PNG / PDF）。多靶点分别敲除时，另比较排名前 20 的基因重叠情况。</p>
+      <p><b>功能富集与分析记录</b>　显著受扰动基因数量和物种注释满足条件时开展 GO / KEGG 富集，注明未运行或无显著条目的情况。另附 Excel 汇总、软件版本、参数、随机种子及方法说明。</p>
+    </section>
+    <div class="cta">
+      <h3>你的数据适合做虚拟敲除吗？</h3>
+      <p>先告诉我们物种、目标亚群、分组、候选基因和数据格式即可。<br>请勿在咨询表中填写患者身份信息。仅提供科研分析与结果整理，不提供论文代写。</p>
+      <a class="btn primary" href="index.html?service=rna#inquiry">咨询虚拟敲除</a>
+      <a class="btn secondary" href="#examples">返回样图</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top"><a class="logo" href="index.html" aria-label="ShengxinLab 数据分析的小能手工作室首页"><img src="assets/mark.svg" alt="" width="42" height="42"><span>Shengxin<b>Lab</b></span></a>
+      <nav aria-label="页脚导航"><a href="index.html#services">分析服务</a><a href="index.html#gallery">交付样图</a><a href="index.html#support">答疑与售后</a><a href="index.html#contact">联系咨询</a><a href="disclaimer.html">免责声明</a></nav>
+      <a class="iconbtn" aria-label="回到顶部" href="#home"><svg class="icon i-up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l7-7 7 7m-7-7v15"></path></svg></a>
+    </div>
+    <p>本站由已在江苏苏州注册的科技服务公司运营。分析结果仅供科研参考，不作为临床诊断依据。部分第三方数据库对商业用途有独立授权要求，相关结果仅供委托方在自身获授权范围内用于科研。服务内容、周期与价格以双方书面确认为准。委托本方开展分析即视为已阅读并同意<a href="disclaimer.html">《免责声明》</a>全部内容。</p>
+    <div class="copyright"><span>© 2026 数据分析的小能手工作室</span><span><svg class="icon i-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"></path></svg>江苏 · 苏州</span></div>
+  </div>
+</footer>
+</body>
+</html>
+
+
